@@ -15,3 +15,4 @@
 .g-got{margin-top:16px}.g-end{margin-top:16px;justify-content:space-between}
 @media(min-width:861px){.w-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}.w-three{grid-template-columns:repeat(3,auto);justify-content:start}.w-three .btn:first-child{grid-column:auto}}
 .w-read{display:grid;gap:8px;justify-items:start}.w-read p:empty,.w-read [hidden]{display:none}
+.w-steps{padding-left:20px;display:grid;gap:12px;line-height:1.5}.w-steps .btn{display:inline-flex;margin-top:6px}
