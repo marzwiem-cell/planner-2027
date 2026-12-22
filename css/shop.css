@@ -14,3 +14,4 @@
 .task.g-row{grid-template-columns:minmax(0,1fr) auto;gap:4px;padding:3px 0}h3+.g-row{border-top:0}.g-hit{display:flex;align-items:center;gap:14px;min-height:50px;width:100%}.g-hit .t{flex:1;overflow-wrap:anywhere}.g-hit .tag{align-self:center;white-space:normal}.g-hit[aria-pressed=true] .tick{background:var(--green);border-color:var(--green);color:var(--on)}.g-row.done .t{text-decoration:line-through;text-decoration-color:var(--gold)}.g-row>.ib{color:var(--soft)}.g-row>.ib .i{width:19px;height:19px}
 .g-got{margin-top:16px}.g-end{margin-top:16px;justify-content:space-between}
 @media(min-width:861px){.w-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}.w-three{grid-template-columns:repeat(3,auto);justify-content:start}.w-three .btn:first-child{grid-column:auto}}
+.w-read{display:grid;gap:8px;justify-items:start}.w-read p:empty,.w-read [hidden]{display:none}
