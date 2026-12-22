@@ -1,12 +1,14 @@
 // Offline copy of the app. Raise VERSION with every release so devices pick up the new files together.
-const VERSION = 'v5';
-const CORE = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', ...['app', 'util', 'store', 'plan', 'courses', 'icons', 'scene', 'ui', 'views-home', 'views-study', 'views-calendar', 'views-care', 'views-finance', 'views-review', 'views-settings'].map(f => `js/${f}.js`), ...['cormorant-garamond-latin-500-normal', 'cormorant-garamond-latin-500-italic', 'cormorant-garamond-latin-600-normal', 'figtree-latin-wght-normal'].map(f => `fonts/${f}.woff2`), 'icons/icon-192.png', 'icons/icon-512.png'];
+const VERSION = 'v6';
+const CORE = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', ...['app', 'util', 'store', 'plan', 'courses', 'icons', 'scene', 'ui', 'views-home', 'views-study', 'views-calendar', 'views-care', 'views-finance', 'views-review', 'views-settings'].map(f => `js/${f}.js`), ...['cormorant-garamond-latin-500-normal', 'cormorant-garamond-latin-500-italic', 'cormorant-garamond-latin-600-normal', 'figtree-latin-wght-normal'].map(f => `fonts/${f}.woff2`), 'icons/icon-192.png', 'icons/icon-512.png', 'data/courses/index.json'];
 const NAME = 'planner-' + VERSION;
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(NAME); await c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })));
   // Course pages are kept too, one by one, so a missing page never blocks the app.
-  const src = await (await c.match('js/courses.js')).text(), ids = [...src.matchAll(/C\('([a-z-]+)'/g)].map(m => m[1]);
+  const ids = await (await c.match('data/courses/index.json')).json();
   await Promise.allSettled(ids.map(async id => { const u = `data/courses/${id}.md`, r = await fetch(u, { cache: 'reload' }); if (r.ok) await c.put(u, r); }));
+  // Everything is stored, so the new version takes over now instead of waiting for every window to close.
+  await self.skipWaiting();
 })()));
 self.addEventListener('activate', e => e.waitUntil((async () => { for (const k of await caches.keys()) if (k.startsWith('planner-') && k !== NAME) await caches.delete(k); await self.clients.claim(); })()));
 self.addEventListener('fetch', e => {

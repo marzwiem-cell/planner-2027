@@ -15,13 +15,13 @@ const INPUTS = { ...H.inputs, ...St.inputs, ...K.inputs, ...F.inputs, ...R.input
 const LIVE = ['cq', 'notes', 'cnotes', 'well', 'rev'];   // saved while typing, without redrawing the page
 const $ = id => document.getElementById(id);
 const route = () => { const h = location.hash.slice(1) || 'home'; return h.startsWith('course-') ? ['study', h.slice(7)] : [VIEWS[h] ? h : 'home']; };
-let last = '', levels = {};
+let last = '', levels = {}, updated = false;
 function draw() {
   const [v, id] = route(), key = v + (id || ''), same = key === last, y = scrollY, f = document.activeElement, fid = same && f?.id, selr = fid && f.selectionStart !== undefined ? (() => { try { return [f.selectionStart, f.selectionEnd]; } catch { return null; } })() : null;
   const fa = same && f?.dataset?.a ? [f.dataset.a, f.dataset.p] : null;
   applyLight(+U.nowTime().slice(0, 2));
   if (!same) K.resetDay();
-  const m = $('main'); m.innerHTML = (storageOk ? '' : '<div class="note"><p><b>This browser is not saving your data.</b> Private browsing or full storage can cause this. Save a backup in Settings before closing.</p></div>') + (id ? St.coursePage(id) : VIEWS[v][2]());
+  const m = $('main'); m.innerHTML = (updated ? `<div class="note"><p><b>New course pages and improvements are ready.</b></p><button class="btn s" ${A('update')}>Update now</button></div>` : '') + (storageOk ? '' : '<div class="note"><p><b>This browser is not saving your data.</b> Private browsing or full storage can cause this. Save a backup in Settings before closing.</p></div>') + (id ? St.coursePage(id) : VIEWS[v][2]());
   document.title = (id ? 'Study' : VIEWS[v][0]) + ' · Planner 2027';
   $('side').innerHTML = `<div class="brand">Planner<i>2027</i></div>` + Object.entries(VIEWS).map(([k, x]) => `<a href="#${k}" ${k === v ? 'aria-current="page"' : ''}>${icon(x[1])}${x[0]}</a>`).join('');
   const main4 = ['home', 'study', 'calendar', 'spiritual'];
@@ -52,6 +52,19 @@ const fresh = () => { const n = U.today() + U.nowTime().slice(0, 2); if (n !== s
 document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && fresh()); setInterval(fresh, 60000);
 load(); St.ensurePlan(); draw();
 navigator.storage?.persist?.().catch(() => {});
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(reg => {
-  reg.addEventListener('updatefound', () => { const w = reg.installing; w?.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) toast('An update is ready. It opens next time you start the planner.'); }); });
-}).catch(() => {});
+// A new version takes over by itself. Reload at once when nothing is in progress, otherwise offer a button.
+const opened = Date.now(); let touched = false;
+addEventListener('pointerdown', () => { touched = true; }, { once: true }); addEventListener('keydown', () => { touched = true; }, { once: true });
+on('update', () => { location.reload(); return false; });
+if ('serviceWorker' in navigator) {
+  const had = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!had || updated) return; updated = true;
+    if (document.visibilityState === 'hidden' || (!touched && Date.now() - opened < 30000)) location.reload(); else if (!$('dlg').open) draw();
+  });
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+    let last = Date.now(); const look = () => { last = Date.now(); return reg.update(); };
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - last > 9e5) look().catch(() => {}); });
+    on('check-update', async () => { toast('Checking for updates'); try { await look(); if (!reg.installing && !updated) toast('You have the latest version'); else if (!updated) toast('Downloading the update'); } catch { toast('No connection. Try again when you are online.'); } return false; });
+  }).catch(() => {});
+}
