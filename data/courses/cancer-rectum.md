@@ -83,19 +83,82 @@ Toujours en **RCP**, sur une IRM récente.
 - **Watch and wait** : réponse complète clinique, endoscopique et IRM ; patient acceptant le suivi. Contre-indiqué si le suivi est impossible.
 
 ## Principes opératoires
-### Résection antérieure avec TME
-1. Préparation colique et antibioprophylaxie selon protocole. **Repérage de stomie** préopératoire. Position double abord.
-2. Exploration : foie, péritoine. Voie cœlioscopique, robotique ou ouverte selon l'expertise.
-3. **Ligature de l'artère mésentérique inférieure** en préservant le plexus hypogastrique supérieur, puis de la veine au bord inférieur du pancréas.
-4. Mobilisation de l'**angle colique gauche** pour une anastomose sans tension.
-5. **Dissection dans le « holy plane »** : en arrière entre fascia recti et fascia présacré ; latéralement en ménageant les plexus hypogastriques inférieurs ; en avant, fascia de Denonvilliers selon le siège tumoral.
-6. **Haut rectum** : exérèse partielle du mésorectum, 5 cm sous la tumeur. **Moyen et bas** : TME complète. Marge distale de 1 cm acceptable au bas rectum, après traitement néoadjuvant.
-7. Anastomose colorectale basse ou colo-anale, réservoir en J ou latéro-terminale si possible. Test d'étanchéité.
-8. **Iléostomie de protection** pour les anastomoses basses, surtout après irradiation.
-9. **Pièce orientée, adressée fraîche en anatomopathologie** : qualité du mésorectum, marges, au moins 12 ganglions (souvent moins après irradiation).
+### Avant l'incision
+Préparation colique et antibioprophylaxie selon protocole. **Repérage de stomie.** Double abord. IRM relue : hauteur, marge circonférentielle, releveur, ganglions latéraux.
 
-### Amputation abdominopérinéale
-Résection cylindrique extralévatorienne si le releveur est envahi. Colostomie iliaque gauche définitive. Comblement périnéal (épiploon, lambeau) après irradiation.
+### Quelle opération ?
+| Siège | Geste |
+|---|---|
+| **Haut rectum** | Résection antérieure, mésorectum coupé **5 cm sous la tumeur** |
+| **Moyen et bas rectum** | **TME complète**, anastomose colorectale basse ou colo-anale |
+| **Bas rectum, sphincter interne** | Résection intersphinctérienne en cas choisi |
+| **Sphincter externe ou releveur envahi** | **Amputation abdominopérinéale** |
+
+Marge distale de 1 cm acceptable au bas rectum après traitement néoadjuvant.
+
+### Résection antérieure avec TME par laparotomie, étape par étape [9, 10]
+**Temps abdominal**
+1. **Médiane** sous-ombilicale prolongée au-dessus. Explorer foie et péritoine. Grêle refoulé à droite.
+2. Ouvrir la gouttière gauche, décoller le sigmoïde. **Repérer l'uretère gauche et les vaisseaux génitaux.**
+3. **Lier l'artère mésentérique inférieure** en gardant les nerfs autour de son origine. Lier la veine au bord du pancréas.
+4. **Abaisser l'angle gauche** : l'anastomose basse doit être sans tension.
+5. Couper le côlon à la jonction entre le côlon gauche et le sigmoïde.
+
+**Temps pelvien : rester dans le plan avasculaire, le « holy plane »**
+6. **En arrière d'abord.** Au promontoire, repérer la surface brillante du **fascia recti**. Entrer dans le tissu lâche juste derrière. Les **nerfs hypogastriques** restent contre la paroi.
+7. Descendre au bistouri, sous traction, le long du sacrum. **Ne pas ouvrir le fascia présacré** : risque d'hémorragie veineuse.
+8. **Couper le fascia rectosacré** (Waldeyer) pour atteindre le plancher.
+9. **Sur les côtés** : couper les ailerons **au ras du mésorectum**. Le plexus hypogastrique inférieur est juste en dehors.
+10. **En avant** :
+    - homme : derrière les vésicules séminales et la prostate ;
+    - femme : derrière le vagin ;
+    - **fascia de Denonvilliers** laissé en place, ou emporté si la tumeur est antérieure.
+11. Descendre jusqu'au rectum nu, au plancher. **Ne pas couper en cône dans le mésorectum.**
+12. Toucher rectal ou rectoscopie : **vérifier la marge distale**. Laver le rectum, puis le couper à l'agrafeuse.
+
+**Reconstruction**
+13. Anastomose **termino-terminale, latéro-terminale ou réservoir en J**, à la pince circulaire. Chez la femme, écarter le vagin avant d'agrafer.
+14. **Anastomose colo-anale manuelle** par voie anale si très basse.
+15. Collerettes complètes, **test à l'air**.
+16. **Iléostomie latérale de protection** pour une anastomose basse, surtout après irradiation. Drain pelvien selon l'équipe.
+17. **Pièce fraîche, entière et orientée en anatomopathologie** : qualité du mésorectum, marges, ganglions.
+
+**Signes d'un mauvais plan** : saignement, graisse du mésorectum ouverte, ou muscle strié mis à nu [9].
+
+### Résection antérieure avec TME par cœlioscopie, étape par étape [11]
+1. Double abord, bras le long du corps, Trendelenburg, côté droit en bas. Pression d'environ 12 mmHg.
+2. **Quatre trocarts** : optique à 30 degrés au-dessus de l'ombilic, un à sa droite, **12 mm en fosse iliaque droite**, 5 mm au flanc gauche. Un cinquième sus-pubien aide dans le bassin.
+3. Relever l'épiploon, ranger le grêle en haut à droite.
+4. Soulever le sigmoïde, ouvrir le péritoine vers l'origine de l'artère mésentérique inférieure. **Garder les nerfs hypogastriques.**
+5. **Clipper et couper l'artère.** Refouler uretère et vaisseaux génitaux.
+6. Décoller le fascia de Toldt de dedans en dehors. Couper la veine au bord du pancréas.
+7. Abaisser l'**angle gauche** si l'anastomose risque d'être tendue.
+8. **TME** : mêmes plans qu'en ouvert, en arrière, puis sur les côtés, puis en avant. Traction et contre-traction.
+9. Libérer tout le tour du rectum. **Couper à l'agrafeuse**, avec le moins de tirs possible.
+10. **Extraction sus-pubienne protégée**, couper le côlon. **Vert d'indocyanine** pour la vascularisation.
+11. Placer l'enclume, vérifier l'absence de torsion, **anastomose circulaire** sous contrôle de la vue.
+12. Test à l'air. Iléostomie par un orifice marqué selon le risque.
+
+**Convertir** : bassin étroit sans progression, saignement, plan incertain, marge menacée.
+**Robot** : mêmes temps. L'agrafage bas perpendiculaire reste difficile [9]. **TME transanale** : centres formés, risque de plaie de l'urètre.
+
+### Amputation abdominopérinéale [12, 13]
+**Temps abdominal**, par laparotomie ou cœlioscopie
+1. Mêmes ligatures et même dissection du mésorectum.
+2. **S'arrêter à l'origine des releveurs** : jonction sacrococcygienne en arrière, épines sciatiques sur les côtés, vésicules séminales en avant. **Ne pas décoller le mésorectum du releveur** : on créerait une taille sur la pièce.
+3. **Colostomie terminale iliaque gauche** à travers le muscle droit. Fermer l'abdomen.
+
+**Temps périnéal**
+4. Position gynécologique, ou **ventrale en canif** pour la version extralévatorienne.
+5. Fermer l'anus par une bourse. Incision autour, au-delà du sphincter externe.
+6. Remonter en dehors du sphincter externe jusqu'aux releveurs.
+7. **Couper les releveurs** : près du rectum dans la version classique, **au ras de leur insertion sur la paroi** dans la version extralévatorienne, si le releveur est envahi.
+8. Tumeur postérieure : emporter le **coccyx**.
+9. Terminer **en avant** : urètre et prostate, ou vagin. Emporter une bande de prostate ou de vagin si la marge est menacée.
+10. Extraire la pièce **cylindrique, sans taille**. L'orienter.
+11. Fermer en plans si sans tension. Sinon **lambeau** (V-Y, gracilis, fessier), avec ou sans prothèse biologique.
+
+**Classique ou extralévatorienne** : la supériorité de la version large n'est pas démontrée. Elle expose à plus de complications de plaie et dure environ 2 heures de plus [12]. La réserver aux tumeurs qui touchent le releveur.
 
 ### Ganglions latéraux
 Petit axe ≥ 7 mm sur l'IRM initiale : récidive latérale à 5 ans 19,5 % après radiochimiothérapie et TME, contre 5,7 % avec curage latéral ajouté [8]. Données rétrospectives : décision au cas par cas, en centre expert.
@@ -140,6 +203,13 @@ Petit axe ≥ 7 mm sur l'IRM initiale : récidive latérale à 5 ans 19,5 % apr�
 6. OPRA, résultats à 5 ans. [ASCO Post](https://ascopost.com/articles/2023/11-november/long-term-organ-preservation-with-total-neoadjuvant-therapy-in-rectal-adenocarcinoma/)
 7. FMC-HGE, POST'U 2026, radiothérapie des cancers digestifs. [Texte](https://www.fmcgastro.org/texte-postu/postu-2026/la-place-de-la-radiotherapie-dans-les-cancers-digestifs-discutons-en-en-rcp-partie-2/)
 8. Ogura et al., ganglions latéraux, 2019. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC6366816)
+9. Knol et Keller, technique de la TME, Clin Colon Rectal Surg, 2020. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC7188504)
+10. American College of Surgeons, standards opératoires, rectum. [PDF](https://www.facs.org:443/media/ynobcwy0/rectum_operative_standard_oscs_manual.pdf)
+11. Macina et al., résection antérieure cœlioscopique pas à pas, ALES, 2019. [Texte intégral](https://ales.amegroups.org/article/view/5138/html)
+12. Wilkins et al., techniques d'amputation abdominopérinéale, Frontiers in Surgery, 2022. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC8907259)
+13. Pai et al., amputation extralévatorienne sélective, J Gastrointest Oncol, 2016. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC4880788)
+
+**Sans source ouverte à ce jour** : l'anastomose colo-anale manuelle, l'incision périnéale, l'iléostomie par cœlioscopie, les délais de fermeture et une partie de la prise en charge des complications viennent de l'enseignement classique.
 
 ## Questions d'oral
 ? CAT devant un adénocarcinome du rectum à 6 cm de la marge anale, T3 N+ M0 (annale 2020).

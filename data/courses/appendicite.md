@@ -88,22 +88,60 @@ Différentiels : adénite mésentérique, iléite de Crohn, diverticule de Mecke
 - **Grossesse** : chirurgie sans retard. Cœlioscopie possible à tous les trimestres par équipe entraînée, avec avis obstétrical.
 
 ## Principes opératoires
-### Cœlioscopie
-1. Décubitus dorsal, bras gauche le long du corps, vessie vide. Antibioprophylaxie.
-2. Trocart ombilical, puis deux trocarts sus-pubien et iliaque gauche. Trendelenburg, roulis gauche.
-3. Exploration. Suivre les bandelettes coliques jusqu'à la base appendiculaire. Vérifier grêle terminal, annexes et pelvis.
-4. **Section du mésoappendice** et hémostase de l'artère appendiculaire.
-5. **Ligature à la base** en zone saine, section, extraction en sac.
-6. Base nécrosée : agrafage avec une collerette cæcale saine. Rarement, résection iléocæcale.
-7. **Aspirer le pus** dans le Douglas, les gouttières et sous le foie. Prélever.
+### Appendicectomie cœlioscopique, étape par étape
+**Voie de référence** [1]
+1. Décubitus dorsal, bras gauche le long du corps, **vessie vide**. Antibioprophylaxie. Opérateur à gauche.
+2. **Trois trocarts** : optique à l'ombilic en ouvert, puis 5 mm sus-pubien et 5 ou 12 mm en fosse iliaque gauche.
+3. Trendelenburg, côté gauche en bas.
+4. **Explorer** : appendice, grêle terminal, annexes, vésicule, sigmoïde. Prélever le pus.
+5. Suivre les **bandelettes du côlon** jusqu'à la base. Appendice rétrocæcal : libérer le cæcum.
+6. **Saisir le méso ou la pointe, sans percer l'appendice.**
+7. Ouvrir une fenêtre à la base entre l'appendice et son méso [4].
+8. **Couper le méso** : coagulation, clips ou lacet. L'artère appendiculaire est dans son bord libre.
+9. **Fermer la base en zone saine** par un ou deux lacets, puis couper [4]. **Pas d'enfouissement** [3].
+10. **Base nécrosée** : agrafeuse avec une collerette de cæcum sain. Cæcum atteint : résection iléocæcale.
+11. **Extraction en sac.**
+12. **Aspirer** le Douglas, la gouttière droite et sous le foie. Pas de lavage ni de drain systématiques [1].
+13. Vérifier l'hémostase et la base. Fermer l'aponévrose des orifices de 10 mm ou plus.
 
-### Voie de McBurney
-Incision iliaque droite, dissociation des muscles, ouverture du péritoine, extériorisation du cæcum, ligature du méso et de la base. Médiane si péritonite généralisée ou doute.
+**Convertir** : base non contrôlée, saignement, adhérences majeures, instabilité.
+
+### Appendicectomie par voie iliaque droite, étape par étape [5]
+**Quand** : cœlioscopie indisponible ou contre-indiquée.
+1. Point de **McBurney** : union du tiers externe et du tiers moyen de la ligne entre l'épine iliaque et l'ombilic.
+2. Incision oblique, ou horizontale de **Lanz**, plus esthétique. De 3 à 8 cm.
+3. Ouvrir l'**aponévrose de l'oblique externe** dans le sens de ses fibres.
+4. **Écarter sans les couper** l'oblique interne et le transverse.
+5. Soulever le péritoine entre deux pinces, l'ouvrir. Prélever le liquide.
+6. Trouver le cæcum, suivre une bandelette jusqu'à la base. Extérioriser doucement.
+7. **Couper le méso par prises successives**, chacune liée au fil résorbable 2-0 ou 3-0. Méso œdématié : les pinces glissent, attention au saignement.
+8. **Écraser la base**, la lier au fil résorbable 2-0, couper. Enfouissement non nécessaire.
+9. Appendice normal : dérouler le dernier mètre de grêle, voir les annexes.
+10. Aspirer, laver si souillé.
+11. Fermer péritoine, muscles rapprochés, aponévrose. **Peau laissée ouverte 2 à 3 jours** si très contaminée.
+
+**Difficulté** : agrandir vers le muscle droit. Si cela ne suffit pas, **médiane**. Ne pas forcer par une petite incision.
+
+### Péritonite généralisée
+Cœlioscopie si stable et équipe entraînée, sinon **médiane**. Appendicectomie, toilette de tous les quadrants, prélèvements. Voir la fiche péritonite aiguë.
+
+### Plastron et abcès
+- **Abcès** : antibiotiques et drainage guidé, ou chirurgie d'emblée en équipe experte.
+- **Plastron découvert au bloc** : ne pas arracher. Drainer et antibiotiques si la base est inaccessible.
+- Rechercher une tumeur ensuite, surtout avec l'âge.
 
 ### Découverte d'une tumeur
 - Ne pas rompre l'appendice. Extraction protégée.
 - **Mucocèle** : appendicectomie sans rupture avec base saine, exploration péritonéale.
-- **Tumeur neuroendocrine** : ≤ 1 cm, appendicectomie en général suffisante ; > 2 cm, colectomie droite ; entre les deux, décision selon facteurs de risque.
+- **Tumeur neuroendocrine** [6] :
+
+| Taille | Conduite |
+|---|---|
+| **< 1 cm, R0, G1 ou G2** | Appendicectomie suffisante |
+| **1 à 2 cm** | Zone discutée, RCP. En faveur d'une colectomie droite : > 15 mm, G2, emboles, méso envahi sur plus de 3 mm, base, R1 |
+| **≥ 2 cm** | Colectomie droite avec curage |
+
+Ganglions atteints : environ 2,5 % sous 1 cm, 31 % de 1 à 2 cm, 64 % au-delà [6]. La recommandation ENETS 2023 existe, seul son résumé a été lu [7].
 - **Adénocarcinome** : bilan, RCP et le plus souvent colectomie droite.
 
 **Pièce toujours envoyée en anatomopathologie.**
@@ -127,7 +165,7 @@ Incision iliaque droite, dissociation des muscles, ouverture du péritoine, ext�
 | Pyléphlébite | Antibiotiques, anticoagulation à discuter |
 
 ## Controverses
-- **Antibiotiques ou chirurgie** : les antibiotiques évitent une opération immédiate, mais avec récidives et surveillance. L'appendicectomie reste le traitement définitif.
+- **Antibiotiques ou chirurgie** : les antibiotiques évitent une opération immédiate, mais avec récidives et surveillance. L'appendicectomie reste le traitement définitif. **Chez l'enfant**, un essai de 936 patients publié en 2025 trouve 34 % d'échecs à 1 an avec les antibiotiques contre 7 % après chirurgie : les antibiotiques y sont inférieurs [8].
 - **Abcès** : opérer tôt en équipe experte ou drainer d'abord ; l'âge et le risque tumoral influencent la suite.
 - **Appendice normal à la cœlioscopie** : ablation suggérée si aucune autre cause, avec un faible niveau de preuve.
 - **Délai de 24 heures** : il s'applique à la forme non compliquée, pas au sepsis ni à la péritonite.
@@ -136,8 +174,13 @@ Incision iliaque droite, dissociation des muscles, ouverture du péritoine, ext�
 1. WSES Jerusalem, édition 2025, JAMA Surgery 2026. [Résumé](https://boa.unimib.it/handle/10281/616542)
 2. Adaptation africaine des recommandations WSES 2025, décembre 2026. [J Clin Med](https://mdpi-res.com/d_attachment/jcm/jcm-15-09432/article_deploy/jcm-15-09432-v2.pdf?version=1796348745)
 3. WSES Jerusalem 2020. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC7386163/)
+4. Bonatti, technique cœlioscopique, Minimally Invasive Surgery, 2019. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC6545795)
+5. Adwok, appendicectomie ouverte, South Sudan Medical Journal, 2016. [PDF](https://www.southsudanmedicaljournal.com/assets/files/Journals/vol_9_iss_2_may_16/SSMJ_9_2_Open_appendicectomy.pdf)
+6. Tumeurs neuroendocrines de l'appendice, Curr Treat Options Oncol, 2023. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC10271885)
+7. ENETS 2023, tumeurs neuroendocrines de l'appendice, résumé lu dans PubMed. [DOI](https://doi.org/10.1111/jne.13332)
+8. St Peter et al., chirurgie ou antibiotiques chez l'enfant, Lancet, 2025, résumé lu dans PubMed. [DOI](https://doi.org/10.1016/S0140-6736%2824%2902420-6)
 
-Les scores détaillés, la technique, les seuils des tumeurs neuroendocrines et l'ordre de grandeur des récidives relèvent de l'enseignement classique.
+**Sans source ouverte à ce jour** : l'installation et la place exacte des trois trocarts, la conduite devant un plastron au bloc, la mucocèle et une partie des complications viennent de l'enseignement classique.
 
 ## Questions d'oral
 ? Quels patients peuvent recevoir un traitement antibiotique seul ?

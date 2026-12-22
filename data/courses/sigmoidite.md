@@ -92,20 +92,84 @@ Différentiels : cancer perforé, colite ischémique, maladie de Crohn, appendic
 - Contre-indication relative à l'anastomose : choc, vasopresseurs, ischémie, dénutrition sévère, corticothérapie forte, opérateur non entraîné.
 
 ## Principes opératoires
-### Sigmoïdectomie élective
-1. À distance de la poussée, en général 6 semaines ou plus, par cœlioscopie si possible.
-2. Ports, exploration, libération du sigmoïde. **Identifier l'uretère gauche** ; sonde urétérale dans les cas difficiles.
-3. Dissection proche du côlon possible en l'absence de doute carcinologique, en préservant l'artère rectale supérieure si possible. Si doute : exérèse carcinologique.
-4. **Section distale sur le haut rectum**, au-delà de la jonction rectosigmoïdienne, pour limiter les récidives.
-5. Section proximale en côlon souple. Tous les diverticules n'ont pas à être enlevés.
-6. Mobilisation de l'angle gauche si besoin. Anastomose sans tension, test d'étanchéité.
-7. **Fistule colovésicale** : séparation, suture vésicale si orifice visible, sonde urinaire.
+### Règles de la sigmoïdectomie pour diverticules
+- **En bas : couper sur le haut rectum**, au-delà de la jonction rectosigmoïdienne. C'est ce qui prévient la récidive.
+- **En haut : côlon souple.** Tous les diverticules n'ont pas à être enlevés.
+- **Garder l'artère mésentérique inférieure et la rectale supérieure** si possible : moins de complications mineures dans une revue de 2025 [6].
+- **Angle gauche** : à libérer seulement si l'anastomose est tendue [6].
+- **Doute sur un cancer** : résection carcinologique, avec ligature à l'origine.
+- Délai habituel : environ 6 semaines après la poussée [6].
 
-### Urgence
-- Prélèvements, toilette péritonéale, **résection du segment perforé**.
-- **Résection-anastomose** avec iléostomie de protection, ou **Hartmann** : fermeture du moignon rectal et colostomie iliaque gauche.
-- Une simple dérivation sans résection laisse le foyer septique en place.
-- **Pièce systématiquement adressée en anatomopathologie**, à la recherche d'un cancer.
+### Sigmoïdectomie élective par cœlioscopie, étape par étape [7, 8]
+**Voie préférée**
+1. Double abord, Trendelenburg, côté droit en bas. Sonde urétérale gauche à discuter dans les formes difficiles.
+2. **Quatre trocarts** : 10 mm près de l'ombilic à droite, 12 mm en fosse iliaque droite, 5 mm en hypocondre droit, 5 mm au flanc gauche.
+3. Exploration : inflammation, abcès, fistule, grêle accolé.
+4. Commencer **en zone saine**, au-dessus et au-dessous de l'inflammation.
+5. Décoller de dedans en dehors ou l'inverse. **Voir l'uretère gauche avant toute section.**
+6. Couper le méso **près du côlon**, en gardant l'axe rectal supérieur.
+7. Libérer la gouttière gauche, puis l'angle gauche si besoin.
+8. Libérer le **haut rectum**, reconnu à la disparition des bandelettes. Section à l'agrafeuse.
+9. Extraction par une courte incision protégée, section en amont en côlon souple, enclume.
+10. **Anastomose colorectale circulaire.** Collerettes, test à l'air.
+11. **Pièce en anatomopathologie.**
+
+**Convertir** : inflammation pelvienne majeure, uretère non vu, saignement.
+
+### Fistule colovésicale [7, 8]
+1. Séparer le sigmoïde du **dôme vésical**, au doigt ou à l'aspirateur, en restant côté côlon.
+2. Orifice petit ou non visible : pas de résection vésicale. **Suture en deux plans** si orifice visible. Résection du dôme si les bords sont mauvais.
+3. **Tester la vessie** en la remplissant.
+4. Sigmoïdectomie et anastomose. Épiploon entre les deux sutures si possible.
+5. Sonde urinaire gardée plusieurs jours, cystographie selon la réparation.
+
+**Résultats** : 21 fistules opérées par cœlioscopie, sans récidive ni décès [8].
+
+### Sigmoïdectomie élective par laparotomie
+**Quand** : cœlioscopie contre-indiquée ou impossible.
+1. Médiane, exploration.
+2. Ouvrir la gouttière gauche, décoller le côlon, repérer l'uretère.
+3. Couper le méso près du côlon. Libérer le haut rectum et le couper.
+4. Section en amont, anastomose, test. Fermeture.
+
+### Urgence : péritonite
+
+| Patient | Geste |
+|---|---|
+| **Stable, opérateur colorectal** | **Résection et anastomose**, avec ou sans iléostomie |
+| **Choc, immunodépression, fragilité** | **Hartmann** |
+| **Instable, à réanimer** | **Damage control** en deux temps |
+| Purulent, très sélectionné | Lavage cœlioscopique, pas en routine |
+
+**Résection par laparotomie, étape par étape**
+1. **Médiane.** Prélever le liquide, aspirer, laver.
+2. Trouver et contrôler la perforation.
+3. Libérer le sigmoïde au ras du côlon. **L'uretère gauche peut être attiré dans l'inflammation.**
+4. Couper le méso **près du côlon**, sauf doute de cancer.
+5. **Couper en bas au haut rectum**, en haut en côlon souple.
+6. **Anastomose** : colorectale manuelle ou mécanique, test, iléostomie latérale selon le risque.
+7. **Hartmann** : fermer le rectum à l'agrafeuse ou à la main, le repérer. **Colostomie iliaque gauche** à travers le muscle droit, sans tension.
+8. Lavage, drain selon le cas, fermeture. Peau laissée ouverte si très souillée.
+9. **Pièce en anatomopathologie : chercher un cancer.**
+
+*Une dérivation seule laisse le foyer septique en place.*
+
+**Par cœlioscopie** : mêmes temps, chez un patient **stable** et avec une équipe entraînée. Conversion facile.
+
+**Damage control** [9]
+1. **Premier temps** : résection courte du segment perforé, bouts agrafés, lavage, fermeture sous vide.
+2. Réanimation.
+3. **Second temps à 24 ou 48 heures** : anastomose avec ou sans iléostomie, ou colostomie.
+- Sur 256 patients : anastomose chez 73 %, fistule 13 %, mortalité 9 %. Aucun essai randomisé.
+
+**Lavage cœlioscopique, étape par étape** [10]
+1. **Péritonite purulente seulement.** Matières ou trou visible : résection.
+2. Quatre trocarts, aspirer et prélever le pus.
+3. **Ne pas mobiliser le sigmoïde.**
+4. Laver tous les quadrants avec **5 à 10 litres** de sérum tiède, jusqu'à un liquide clair.
+5. **Deux drains** : Douglas et fosse iliaque gauche.
+6. Pas d'amélioration : scanner et résection.
+- **Risque** : laisser une perforation ou un cancer. Coloscopie ensuite.
 
 ## Suites postopératoires
 - Réhabilitation améliorée. Antibiotiques 4 jours après contrôle de la source chez un patient qui évolue bien.
@@ -137,8 +201,13 @@ Différentiels : cancer perforé, colite ischémique, maladie de Crohn, appendic
 3. ASCRS 2026, diverticulite gauche. [Dis Colon Rectum](https://doi.org/10.1097/DCR.0000000000004382), à lire en complément
 4. LADIES, Hartmann contre anastomose, 2019. [Résumé](https://www.qxmd.com/r/31178342)
 5. SCANDIV, résultats à 5 ans, 2021. [JAMA Surgery](https://jamanetwork.com/journals/jamasurgery/fullarticle/2774478)
+6. Amodio et al., principes techniques en chirurgie élective, J Clin Med, 2025, résumé lu dans PubMed. [DOI](https://doi.org/10.3390/jcm14248645)
+7. Di Buono et al., fistule colovésicale par cœlioscopie, 2020. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC7876919)
+8. Abbass et al., cœlioscopie et fistules diverticulaires, 2013. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC3866070)
+9. Sohn et al., damage control, revue systématique, BMC Surgery, 2021. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC7968247)
+10. Gervaz et Ambrosetti, lavage cœlioscopique, World J Gastrointest Surg, 2016. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC4872065)
 
-Les étapes opératoires, les délais de fermeture des stomies et les exemples d'antibiotiques relèvent de l'enseignement classique.
+**Sans source ouverte à ce jour** : les temps par laparotomie, le repère des bandelettes, la durée de la sonde urinaire, les délais de fermeture des stomies et les exemples d'antibiotiques viennent de l'enseignement classique.
 
 ## Questions d'oral
 ? Abcès pelvien de 6 cm sur sigmoïdite diverticulaire : prise en charge (annale).
