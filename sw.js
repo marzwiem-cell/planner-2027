@@ -1,5 +1,5 @@
 // Offline copy of the app. Raise VERSION with every release so devices pick up the new files together.
-const VERSION = 'v10';
+const VERSION = 'v11';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', ...['app', 'util', 'store', 'plan', 'courses', 'icons', 'scene', 'ui', 'views-home', 'views-study', 'views-calendar', 'views-care', 'views-finance', 'views-review', 'views-settings'].map(f => `js/${f}.js`), ...['cormorant-garamond-latin-500-normal', 'cormorant-garamond-latin-500-italic', 'cormorant-garamond-latin-600-normal', 'figtree-latin-wght-normal'].map(f => `fonts/${f}.woff2`), 'icons/icon-192.png', 'icons/icon-512.png', 'data/courses/index.json'];
 const NAME = 'planner-' + VERSION;
 self.addEventListener('install', e => e.waitUntil((async () => {
