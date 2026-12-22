@@ -3624,6 +3624,156 @@
    ]
   },
   {
+   "id": "blanc-a8",
+   "kind": "blanc",
+   "exam": "assist",
+   "title": "Assistanat practice paper 8",
+   "qs": [
+    {
+     "q": "Maladie de Crohn iléocæcale compliquée : place et principes de la chirurgie.",
+     "course": [
+      "crohn"
+     ],
+     "plan": [
+      [
+       "Confirmer et explorer",
+       [
+        "!Iléocoloscopie avec biopsies, entéro-IRM : longueur, sténoses, fistules",
+        "!Scanner en urgence : abcès, occlusion, perforation",
+        "!Écarter une tuberculose iléocæcale avant d'immunodéprimer",
+        "Périnée examiné, IRM pelvienne si lésions anales"
+       ]
+      ],
+      [
+       "Principes",
+       [
+        "!Maladie qui récidive : épargner le grêle",
+        "!Chirurgie programmée plutôt qu'en urgence, décision avec le gastroentérologue"
+       ]
+      ],
+      [
+       "Indications",
+       [
+        "!Sténose fibreuse symptomatique, fistule, abcès persistant, échec médical",
+        "Iléite courte non sténosante : résection cœlioscopique, alternative à l'infliximab",
+        "!Péritonite : chirurgie urgente, souvent avec stomie",
+        "Dysplasie de haut grade ou cancer : résection carcinologique"
+       ]
+      ],
+      [
+       "Abcès",
+       [
+        "!Antibiotiques IV et drainage guidé d'abord",
+        "!Résection à 2 à 4 semaines si indiquée"
+       ]
+      ],
+      [
+       "Préparer",
+       [
+        "!Sepsis drainé, nutrition, corticoïdes baissés",
+        "Biothérapie non arrêtée systématiquement ; HBPM ; stomie repérée"
+       ]
+      ],
+      [
+       "Résection iléocæcale",
+       [
+        "!Cœlioscopie en premier quand elle est possible",
+        "!Tout le grêle exploré, longueur restante notée",
+        "!Uretère droit et duodénum vus avant toute ligature",
+        "Fistule vers un organe sain : séparer, réparer l'organe",
+        "!Résection limitée, marges saines à l'œil, sans excision large du mésentère",
+        "!Anastomose latérolatérale mécanique ; Kono-S en alternative",
+        "!Stomie si plusieurs risques : sepsis, dénutrition, corticoïdes, choc"
+       ]
+      ],
+      [
+       "Stricturoplasties",
+       [
+        "!Sténoses multiples ou risque de grêle court ; jamais sur le côlon",
+        "Heineke-Mikulicz, Finney ou Michelassi selon la longueur"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "!Pièce en anatomopathologie",
+        "Fuite, abcès, fistule, grêle court",
+        "!Arrêt du tabac, prévention si risque élevé, coloscopie à 6 à 12 mois"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Polypose adénomateuse familiale : prise en charge chirurgicale et surveillance.",
+     "course": [
+      "paf"
+     ],
+     "plan": [
+      [
+       "Reconnaître",
+       [
+        "!100 adénomes ou plus, mutation APC, transmission dominante",
+        "Forme atténuée : moins de 100 ; polypose MUTYH : récessive",
+        "Desmoïdes, ostéomes, anomalies dentaires"
+       ]
+      ],
+      [
+       "Bilan",
+       [
+        "!Coloscopie complète, adénomes du rectum comptés à part",
+        "!Endoscopie haute avec vue de la papille",
+        "!Consultation d'oncogénétique et enquête familiale",
+        "Dépistage dès 12 ans dans la forme classique"
+       ]
+      ],
+      [
+       "Quand opérer",
+       [
+        "!Sans attendre : cancer, symptômes sévères, 1000 polypes ou plus",
+        "!À planifier : 100 à 1000 polypes, polype de plus de 10 mm, progression",
+        "Tenir compte des études, de la maturité et du risque de desmoïde"
+       ]
+      ],
+      [
+       "Quelle opération",
+       [
+        "!Colectomie totale et anastomose iléorectale : 5 adénomes rectaux ou moins, moins de 500 au côlon",
+        "!Coloproctectomie et réservoir iléoanal : 20 adénomes rectaux ou plus, environ 500 au côlon, ou mutation sévère",
+        "Entre les deux : décision partagée",
+        "Iléostomie définitive : cancer du très bas rectum, mauvais sphincter, desmoïde"
+       ]
+      ],
+      [
+       "Principes",
+       [
+        "!Rechercher une desmoïde et un cancer",
+        "!Anastomose iléorectale : artère rectale supérieure gardée, section vers le promontoire",
+        "!Réservoir en J sans tension, manchon rectal le plus court possible",
+        "Mucosectomie si adénomes du canal ou de la zone transitionnelle",
+        "Cancer : ligatures à l'origine, curage, exérèse totale du mésorectum au rectum",
+        "!Pièce en anatomopathologie"
+       ]
+      ],
+      [
+       "Surveillance à vie",
+       [
+        "!Rectum : au plus tard tous les 2 ans ; cancer possible, 6 à 33 % selon les séries",
+        "!Réservoir : à 12 mois, puis tous les ans",
+        "!Duodénum et papille : score de Spigelman, endoscopie d'abord"
+       ]
+      ],
+      [
+       "Tumeur desmoïde",
+       [
+        "!Stable : surveiller ; progression : traitement médical",
+        "!Mésentère : éviter la chirurgie première"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
    "id": "board-2020",
    "kind": "annale",
    "exam": "board",
