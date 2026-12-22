@@ -3255,6 +3255,375 @@
    ]
   },
   {
+   "id": "blanc-8",
+   "kind": "blanc",
+   "exam": "board",
+   "title": "Practice paper 8",
+   "qs": [
+    {
+     "q": "Carcinome hépatocellulaire sur cirrhose : diagnostic et choix du traitement.",
+     "course": [
+      "chc"
+     ],
+     "plan": [
+      [
+       "Dépister et reconnaître",
+       [
+        "!Cirrhose : échographie tous les 6 mois, avec ou sans alpha-fœtoprotéine",
+        "Dépistage, douleur, décompensation ou rupture"
+       ]
+      ],
+      [
+       "Affirmer",
+       [
+        "!Scanner ou IRM multiphasique : rehaussement artériel, puis lavage portal ou tardif",
+        "!Biopsie si l'aspect n'est pas typique",
+        "Extension : scanner thoracique, veines portes et sus-hépatiques, autres nodules"
+       ]
+      ],
+      [
+       "Évaluer le foie",
+       [
+        "!Child-Pugh, MELD, ascite, encéphalopathie",
+        "!Hypertension portale : gradient de plus de 10 mmHg ou plaquettes sous 100 000",
+        "!Futur foie restant : au moins 40 % sur cirrhose compensée"
+       ]
+      ],
+      [
+       "Classer",
+       [
+        "!BCLC, de 0 à D ; critères de Milan"
+       ]
+      ],
+      [
+       "Traiter en RCP",
+       [
+        "!Résection : tumeur unique, Child A, foie restant suffisant",
+        "!Ablation : première ligne si unique de moins de 2 cm",
+        "!Transplantation : cirrhose décompensée, dans les critères",
+        "!Chimioembolisation au stade intermédiaire",
+        "!Traitement systémique si invasion vasculaire ou métastase : associations d'immunothérapie",
+        "Embolisation portale si le foie restant est insuffisant"
+       ]
+      ],
+      [
+       "Cas particuliers",
+       [
+        "Rupture : réanimation, embolisation, résection à froid si possible",
+        "Pas d'immunothérapie adjuvante de routine"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "!Pièce en anatomopathologie, scanner ou IRM tous les 3 mois la première année",
+        "Traiter la maladie du foie"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Décrire l'hépatectomie droite par laparotomie.",
+     "course": [
+      "chc"
+     ],
+     "plan": [
+      [
+       "Avant d'inciser",
+       [
+        "!Volumétrie, embolisation portale si besoin, vaisseaux relus",
+        "Pression veineuse centrale basse, moins de 5 cmH₂O"
+       ]
+      ],
+      [
+       "Aborder",
+       [
+        "!Incision en J, exploration, échographie peropératoire",
+        "!Ligaments rond et falciforme coupés jusqu'à la veine cave sus-hépatique",
+        "Cholécystectomie, moignon cystique gardé"
+       ]
+      ],
+      [
+       "Contrôler",
+       [
+        "!Lac sur le pédicule : clampage de 15 minutes, levée de 5 minutes",
+        "!Artère hépatique droite puis branche portale droite liées séparément, ou pédicules glissoniens",
+        "Clamper avant de lier : le changement de couleur confirme le territoire"
+       ]
+      ],
+      [
+       "Couper le foie",
+       [
+        "!Ligne ischémique, vérifiée à l'échographie le long de la veine sus-hépatique médiane",
+        "Manœuvre de suspension, sauf si la tumeur touche la veine cave",
+        "!Branches V5 et V8 coupées, veine médiane gardée à gauche",
+        "!Canal droit coupé tard, dans le parenchyme, loin de la convergence"
+       ]
+      ],
+      [
+       "Libérer",
+       [
+        "Veines hépatiques accessoires liées devant la veine cave",
+        "!Veine sus-hépatique droite agrafée ou suturée",
+        "Foie droit mobilisé en dernier : approche antérieure"
+       ]
+      ],
+      [
+       "Contrôler et finir",
+       [
+        "!Hémostase, compresse blanche, test d'étanchéité par le canal cystique",
+        "Pas de drain systématique",
+        "!Pièce orientée en anatomopathologie"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Cholangiocarcinome périhilaire : bilan de résécabilité et principes du traitement chirurgical.",
+     "course": [
+      "cancer-voies-biliaires"
+     ],
+     "plan": [
+      [
+       "Reconnaître",
+       [
+        "!Ictère sans fièvre, prurit, amaigrissement",
+        "CA 19-9 augmenté aussi par la cholestase"
+       ]
+      ],
+      [
+       "Explorer",
+       [
+        "!Scanner et bili-IRM avant tout drainage",
+        "!Extension biliaire, artère, veine porte, atrophie, ganglions, métastases",
+        "Futur foie restant : plus de 40 % si cholestase prolongée"
+       ]
+      ],
+      [
+       "Préparer",
+       [
+        "!Drainage non systématique ; d'abord le futur foie restant",
+        "!Embolisation portale après drainage efficace si volume insuffisant",
+        "Vitamine K, nutrition, sepsis traité"
+       ]
+      ],
+      [
+       "Contre-indications",
+       [
+        "!Métastases, atteinte vasculaire bilatérale non reconstructible, foie restant insuffisant"
+       ]
+      ],
+      [
+       "Opérer",
+       [
+        "!Hépatectomie, segment I, voie biliaire et curage en bloc",
+        "!Type IIIa : droite ; type IIIb : gauche",
+        "!Artère et branche portale du côté gardé testées avant tout geste irréversible",
+        "!Marges biliaires distale et proximale en extemporané",
+        "!Hépaticojéjunostomie sur anse en Y",
+        "Résection portale courte possible si envahissement"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "!Pièce orientée, marges et ganglions en anatomopathologie",
+        "!Capécitabine adjuvante",
+        "Insuffisance hépatique, fuite biliaire, thrombose"
+       ]
+      ],
+      [
+       "Non résécable",
+       [
+        "Biopsie, gemcitabine-cisplatine et immunothérapie ; transplantation dans des cas très sélectionnés"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Métastases hépatiques bilobaires d'un cancer du côlon : stratégie thérapeutique.",
+     "course": [
+      "cancer-colon-meta"
+     ],
+     "plan": [
+      [
+       "Bilan",
+       [
+        "!Scanner thoraco-abdomino-pelvien, IRM hépatique avant chimiothérapie, coloscopie, ACE",
+        "!RAS, BRAF V600E, MMR ou MSI, HER2",
+        "TEP-scanner si une maladie extrahépatique changerait le projet"
+       ]
+      ],
+      [
+       "Décider en RCP",
+       [
+        "!Primitif compliqué ? Toutes les lésions traitables ? Biologie et état général ?",
+        "!Résécable : R0 possible avec foie restant suffisant",
+        "!Foie restant : 20 % si normal, 30 % après toxicité de la chimiothérapie, 40 % si cirrhose"
+       ]
+      ],
+      [
+       "Chimiothérapie",
+       [
+        "!Conversion si potentiellement résécable, imagerie toutes les 8 à 12 semaines",
+        "Éviter une chimiothérapie longue avant une résection facile",
+        "Immunothérapie si dMMR ou MSI-H"
+       ]
+      ],
+      [
+       "Hépatectomie en deux temps",
+       [
+        "!Premier temps : nettoyer le futur foie restant, occlure la branche portale droite",
+        "!Scanner volumétrique vers 4 semaines, absence de progression",
+        "!Deuxième temps : hépatectomie droite",
+        "20 à 30 % n'arrivent pas au deuxième temps"
+       ]
+      ],
+      [
+       "Autres moyens",
+       [
+        "!Ablation des lésions de 3 cm ou moins",
+        "Résections limitées avec échographie, marge d'au moins 1 mm",
+        "ALPPS : plus de résections, morbidité plus lourde",
+        "Transplantation : maladie seulement hépatique, non résécable, très sélectionnée"
+       ]
+      ],
+      [
+       "Primitif",
+       [
+        "!Asymptomatique et foie non résécable : chimiothérapie d'abord",
+        "Un seul temps seulement si les deux gestes sont simples"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "!Pièces numérotées en anatomopathologie",
+        "Récidive isolée : nouvelle résection ou ablation"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Colite aiguë grave compliquant une rectocolite hémorragique : prise en charge.",
+     "course": [
+      "colite-aigue-grave"
+     ],
+     "plan": [
+      [
+       "Reconnaître",
+       [
+        "!Truelove et Witts : au moins 6 selles sanglantes par jour et un signe général",
+        "Fièvre, tachycardie, anémie ou inflammation"
+       ]
+      ],
+      [
+       "Bilan",
+       [
+        "!Clostridioides difficile, coproculture, rectosigmoïdoscopie courte avec biopsies pour CMV",
+        "!Pas de coloscopie complète",
+        "Radiographie ; scanner si complication suspectée"
+       ]
+      ],
+      [
+       "Dès l'admission",
+       [
+        "!Équipe commune avec le chirurgien",
+        "!Méthylprednisolone 1 mg/kg/jour, 80 mg au plus",
+        "!HBPM même en cas de saignement",
+        "Correction du potassium et du magnésium, nutrition"
+       ]
+      ],
+      [
+       "Juger à J3",
+       [
+        "!Critères d'Oxford : plus de 8 selles, ou 3 à 8 selles et CRP de plus de 45 mg/l",
+        "!Échec et malade stable : infliximab ou ciclosporine",
+        "Réévaluer en 4 à 7 jours ; pas de sauvetages successifs de routine"
+       ]
+      ],
+      [
+       "Opérer",
+       [
+        "!Perforation, choc, hémorragie, mégacôlon toxique, échec du sauvetage",
+        "!Colectomie subtotale, iléostomie terminale, moignon rectal long",
+        "Cœlioscopie si stable ; médiane si choc, perforation ou grande distension",
+        "!Grêle exploré, section au promontoire, artère iléocolique gardée",
+        "!Pas de réservoir en urgence"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "!Pièce en anatomopathologie : RCH, Crohn, CMV, dysplasie",
+        "Rupture du moignon, abcès pelvien, thrombose",
+        "Reconstruction à distance"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Rectocolite hémorragique : indications et principes du traitement chirurgical programmé.",
+     "course": [
+      "rch"
+     ],
+     "plan": [
+      [
+       "Indications",
+       [
+        "!Échec ou intolérance du traitement médical, dépendance aux corticoïdes",
+        "!Dysplasie non contrôlable, cancer",
+        "!Sténose : cancer jusqu'à preuve du contraire"
+       ]
+      ],
+      [
+       "Avant d'opérer",
+       [
+        "!Écarter un Crohn : histologie relue, grêle, périnée",
+        "!Continence, dysplasie, projet de grossesse",
+        "Corticoïdes sous 20 mg par jour, nutrition, stomie repérée"
+       ]
+      ],
+      [
+       "Choisir l'opération",
+       [
+        "!Coloproctectomie et anastomose iléoanale sur réservoir en J : la référence",
+        "Iléostomie définitive : mauvais sphincter ou choix du malade",
+        "Anastomose iléorectale : rectum peu atteint et souple, sans dysplasie, surveillance à vie"
+       ]
+      ],
+      [
+       "Nombre de temps",
+       [
+        "!Trois : urgence, corticoïdes, dénutrition ou doute avec un Crohn",
+        "!Deux : programmé, bon état"
+       ]
+      ],
+      [
+       "Principes",
+       [
+        "!Nerfs hypogastriques et plexus pelvien protégés",
+        "!Exérèse totale du mésorectum si cancer ou dysplasie",
+        "!Réservoir d'environ 15 cm, sans tension ; manchon de 2 cm au maximum",
+        "Descente : racine du mésentère libérée jusqu'au troisième duodénum",
+        "Mucosectomie si dysplasie du bas rectum"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "!Pièces en anatomopathologie",
+        "!Fuite et sepsis pelvien : scanner, antibiotiques, drainage",
+        "Occlusion, déshydratation, sténose, baisse de la fertilité",
+        "!Pochite : ciprofloxacine ou métronidazole",
+        "Fermeture de la stomie vers 3 mois ; surveillance endoscopique selon le risque"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
    "id": "board-2020",
    "kind": "annale",
    "exam": "board",
