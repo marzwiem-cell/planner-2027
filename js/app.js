@@ -9,20 +9,23 @@ import * as C from './views-calendar.js';
 import * as K from './views-care.js';
 import * as F from './views-finance.js';
 import * as R from './views-review.js';
+import * as Q from './views-read.js';
 import * as Se from './views-settings.js';
 const VIEWS = { home: ['Home', 'home', H.home], study: ['Study', 'study', St.study], calendar: ['Calendar', 'calendar', C.calendar], habits: ['Habits', 'habits', K.habits], spiritual: ['Spiritual', 'spiritual', K.spiritual], care: ['Health and beauty', 'health', K.care], finances: ['Finances', 'finance', F.finance], review: ['Weekly review', 'review', R.review], settings: ['Settings', 'settings', Se.settings] };
-const INPUTS = { ...H.inputs, ...St.inputs, ...K.inputs, ...F.inputs, ...R.inputs, ...Se.inputs };
+// Reading pages that belong to the Spiritual view.
+const READ = { quran: ['Quran', Q.quranPage], 'adhkar-sabah': ['Adhkar Sabah', () => Q.adhkarPage('sabah')], 'adhkar-masaa': ['Adhkar Masaa', () => Q.adhkarPage('masaa')] };
+const INPUTS = { ...H.inputs, ...St.inputs, ...K.inputs, ...F.inputs, ...R.inputs, ...Q.inputs, ...Se.inputs };
 const LIVE = ['cq', 'notes', 'cnotes', 'well', 'rev'];   // saved while typing, without redrawing the page
 const $ = id => document.getElementById(id);
-const route = () => { const h = location.hash.slice(1) || 'home'; return h.startsWith('course-') ? ['study', h.slice(7)] : [VIEWS[h] ? h : 'home']; };
+const route = () => { const h = location.hash.slice(1) || 'home'; return h.startsWith('course-') ? ['study', h.slice(7)] : READ[h] ? ['spiritual', h] : [VIEWS[h] ? h : 'home']; };
 let last = '', levels = {}, updated = false;
 function draw() {
   const [v, id] = route(), key = v + (id || ''), same = key === last, y = scrollY, f = document.activeElement, fid = same && f?.id, selr = fid && f.selectionStart !== undefined ? (() => { try { return [f.selectionStart, f.selectionEnd]; } catch { return null; } })() : null;
   const fa = same && f?.dataset?.a ? [f.dataset.a, f.dataset.p] : null;
   applyLight(+U.nowTime().slice(0, 2));
   if (!same) K.resetDay();
-  const m = $('main'); m.innerHTML = (updated ? `<div class="note"><p><b>New course pages and improvements are ready.</b></p><button class="btn s" ${A('update')}>Update now</button></div>` : '') + (storageOk ? '' : '<div class="note"><p><b>This browser is not saving your data.</b> Private browsing or full storage can cause this. Save a backup in Settings before closing.</p></div>') + (id ? St.coursePage(id) : VIEWS[v][2]());
-  document.title = (id ? 'Study' : VIEWS[v][0]) + ' · Planner 2027';
+  const m = $('main'); m.innerHTML = (updated ? `<div class="note"><p><b>New course pages and improvements are ready.</b></p><button class="btn s" ${A('update')}>Update now</button></div>` : '') + (storageOk ? '' : '<div class="note"><p><b>This browser is not saving your data.</b> Private browsing or full storage can cause this. Save a backup in Settings before closing.</p></div>') + (READ[id] ? READ[id][1]() : id ? St.coursePage(id) : VIEWS[v][2]());
+  document.title = (READ[id]?.[0] || VIEWS[v][0]) + ' · Planner 2027';
   $('side').innerHTML = `<div class="brand">Planner<i>2027</i></div>` + Object.entries(VIEWS).map(([k, x]) => `<a href="#${k}" ${k === v ? 'aria-current="page"' : ''}>${icon(x[1])}${x[0]}</a>`).join('');
   const main4 = ['home', 'study', 'calendar', 'spiritual'];
   $('tab').innerHTML = main4.map(k => `<a href="#${k}" ${k === v ? 'aria-current="page"' : ''}>${icon(VIEWS[k][1])}${VIEWS[k][0]}</a>`).join('') + `<button ${A('more')} ${main4.includes(v) ? '' : 'aria-current="page"'}>${icon('more')}More</button>`;

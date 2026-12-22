@@ -2,6 +2,7 @@ import * as U from './util.js';
 import { S, save, day, editDay, score, PRAYERS, quranPages, quranPer, hasData, beautyOf, studyOf } from './store.js';
 import { icon } from './icons.js';
 import { A, head, on, field, bar, sheet, opts, toast } from './ui.js';
+import { readLink } from './views-read.js';
 import { prayerCards, adhkar, waterCard, walkCard, beautyCard, mealsRow, minToggle } from './views-home.js';
 const { esc } = U;
 let D0 = null; const cur = () => D0 || U.today();
@@ -13,7 +14,7 @@ export const week7 = (d, f) => `<div class="trend">${last7(d).map(x => `<span><i
 export function spiritual() {
   const d = cur(), D = day(d), n = PRAYERS.filter(([k]) => D.prayers[k]).length, pages = quranPages(d), goal = 5 * quranPer(d);
   return head('Spiritual', 'A quiet place for prayer, Quran and remembrance.', picker()) + `<div class="g g2"><div class="stack"><section class="card"><div class="ch"><h2>Five prayers</h2><span class="soft">${n} of 5</span></div>${prayerCards(d, false)}</section>
-  <section class="card"><div class="ch"><h2>Quran</h2><span class="soft">${pages} of ${goal} pages</span></div><div class="sym" style="margin-bottom:16px">${PRAYERS.map(([k, l]) => `<button class="sy qr" style="padding:15px 4px" aria-pressed="${!!D.quran[k]}" ${A('quran', d + ',' + k)}>${icon('quran')}<span>${l}<br>${quranPer(d)} ${quranPer(d) === 1 ? 'page' : 'pages'}</span></button>`).join('')}</div>${bar(pages / goal, 'go')}</section>
+  <section class="card"><div class="ch"><h2>Quran</h2><span class="soft">${pages} of ${goal} pages</span></div><div class="sym" style="margin-bottom:16px">${PRAYERS.map(([k, l]) => `<button class="sy qr" style="padding:15px 4px" aria-pressed="${!!D.quran[k]}" ${A('quran', d + ',' + k)}>${icon('quran')}<span>${l}<br>${quranPer(d)} ${quranPer(d) === 1 ? 'page' : 'pages'}</span></button>`).join('')}</div>${bar(pages / goal, 'go')}<div style="margin-top:16px">${readLink()}</div></section>
   <section class="card"><div class="ch"><h2>Adhkar</h2></div>${adhkar(d)}</section></div>
   <div class="stack"><section class="card"><div class="ch"><h2>Prayers, last seven days</h2></div>${week7(d, x => PRAYERS.filter(([k]) => day(x).prayers[k]).length / 5)}</section><section class="card"><div class="ch"><h2>Quran, last seven days</h2><span class="soft">${U.sum(last7(d).map(quranPages))} pages</span></div>${week7(d, x => quranPages(x) / (5 * quranPer(x)))}</section>
   <section class="card"><div class="ch"><h2>My targets</h2></div>${field('Quran pages with each prayer', `<input type="number" id="qp" data-i="qp" min="1" max="20" value="${S.settings.quranPages}">`)}</section></div></div>`;

@@ -51,3 +51,12 @@ nav.tab{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(
 .cd .evs{display:grid;gap:3px}@media(max-width:860px){.cd .evs{display:flex}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{nav,#toast,.noprint{display:none!important}main{margin:0}.card{box-shadow:none}}
+
+@font-face{font-family:Hafs;src:url(../fonts/UthmanicHafs.ttf) format("truetype");font-display:block}
+@font-face{font-family:Qalun;src:url(../fonts/UthmanicQaloun.ttf) format("truetype");font-display:block}
+@font-face{font-family:Amiri;src:url(../fonts/amiri-arabic-400-normal.woff2) format("woff2");font-display:swap}
+.reader{max-width:760px;margin-inline:auto}.ar,.quran{direction:rtl;color:var(--ink);overflow-wrap:break-word}.ar{font-family:Amiri,serif;line-height:2}.quran{font-family:Hafs,serif;line-height:2.05}.quran.qalun{font-family:Qalun,serif}
+.dhikr{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:14px;box-shadow:var(--sh);display:grid;gap:12px}.dhikr h2{font-size:22px}.dhikr>button{text-align:right;width:100%}.dhikr.ok{background:#F1F3E8;border-color:#CBD3BB}.dhikr details p{color:var(--soft);font:400 17px/1.8 Amiri,serif;margin-top:6px}.dhikr summary{color:var(--soft);font-size:14px;cursor:pointer}
+.cnt{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 18px;border-radius:99px;background:var(--mist);color:var(--green);font-weight:550}.cnt .num{font-size:24px}.dhikr.ok .cnt{background:var(--green);color:#F3EBD6}
+.mushaf{background:#FFFDF6;border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:4px;border-radius:14px;padding:22px clamp(16px,4vw,38px);margin:16px 4px}.mushaf p{text-align:justify}.mushaf .bas{text-align:center}.mushaf h2{font:inherit;font-family:Amiri,serif;text-align:center;color:var(--gold2);border-block:1px solid var(--gold);margin:12px 0;line-height:1.8}
+.qpick{display:grid;grid-template-columns:auto 1.6fr .7fr .7fr;gap:12px;align-items:end;margin-bottom:16px}@media(max-width:640px){.qpick{grid-template-columns:1.5fr 1fr 1fr}.qpick .chips{grid-column:1/-1}}.btn:disabled{opacity:.35}
