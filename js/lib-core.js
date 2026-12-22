@@ -2,7 +2,7 @@
 import * as U from './util.js';
 import { L } from './lib-db.js';
 export const STATUS = { want: 'Want to Read', reading: 'Currently Reading', hold: 'On Hold', finished: 'Finished', dropped: 'Abandoned' };
-export const newBook = o => ({ id: U.uid(), title: '', subtitle: '', authors: [], publisher: '', year: '', isbn: '', pages: 0, lang: '', cat: '', desc: '', edition: '', source: null, links: [], coverUrl: '', status: 'want', rating: 0, review: '', page: 0, pct: 0, by: 'page', chapter: '', started: '', finished: '', aim: '', shelves: [], files: [], lastFile: '', marks: [], pace: null, added: U.today(), addedAt: Date.now(), touched: 0, ...o });
+export const newBook = o => ({ id: U.uid(), title: '', subtitle: '', authors: [], publisher: '', year: '', isbn: '', pages: 0, lang: '', cat: '', desc: '', edition: '', source: null, links: [], coverUrl: '', status: 'want', rating: 0, review: '', page: 0, pct: 0, by: 'page', chapter: '', started: '', finished: '', aim: '', shelves: [], files: [], lastFile: '', marks: [], pace: null, audio: null, added: U.today(), addedAt: Date.now(), touched: 0, ...o });
 // Current page over total pages. A book followed by place in the text (EPUB, or no page count) uses that share instead.
 export const progress = b => b.status === 'finished' ? 100 : U.clamp(Math.floor(b.by === 'pct' ? b.pct : b.pages && b.page ? 100 * b.page / b.pages : b.pct || 0), 0, 100);
 export const where = b => b.status === 'finished' ? 'Finished' : b.by === 'pct' ? (b.pct ? `${progress(b)}%${b.chapter ? ', ' + b.chapter : ''}` : 'Not started') : b.page ? (b.pages ? `Page ${b.page} of ${b.pages}` : `Page ${b.page}`) : 'Not started';

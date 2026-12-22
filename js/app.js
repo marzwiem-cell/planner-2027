@@ -59,7 +59,7 @@ function draw() {
   if (pressed) { const e = [...m.querySelectorAll('[aria-pressed=true]')].find(x => x.dataset.a + ' ' + x.dataset.p === pressed); if (e?.matches('.tick,.sy,.chip,.cupb,.en button,.feel button') && !e.closest('.seg')) e.classList.add('pop'); pressed = ''; }
   if (same) { scrollTo(0, y); const e = fid ? $(fid) : fa ? [...m.querySelectorAll(`[data-a="${fa[0]}"]`)].find(x => x.dataset.p === fa[1]) : null; if (e) { e.focus({ preventScroll: true }); if (selr) try { e.setSelectionRange(...selr); } catch { /* not a text field */ } } } else scrollTo(0, 0);
   last = key; St.afterDraw(); Q.strandDraw(); Fo.afterDraw(); Lib.afterDraw(id, lib); Cine.afterDraw(id, v === 'cinema'); Tr.afterDraw(); if (v === 'vision') Vi.afterDraw(id); if (v === 'wishlist') Wi.afterDraw(); if (v === 'groceries') Gr.afterDraw();
-  if (!same) quietFor(id);
+  if (!same) { quietFor(id); Lib.quiet(id); }
   const reading = document.body.classList.contains('full') || v === 'study' && !!id && !tr || v === 'vision' && !!id || ['quran', 'adhkar-sabah', 'adhkar-masaa'].includes(id); document.documentElement.dataset.page = reading ? 'still' : '';
   Al.after(m, al, { same, v, id, pressed: act, reading, pct: +m.querySelector('.day-stem')?.dataset.pct || 0 });
 }

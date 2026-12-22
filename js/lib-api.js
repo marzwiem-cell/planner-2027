@@ -53,6 +53,20 @@ export async function search(s, page = 1) {
   got.forEach((g, i) => { const src = i ? 'gb' : 'ol'; if (g.status === 'rejected') { errs[src] = g.reason.kind || 'unreachable'; return; } for (const r of g.value.list) { const k = r.src + r.key; if (!seen.has(k)) { seen.add(k); list.push(r); } } });
   return { list, errs, more: got.some(g => g.status === 'fulfilled' && g.value.total > page * 20) };
 }
+// Free audiobooks: the recordings of LibriVox, kept at the Internet Archive.
+const IA = 'https://archive.org', SAYS = { en: 'eng OR English', fr: 'fre OR fra OR French', ar: 'ara OR Arabic', es: 'spa OR Spanish', it: 'ita OR Italian', de: 'ger OR deu OR German', pt: 'por OR Portuguese', tr: 'tur OR Turkish', ru: 'rus OR Russian', fa: 'per OR fas OR Persian', ja: 'jpn OR Japanese', zh: 'chi OR zho OR Chinese' }, tongue = x => { const s = String([x].flat()[0] || ''); return TO2[s] || Object.keys(SAYS).find(k => SAYS[k].split(' OR ').includes(s)) || (/^[a-z]{2,3}$/.test(s) ? s : ''); };
+const secsOf = t => /^[\d:.]+$/.test(t || '') ? String(t).split(':').reduce((a, x) => a * 60 + +x, 0) : 0;
+export async function searchAudio({ q, mode, f }, page = 1) {
+  const w = solr(q), part = { title: 'title', author: 'creator', subject: 'subject' }[mode], parts = ['collection:librivoxaudio', 'mediatype:audio']; if (w) parts.push(part ? `${part}:(${w})` : `(${w})`); if (f.lang) parts.push(`language:(${SAYS[f.lang] || f.lang})`); if (solr(f.author)) parts.push(`creator:(${solr(f.author)})`);
+  const p = new URLSearchParams({ q: parts.join(' AND '), rows: 20, page, output: 'json' }); ['identifier', 'title', 'creator', 'language', 'runtime'].forEach(x => p.append('fl[]', x)); p.append('sort[]', 'downloads desc');
+  try { const j = await get(`${IA}/advancedsearch.php?${p}`, { ol: true }); return { errs: {}, more: (j.response?.numFound || 0) > page * 20, list: (j.response?.docs || []).filter(d => d.title && /^[\w.-]+$/.test(d.identifier)).map(d => ({ src: 'lv', key: d.identifier, title: String([d.title].flat()[0]), authors: [d.creator || []].flat().map(String), lang: tongue(d.language), secs: secsOf(d.runtime), cover: `${IA}/services/img/${d.identifier}`, url: `${IA}/details/${d.identifier}` })) }; }
+  catch (e) { return { errs: { lv: e.kind || 'unreachable' }, more: false, list: [] }; }
+}
+// Its parts, in the small size meant for phones, or the only size there is.
+export async function recording(id) {
+  const j = await get(`${IA}/metadata/${encodeURIComponent(id)}`, { ol: true }), all = (j.files || []).filter(x => /\.mp3$/i.test(x.name)), small = all.filter(x => x.format === '64Kbps MP3'), list = small.length ? small : all.filter(x => /VBR/.test(x.format)).length ? all.filter(x => /VBR/.test(x.format)) : all, no = x => parseInt(x.track, 10) || 0, given = list.every(no) && new Set(list.map(no)).size === list.length, by = new Intl.Collator('en', { numeric: true });
+  return { desc: text([j.metadata?.description || ''].flat().join('\n')), tracks: list.sort((a, b) => given ? no(a) - no(b) : by.compare(a.name, b.name)).map(x => ({ n: x.name, t: String(x.title || all.find(y => y.name === x.original)?.title || x.name.replace(/(_64kb)?\.mp3$/i, '').replace(/_+/g, ' ')), s: Math.round(secsOf(x.length)), z: +x.size || 0 })) };
+}
 // The editions of an Open Library work, and its description.
 export async function editions(r, offset = 0) {
   const j = await get(`${OL}${r.key}/editions.json?limit=50&offset=${offset}`, { ol: true });

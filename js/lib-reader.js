@@ -6,6 +6,7 @@ import * as D from './lib-db.js';
 import { openPdf, openEpub, pdfLib, FileError } from './lib-files.js';
 import { noteForm, blankNote, setStatus } from './lib-acts.js';
 import * as M from './lib-marks.js';
+import { textOf } from './lib-audio.js';
 import { still } from './alive.js';
 import { leaf, under } from './lib-turn.js';
 const { esc } = U, { L, book } = D, $ = id => document.getElementById(id);
@@ -13,7 +14,7 @@ let R = null, jump = null;                       // R: what is open now. jump: a
 const PAINT = { light: ['#FFFDF8', '#38352F', '#456652'], paper: ['#F3E9D2', '#3F382C', '#5B4A22'], sage: ['#E4E9DA', '#2F3A31', '#3F5F49'], dark: ['#1F1A16', '#D9CDBB', '#DCC48F'] };
 export const isReader = id => !!id?.startsWith('open-');
 export const holds = id => !!R && R.key === id && !!$('rstage');
-const parse = id => { const [, b, f] = id.split('-'), bk = book(b); return { bk, file: bk?.files.find(x => x.id === f) || bk?.files.find(x => x.id === bk.lastFile) || bk?.files[0] }; };
+const parse = id => { const [, b, f] = id.split('-'), bk = book(b); const l = bk ? textOf(bk) : []; return { bk, file: l.find(x => x.id === f) || l.find(x => x.id === bk.lastFile) || l[0] }; };
 const btn = (name, ic, label, p = '') => `<button class="ib" ${A(name, p)} aria-label="${label}">${icon(ic)}</button>`;
 export function readerPage(id) {
   const { bk, file } = parse(id); if (!file) return `<div class="rdr"><div class="rmsg"><p>This file is no longer in your library.</p><a class="btn" href="#library">Back to the library</a></div></div>`;

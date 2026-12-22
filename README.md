@@ -7,4 +7,5 @@
 - EPUB reading: [epub.js](https://github.com/futurepress/epub.js) 0.3.93, BSD 2-Clause, and [JSZip](https://github.com/Stuk/jszip) 3.10.2, used under the MIT License (vendor/epub).
 - Reading fonts: Literata, Lora and Atkinson Hyperlegible Next, SIL Open Font License 1.1 (vendor/fonts, with each licence).
 - Book details: [Open Library](https://openlibrary.org) and Google Books, asked only when a search is made.
+- Free audiobooks: recordings by [LibriVox](https://librivox.org), public domain, searched and played from the [Internet Archive](https://archive.org) only when asked.
 - Film details and pictures: [TMDB](https://www.themoviedb.org), asked only with the user's own key. This product uses the TMDB API but is not endorsed or certified by TMDB. The logo belongs to TMDB (icons/tmdb.svg, taken from Simple Icons).
