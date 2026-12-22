@@ -74,24 +74,73 @@ Marge envahie ou inférieure à 1 mm, exérèse fragmentée, tumeur peu différe
 
 ## Principes opératoires
 ### Règles communes
-1. Préparation : correction de l'anémie et de la dénutrition, préhabilitation, antibioprophylaxie, préparation colique selon protocole.
-2. Exploration : foie, péritoine, ovaires, tumeur.
-3. **Ligature des pédicules à leur origine**, exérèse du mésocôlon intact en bloc, marges suffisantes.
+1. Corriger anémie et dénutrition, préhabilitation. Antibioprophylaxie, préparation colique selon protocole.
+2. Explorer : foie, péritoine, ovaires, tumeur, seconde tumeur. **Organe envahi : résection en bloc, sans décoller.**
+3. **Ligature des vaisseaux à leur origine**, mésocôlon intact, au moins 12 ganglions.
 4. Anastomose bien vascularisée, sans tension.
-5. **Pièce orientée en anatomopathologie** : pTNM, marges, ganglions, emboles, MMR si non fait.
+5. **Pièce orientée en anatomopathologie** : pTNM, marges, ganglions, emboles, engainements, MMR.
 
-### Colectomie droite
-- Ligature des vaisseaux iléocoliques, coliques droits s'ils existent, et de la branche droite de la colique moyenne.
-- Décollement en respectant **uretère droit, vaisseaux gonadiques, duodénum et tête du pancréas**. Attention au tronc de Henle.
-- Anastomose iléocolique, intra ou extracorporelle.
+### Colectomie droite par laparotomie, étape par étape [8]
+1. Décubitus dorsal, **médiane** ou transverse droite. Exploration.
+2. Deux façons de commencer :
+    - **vaisseaux d'abord** : tendre le pédicule iléocolique, ouvrir le méso autour, entrer dans le plan avasculaire devant le rétropéritoine ;
+    - **décollement d'abord** : libérer le cæcum et l'iléon, suivre le fascia de Toldt jusqu'à l'angle droit.
+3. **Repérer le duodénum**, l'uretère droit et les vaisseaux génitaux, laissés en arrière.
+4. **Lier à l'origine** les vaisseaux iléocoliques, coliques droits s'ils existent, et la **branche droite de la colique moyenne**.
+5. Couper le ligament gastrocolique, abaisser l'angle droit.
+6. **Tronc gastrocolique de Henle** : pas de traction, ses branches se déchirent.
+7. Couper l'iléon à environ 10 cm de la valvule, puis le transverse, bien vascularisé [9].
+8. **Anastomose iléotransverse latéro-latérale**, manuelle ou mécanique. Pas de torsion.
+9. Fermer la brèche, hémostase, fermeture.
+
+**Résultats** : sur 450 patients, commencer par les vaisseaux était plus court (138 contre 166 minutes) avec un peu moins de sang perdu. Survie non différente [8].
+
+### Colectomie droite cœlioscopique, étape par étape [9, 10, 11]
+1. Jambes écartées à plat plutôt que gynécologique, pression sous 12 mmHg [11].
+2. **Opérateur à gauche. Cinq trocarts** : optique de 10 mm sous l'ombilic, 12 mm à gauche, 5 mm à gauche, deux de 5 mm à droite [10].
+3. Exploration. Tête en bas, côté gauche en bas, grêle à gauche.
+4. **Tendre le pédicule iléocolique**, inciser le péritoine environ 2 cm dessous [9].
+5. Décoller de dedans en dehors : mésocôlon en avant, **duodénum et pancréas en arrière**.
+6. **Clipper et couper les vaisseaux iléocoliques** au bord de la veine mésentérique supérieure.
+7. Suivre cette veine vers le haut : colique droite, veines du tronc de Henle, branche droite de la colique moyenne.
+8. Tête relevée : ouvrir le ligament gastrocolique, abaisser l'angle droit.
+9. Ouvrir la gouttière droite, libérer le cæcum.
+10. Section de l'iléon et du transverse à l'agrafeuse.
+11. **Anastomose dans le ventre** : latéro-latérale, orifice fermé en deux plans. Moins de complications que l'anastomose au dehors dans une revue [11].
+12. **Extraction par une incision de Pfannenstiel protégée** : moins d'éventrations que par la médiane [11]. Fermer les orifices de 12 mm.
+
+**Étendue** : exérèse complète du mésocôlon avec curage D2. **Pas de D3 systématique** : plus de ganglions, mais plus de plaies vasculaires, sans gain de survie démontré [11].
 
 ### Angle droit et transverse
-Colectomie droite élargie avec ligature de la colique moyenne à l'origine ; colectomie transverse dans des cas choisis.
+- **Angle droit** : colectomie droite élargie, artère colique moyenne liée à l'origine. Ajouter la gastroépiploïque droite et les ganglions du pylore selon le siège [10].
+- **Transverse** : colectomie transverse dans des cas choisis, sinon colectomie droite ou gauche élargie.
 
-### Colectomie gauche et sigmoïdectomie
-- Ligature de l'artère mésentérique inférieure ou de la colique gauche selon le siège, et de la veine mésentérique inférieure.
-- Repérage de **l'uretère gauche**, préservation des nerfs hypogastriques, mobilisation de l'angle gauche.
-- Anastomose colorectale ou colocolique, test d'étanchéité.
+### Colectomie gauche et sigmoïdectomie par laparotomie
+1. Double abord, **médiane**, exploration.
+2. Ouvrir la gouttière gauche, décoller le mésocôlon. **Voir l'uretère gauche avant de lier.**
+3. **Ligature** :
+    - sigmoïde : **artère mésentérique inférieure** à 1 ou 2 cm de l'aorte pour garder les nerfs, ou juste après la colique gauche ;
+    - côlon gauche : colique gauche et branche gauche de la colique moyenne.
+4. **Veine mésentérique inférieure** au bord inférieur du pancréas.
+5. **Angle gauche** : ouvrir le ligament gastrocolique, entrer dans l'arrière-cavité, aller vers le pôle inférieur de la rate **sans tirer**. **Garder l'arcade marginale** [12].
+6. Couper avec 5 à 7 cm de marge.
+7. **Anastomose** : colorectale à la pince circulaire, ou colocolique manuelle ou mécanique.
+8. Vérifier couleur, absence de tension et étanchéité. Fermeture.
+
+### Colectomie gauche et sigmoïdectomie cœlioscopiques [13, 14]
+1. Double abord, Trendelenburg, côté droit en bas. Opérateur à droite pour le sigmoïde.
+2. **Quatre trocarts** : optique au-dessus de l'ombilic, un à sa droite, 12 mm en fosse iliaque droite, 5 mm au flanc gauche.
+3. Soulever le sigmoïde, ouvrir le péritoine au **promontoire**. Garder les **nerfs hypogastriques** en arrière.
+4. Isoler l'artère mésentérique inférieure, la clipper, la couper. **Uretère et vaisseaux génitaux** refoulés en arrière.
+5. Décoller le fascia de Toldt de dedans en dehors.
+6. Couper la veine mésentérique inférieure au bord du pancréas.
+7. **Angle gauche** : libéré si l'anastomose risque d'être tendue ; toujours pour une tumeur du côlon gauche.
+8. Ouvrir la gouttière gauche.
+9. Couper le haut rectum à l'agrafeuse.
+10. Extraction sus-pubienne protégée, section en amont. **Vert d'indocyanine** possible.
+11. Placer l'enclume, **anastomose circulaire** sous contrôle de la vue. Collerettes complètes, test à l'air.
+
+**Convertir** : envahissement complexe, saignement, anatomie incertaine, distension.
 
 ## Suites postopératoires
 - Réhabilitation : lever et alimentation précoces, analgésie épargnant les morphiniques, retrait rapide de la sonde.
@@ -125,8 +174,15 @@ Colectomie droite élargie avec ligature de la colique moyenne à l'origine ; co
 5. ATOMIC, ASCO 2025. [ASCO Post](https://ascopost.com/articles/2025/06-june/adjuvant-use-of-atezolizumab-plus-chemotherapy-in-dna-mismatch-repair-deficient-colon-cancer/)
 6. ESMO 2020, cancer du côlon localisé. [Page ESMO](https://www.esmo.org/Guidelines/Gastrointestinal-Cancers/Early-Colon-Cancer), à lire en complément
 7. JSCCR 2024, recommandations japonaises. [Texte](https://link.springer.com/10.1007/s10147-025-02899-8)
+8. Xu et al., colectomie droite ouverte, PLoS ONE, 2015. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC4697815/)
+9. Laparoscopic Right Colectomy, Open Manual of Surgery, Vanderbilt. [PDF](https://www.vumc.org/global-surgical-atlas/sites/default/files/public_files/PDF/Laparoscopic-Right-Colectomy.pdf)
+10. Nguyen et al., colectomie droite entièrement cœlioscopique, World J Surg Oncol, 2023. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC10161467)
+11. Grüter et al., preuves pour chaque étape, Annals of Surgery Open, 2023. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC10735091)
+12. Colectomie, StatPearls. [Page](https://www.statpearls.com/point-of-care/22717)
+13. Macina et al., résection antérieure pas à pas, ALES, 2019. [Texte intégral](https://ales.amegroups.org/article/view/5138/html)
+14. Oner et al., colectomie gauche cœlioscopique, ALES, 2023. [Texte intégral](https://ales.amegroups.org/article/view/9084/html)
 
-Les étapes opératoires, la thromboprophylaxie et la prise en charge des complications relèvent de l'enseignement classique.
+**Sans source ouverte à ce jour** : l'ordre des temps de la colectomie gauche ouverte, la distance de ligature à l'aorte, la thromboprophylaxie et la prise en charge des complications viennent de l'enseignement classique.
 
 ## Questions d'oral
 ? Quel bilan devant un adénocarcinome du côlon droit ?
