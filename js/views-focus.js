@@ -77,12 +77,15 @@ const barH = 66, firstSeen = k => k.findIndex(e => e.getBoundingClientRect().bot
 const toBlock = (i, off = 0) => { const e = kids()[i]; if (e) scrollTo(0, Math.max(0, e.getBoundingClientRect().top + scrollY - barH - 8 + off * e.offsetHeight)); };
 on('r-size', n => { const i = firstSeen(kids()); S.read.text = U.clamp((+S.read.text || 18) + +n, 14, 28); save(); setTimeout(() => toBlock(i)); });
 on('r-toc', id => { sheet('Contents', courseBody(id)?.toc.map((h, i) => `<button type="button" class="lk" style="text-align:left" lang="fr" ${A('r-jump', i + 1)}>${esc(h)}</button>`).join('')); return false; });
-on('r-jump', n => { document.getElementById('dlg').close(); setTimeout(() => toBlock(kids().findIndex(e => e.id === 's' + n)), 60); return false; });
+// Closing the contents redraws the page, so the jump waits for that redraw.
+let aim = '';
+on('r-jump', n => { aim = 's' + n; document.getElementById('dlg').close(); return false; });
 const rid = () => location.hash.startsWith('#read-') ? location.hash.slice(6) : '';
 const where = () => { const k = kids(), i = firstSeen(k), s = k.slice(0, i + 1).filter(e => e.tagName === 'H2').pop(), max = document.documentElement.scrollHeight - innerHeight, e = document.getElementById('rsec'), p = document.getElementById('rprog'); if (e && s) e.textContent = s.textContent; if (p) p.style.width = (max > 0 ? Math.min(100, 100 * scrollY / max) : 0) + '%'; return { i, s: s?.textContent || '', off: k[i] ? Math.max(0, Math.min(.95, (barH + 8 - k[i].getBoundingClientRect().top) / (k[i].offsetHeight || 1))) : 0 }; };
 export function afterDraw() {
   const id = rid(); if (!id || !kids().length || !courseBody(id)) return;
   if (shown !== id) { shown = id; const p = course(id).place; if (p?.i > 0) setTimeout(() => { toBlock(p.i, p.off); where(); }, 30); }
+  if (aim) { toBlock(kids().findIndex(e => e.id === aim)); aim = ''; }
   setTimeout(where, 40);
 }
 addEventListener('scroll', () => { const id = rid(); if (!id || shown !== id) return; const w = where(); clearTimeout(saveT); saveT = setTimeout(() => { if (rid() === id && w.i >= 0) { S.courses[id] = { ...course(id), place: { i: w.i, off: +w.off.toFixed(2), s: w.s } }; save(); } }, 500); }, { passive: true });
