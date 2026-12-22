@@ -2497,6 +2497,137 @@
    ]
   },
   {
+   "id": "blanc-a5",
+   "kind": "blanc",
+   "exam": "assist",
+   "title": "Assistanat practice paper 5",
+   "qs": [
+    {
+     "q": "Achalasie de l'œsophage : diagnostic et traitement.",
+     "course": [
+      "achalasie"
+     ],
+     "plan": [
+      [
+       "Évoquer",
+       [
+        "!Dysphagie aux solides et aux liquides, régurgitations non acides, toux nocturne",
+        "Douleur thoracique, amaigrissement ; reflux qui ne répond pas aux IPP"
+       ]
+      ],
+      [
+       "Confirmer",
+       [
+        "!Endoscopie en premier, biopsies et rétrovision : éliminer un cancer du cardia",
+        "!Manométrie haute résolution : relaxation insuffisante du sphincter, péristaltisme absent",
+        "Transit baryté : queue de radis, dilatation, stase"
+       ]
+      ],
+      [
+       "Classer",
+       [
+        "!Type I : pas de contraction ; type II : pressurisation ; type III : spastique",
+        "Score d'Eckardt : succès si 3 ou moins"
+       ]
+      ],
+      [
+       "Choisir",
+       [
+        "!Types I et II : Heller avec valve partielle, POEM ou dilatation",
+        "!Type III : POEM préféré",
+        "Dilatation : ballon de 30 mm d'abord ; risque de perforation",
+        "Toxine botulique : si aucun traitement durable n'est possible",
+        "Mégaœsophage après échecs : œsophagectomie"
+       ]
+      ],
+      [
+       "Préparer",
+       [
+        "!Régime liquide, œsophage vidé, séquence rapide"
+       ]
+      ],
+      [
+       "Heller et Dor",
+       [
+        "!Cœlioscopie, face antérieure de l'œsophage, vagues repérés",
+        "!Myotomie : 6 à 7 cm sur l'œsophage, 2 à 3 cm sur l'estomac",
+        "!Endoscopie ou test d'étanchéité ; brèche suturée et couverte",
+        "!Valve partielle, pas de Nissen"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "!Fièvre ou douleur thoracique : perforation, scanner opacifié",
+        "Dysphagie persistante : myotomie trop courte ; éliminer un cancer si récidive",
+        "À 5 ans : efficacité proche, plus de reflux acide après POEM"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Ingestion de caustiques chez l'adulte : conduite à tenir en urgence.",
+     "course": [
+      "caustiques"
+     ],
+     "plan": [
+      [
+       "Accueillir",
+       [
+        "!Voies aériennes : voix rauque, stridor ou dyspnée, intubation précoce",
+        "!Ne pas faire vomir, ne pas neutraliser, ni charbon, ni sonde à l'aveugle",
+        "!Produit, quantité, heure, accident ou intention ; centre antipoison",
+        "À jeun, remplissage, antalgiques"
+       ]
+      ],
+      [
+       "Évaluer",
+       [
+        "!Choc, défense, emphysème ; une bouche normale n'élimine rien",
+        "pH, lactate, plaquettes, calcium, créatinine ; bilan normal non rassurant"
+       ]
+      ],
+      [
+       "Imagerie",
+       [
+        "!Scanner injecté cou, thorax, abdomen, 3 à 6 heures après l'ingestion",
+        "!Grade III, aucun rehaussement : nécrose transmurale",
+        "Grade IIa : sténose dans 17 % ; IIb : 83 %",
+        "Endoscopie : scanner impossible, doute sur l'œsophage ou enfant"
+       ]
+      ],
+      [
+       "Sans nécrose transmurale",
+       [
+        "!Pas de chirurgie, surveillance, nouveau scanner si aggravation",
+        "Alimentation orale dès que possible, sinon entérale"
+       ]
+      ],
+      [
+       "Avec nécrose transmurale",
+       [
+        "!Opérer au plus tôt, retirer toute la nécrose évidente",
+        "!Laparotomie, exploration complète, les deux faces de l'estomac",
+        "!Estomac seul : gastrectomie totale, pas de gastrectomie partielle",
+        "!Œsophage et estomac : œsogastrectomie par stripping, œsophagostomie cervicale",
+        "!Fibroscopie bronchique avant l'œsophagectomie",
+        "!Jéjunostomie d'alimentation ; pas de reconstruction de l'œsophage en urgence",
+        "Pièces en anatomopathologie"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "!Avis psychiatrique pour tous avant la sortie",
+        "Nécrose évolutive, fuite du moignon duodénal, nécrose trachéobronchique",
+        "Sténose, reconstruction après au moins 6 mois, risque de carcinome épidermoïde"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
    "id": "board-2020",
    "kind": "annale",
    "exam": "board",
