@@ -137,7 +137,7 @@ Dans une grande série internationale citée, la fuite survient chez 11,4 % des 
 - **Surveillance après réponse complète** : les résultats SANO à 2 ans sont encourageants. Recul plus long, protocole strict et accès rapide à la chirurgie sont nécessaires.
 - **cT2N0** : la stadification est imparfaite et le bénéfice du traitement préopératoire reste discuté.
 - **Anastomose thoracique ou cervicale** : siège tumoral, expérience et conséquences d'une fuite guident le choix.
-- **Dérivés PD-L1** : seuils et tests varient selon le médicament.
+- **Tests PD-L1** : seuils et tests varient selon le médicament.
 - **Jéjunostomie et drainage pylorique** : utilisation selon les équipes.
 
 ## Références

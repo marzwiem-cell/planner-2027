@@ -9,7 +9,13 @@ export const examNow = () => [...S.settings.exams].sort((a, b) => a.date < b.dat
 export const missed = () => S.tasks.filter(t => t.status !== 'done' && t.date < U.today());
 const STATUS = { new: 'Not started', doing: 'In progress', done: 'Completed' };
 export const title = t => t.course && byId[t.course] ? byId[t.course].title : t.title || TYPES[t.type];
-export const taskRow = (t, date) => `<div class="task ${t.status === 'done' ? 'done' : ''}">${tick(t.status === 'done', 'task', t.id, title(t) + ' done')}<div>${t.course ? `<a class="t" lang="fr" href="#course-${t.course}">${esc(title(t))}</a>` : `<button class="t" ${A('task-info', t.id)}>${esc(title(t))}</button>`}<span class="m">${date ? U.short(t.date) + ', ' : ''}${esc(t.course || t.title ? TYPES[t.type] + ', ' : '')}${U.hm(t.actual ?? t.mins)}${t.list?.length ? `, ${t.list.length} courses` : ''}${t.type === 'mock' ? `, part ${t.part || 1}` : ''}</span></div><button class="ib" ${A('task-menu', t.id)} aria-label="Options for ${esc(title(t))}">${icon('more')}</button></div>`;
+// A course too long for one session is learnt in parts; say which one, so the second does not read as a repeat.
+const typeLabel = t => {
+  if (!t.course || !['learn', 'deepen'].includes(t.type)) return TYPES[t.type];
+  const l = S.tasks.filter(x => x.course === t.course && x.type === t.type && x.exam === t.exam).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : a.slot - b.slot || a.n - b.n);
+  return l.length > 1 ? `${TYPES[t.type]}, part ${l.indexOf(t) + 1} of ${l.length}` : TYPES[t.type];
+};
+export const taskRow = (t, date) => `<div class="task ${t.status === 'done' ? 'done' : ''}">${tick(t.status === 'done', 'task', t.id, title(t) + ' done')}<div>${t.course ? `<a class="t" lang="fr" href="#course-${t.course}">${esc(title(t))}</a>` : `<button class="t" ${A('task-info', t.id)}>${esc(title(t))}</button>`}<span class="m">${date ? U.short(t.date) + ', ' : ''}${esc(t.course || t.title ? typeLabel(t) + ', ' : '')}${U.hm(t.actual ?? t.mins)}${t.list?.length ? `, ${t.list.length} courses` : ''}${t.type === 'mock' ? `, part ${t.part || 1}` : ''}</span></div><button class="ib" ${A('task-menu', t.id)} aria-label="Options for ${esc(title(t))}">${icon('more')}</button></div>`;
 
 export function replan(from, tasks = S.tasks) {
   const r = buildPlan({ courses: COURSES, settings: S.settings, events: S.events, tasks, progress: S.courses, from });
@@ -81,7 +87,7 @@ export function coursePage(id) {
   ${field('Priority in the plan', `<select id="ct" data-i="ctier" data-p="${id}">${opts([[1, '1, focused (1 h)'], [2, '2, standard (2 h)'], [3, '3, major (3 h)']], x.tier || c.tier)}</select>`)}
   <button class="btn o s" ${A('rev-new', id)}>Schedule a revision</button></section>
   <section class="card"><div class="ch"><h2>My notes</h2></div><textarea id="cn" data-i="cnotes" data-p="${id}" style="min-height:140px" aria-label="My notes on this course">${esc(x.notes)}</textarea></section>
-  <section class="card"><div class="ch"><h2>In my plan</h2></div>${sess.slice(0, 14).map(t => `<div class="task" style="grid-template-columns:auto 1fr">${tick(t.status === 'done', 'task', t.id, 'Done')}<span><span class="t">${TYPES[t.type]}</span><span class="m">${U.short(t.date)}, ${U.hm(t.mins)}</span></span></div>`).join('') || '<p class="soft">Not scheduled yet.</p>'}</section></aside></div>`;
+  <section class="card"><div class="ch"><h2>In my plan</h2></div>${sess.slice(0, 14).map(t => `<div class="task" style="grid-template-columns:auto 1fr">${tick(t.status === 'done', 'task', t.id, 'Done')}<span><span class="t">${typeLabel(t)}</span><span class="m">${U.short(t.date)}, ${U.hm(t.mins)}</span></span></div>`).join('') || '<p class="soft">Not scheduled yet.</p>'}</section></aside></div>`;
 }
 const setC = (id, o) => { S.courses[id] = { ...course(id), ...o }; save(); };
 const find = id => S.tasks.find(t => t.id === id);
