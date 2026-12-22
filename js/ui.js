@@ -18,7 +18,7 @@ export function toast(msg, undo) {
 // Opens a form in a dialog. onSave gets the form data; return a string to show an error and stay open.
 export function sheet(title, body, onSave, { save = 'Save', extra = '' } = {}) {
   const d = document.getElementById('dlg');
-  d.innerHTML = `<form><div class="row sp"><h2>${title}</h2><button type="button" class="ib" data-x aria-label="Close">${icon('close')}</button></div>${body}<p class="err" role="alert" style="color:#8A4434" hidden></p><div class="row wrap">${onSave ? `<button class="btn">${save}</button>` : ''}${extra}</div></form>`;
+  d.innerHTML = `<form><div class="row sp"><h2>${title}</h2><button type="button" class="ib" data-x aria-label="Close">${icon('close')}</button></div>${body}<p class="err" role="alert" style="color:var(--red)" hidden></p><div class="row wrap">${onSave ? `<button class="btn">${save}</button>` : ''}${extra}</div></form>`;
   const f = d.querySelector('form');
   d.querySelector('[data-x]').onclick = () => d.close();
   d.onclick = e => { if (e.target === d && !onSave) d.close(); };

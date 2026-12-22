@@ -4,6 +4,7 @@ import { icon, wreath, glass, EVENT_CATS } from './icons.js';
 import { A, tick, bar, head, sheet, on, toast, field, opts } from './ui.js';
 import { TYPES, restReason, inRamadan } from './plan.js';
 import { byId } from './courses.js';
+import { focusLink } from './views-focus.js';
 import { taskRow, missed, examNow } from './views-study.js';
 const { esc } = U;
 export const eventsOn = d => S.events.filter(e => U.occursOn(e, d)).sort((a, b) => (a.time || '') < (b.time || '') ? -1 : 1);
@@ -43,16 +44,17 @@ export function home() {
   const greet = h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
   const ex = examNow(), rest = restReason(s, S.events, d), tk = tasksOn(d), miss = missed(), up = upcoming(d, 120), ev = eventsOn(d), rem = reminders(d);
   const line = D.min ? 'A gentle day. These few things are enough.' : rest ? `${esc(rest)}. No study is planned today.` : d < s.studyStart ? `Your study plan opens ${U.short(s.studyStart)}.` : st.planned ? `${U.hm(st.planned)} of study planned${st.done ? `, ${U.hm(st.done)} completed` : ''}.` : 'Nothing is scheduled for study today.';
+  const nx = tk.length ? '' : S.tasks.filter(t => t.status !== 'done' && t.date > d).map(t => t.date).sort()[0];
   const t3 = [0, 1, 2].map(i => D.top3[i] || { t: '', done: false });
-  return `<section class="hero"><div><p>${U.fmt(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p><h1>${greet}${s.name ? ',<br>' + esc(s.name) : ''}</h1><p style="max-width:40ch">${line}</p></div>
+  return `<section class="hero"><p class="date">${U.fmt(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p><div><h1>${greet}${s.name ? ',<br>' + esc(s.name) : ''}</h1><p style="max-width:40ch">${line}</p></div>
   <button class="ringb" ${A('score', d)} aria-label="Today ${sc.pct}%. See how it is calculated">${wreath(sc.pct)}<span><span class="num">${sc.pct}%</span><small>of today</small></span></button>
   <div class="acts row wrap">${minToggle(d)}${ex ? `<span class="cd2">${esc(ex.name)} in <b>${U.diff(d, ex.date)}</b> days</span>` : ''}</div></section>
   ${!s.welcomed ? `<div class="note"><p><b>Welcome.</b> Import your starter file to add your name and important dates, or begin with an empty planner.</p><span class="row wrap"><button class="btn s" ${A('import')}>Import a file</button><button class="btn o s" ${A('welcome')}>Set up by hand</button></span></div>` : ''}
   ${miss.length ? `<div class="note"><p><b>${U.hm(U.sum(miss.map(t => t.mins)))} of earlier study is still open.</b> The planner can spread it over the coming days, keeping each day at its normal length.</p><span class="row wrap"><button class="btn s" ${A('redistribute')}>Spread it out</button><button class="btn o s" ${A('go', 'study')}>See it first</button></span></div>` : ''}
   ${rem.map(([e, o]) => `<div class="note"><p>${icon('bell')} <b>${esc(e.title)}</b> is ${inDays(U.diff(d, o)).toLowerCase()}, ${U.short(o)}.</p></div>`).join('')}
   <div class="g g2"><div class="stack">
+    <section class="card gild"><div class="ch"><h2>${tk.length ? "Today's study" : 'Next study day'}</h2><a href="#study">Open planner</a></div>${tk.length ? sessions(d, tk, D.min) : `<p class="soft">${nx ? `${U.fmt(nx, { weekday: 'long', day: 'numeric', month: 'long' })}. ${rest ? 'Enjoy the time off until then.' : ''}` : 'No sessions planned.'}</p>${nx ? tasksOn(nx).slice(0, 3).map(t => taskRow(t)).join('') : ''}`}${tk.length || S.focus ? `<div style="margin-top:14px">${focusLink()}</div>` : ''}</section>
     <section class="card"><div class="ch"><h2>Three priorities</h2></div>${t3.map((t, i) => `<div class="task ${t.done ? 'done' : ''}">${tick(t.done, 'top3', d + ',' + i, 'Priority ' + (i + 1) + ' done')}<input class="bare" id="top${i}" data-i="top3" data-p="${d},${i}" value="${esc(t.t)}" placeholder="${['What matters most today?', 'And then?', 'If there is room'][i]}" maxlength="120" aria-label="Priority ${i + 1}"></div>`).join('')}</section>
-    <section class="card"><div class="ch"><h2>Today's study</h2><a href="#study">Open planner</a></div>${tk.length ? sessions(d, tk, D.min) : `<p class="soft">${rest ? esc(rest) + '. Enjoy the time off.' : d < s.studyStart ? `Your first session is ${U.short(s.studyStart)}.` : 'No sessions today.'}</p>`}</section>
     <section class="card"><div class="ch"><h2>Prayer and Quran</h2><a href="#spiritual">${quranPages(d)} of ${5 * quranPer(d)} pages</a></div>${prayerCards(d)}<a class="lk" href="#quran">Read the Quran, page ${S.read.page}${icon('right')}</a>${D.min ? '' : adhkar(d)}</section>
     <section class="card"><div class="ch"><h2>${D.min ? 'Basic care' : 'Care routine'}</h2><a href="#care">Edit</a></div>${beautyCard(d)}</section>
   </div><div class="stack">

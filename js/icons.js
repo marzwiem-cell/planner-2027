@@ -27,6 +27,7 @@ const P = {
   walk: '<circle cx="13" cy="4.5" r="1.7"/><path d="M8 11.5 10.5 8.5l3 .3 1.5 3 2.5 1.2M11.5 8.7 11 14l3 2.5 1 4.5M11 14l-1.5 3.5L7 21"/>',
   glass: '<path d="M6 4h12l-1.5 16.5h-9zM6.7 11c2-1.2 3.5 1.2 5.3 0s3.3 1.2 5.3 0"/>',
   sleep: '<path d="M3 18.5V7M3 15h18v3.5M21 15v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11.5" r="1.8"/>', 
+  timer: '<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 2.8h5M12 2.8v2.7"/>',
   leaf: '<path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14zM5 19 14 10"/>',
   check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', plus: '<path d="M12 5v14M5 12h14"/>', undo: '<path d="M9 5 4.5 9.5 9 14M4.5 9.5H15a4.5 4.5 0 0 1 0 9h-3"/>',
   left: '<path d="m14.5 5.5-6.5 6.5 6.5 6.5"/>', right: '<path d="m9.5 5.5 6.5 6.5-6.5 6.5"/>', close: '<path d="M6 6l12 12M18 6 6 18"/>', flag: '<path d="M6 21V4M6 5c4-2 7 2 12 0v9c-5 2-8-2-12 0"/>',
@@ -35,14 +36,15 @@ const P = {
 export const icon = (n, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || P.leaf}</svg>`;
 export const EVENT_CATS = { birthday: ['Birthday', '#B8965A'], anniversary: ['Anniversary', '#A97C62'], family: ['Family', '#8A9A7B'], professional: ['Professional', '#4C6A78'], medical: ['Medical', '#6E8F8B'], exam: ['Examination', '#23432F'], travel: ['Travel', '#7A7FA0'], deadline: ['Deadline', '#9A5B4B'], personal: ['Personal', '#8C7A5E'] };
 
-// The day's wreath: olive leaves that open one by one as the day fills.
-export function wreath(pct, id = 'w') {
-  const n = 28, on = Math.round(n * pct / 100); let s = '';
+// The day's wreath: olive leaves and golden berries that open one by one as the day fills, around a fine golden ring.
+export function wreath(pct, id = 'w', label = "of today's plan") {
+  const n = 32, on = Math.round(n * pct / 100), arc = 2 * Math.PI * 64; let s = '', dots = '';
   for (let i = 0; i < n; i++) {
-    const a = i * 360 / n, out = i % 2;
-    s += `<g transform="rotate(${a} 100 100)"><path class="lf ${i < on ? 'on' : ''}" style="transition-delay:${i * 18}ms" d="M100 ${out ? 17 : 23}c4 -4 9 -5 16 ${out ? -7 : 5}c-3 ${out ? 7 : 4} -9 ${out ? 9 : 2} -16 ${out ? 7 : -5}z"/></g>`;
+    const out = i % 2;
+    s += `<g transform="rotate(${Math.floor(i / 2) * 22.5} 100 100)"><path class="lf ${i < on ? 'on' : ''}" style="transition-delay:${i * 18}ms" d="${out ? 'M103 20C107 9 119 3 133 6C129 17 116 25 103 20Z' : 'M103 21C109 17 121 20 129 32C118 36 106 31 103 21Z'}"/>${out ? '<path class="vein" d="M105 19Q117 14 129 8"/>' : ''}</g>`;
+    if (i % 4 === 1) dots += `<circle class="bry ${i < on ? 'on' : ''}" cx="100" cy="17.5" r="3.1" transform="rotate(${Math.floor(i / 2) * 22.5 - 3} 100 100)"/>`;
   }
-  return `<svg class="wreath" viewBox="-6 -6 212 212" role="img" aria-label="${pct}% of today's plan" data-pct="${pct}" id="${id}"><circle cx="100" cy="100" r="80" class="stem"/>${s}</svg>`;
+  return `<svg class="wreath" viewBox="-8 -8 216 216" role="img" aria-label="${pct}% ${label}" data-pct="${pct}" id="${id}"><circle cx="100" cy="100" r="80" class="stem"/>${s}${dots}<circle cx="100" cy="100" r="68.5" class="rim"/><circle cx="100" cy="100" r="64" class="trk"/><circle cx="100" cy="100" r="64" class="arc" transform="rotate(-90 100 100)" stroke-dasharray="${(arc * Math.min(100, pct) / 100).toFixed(1)} ${arc.toFixed(1)}" ${pct ? '' : 'stroke-opacity="0"'}/></svg>`;
 }
 export function glass(r) {
   const y = 190 - 168 * Math.min(1, r);
