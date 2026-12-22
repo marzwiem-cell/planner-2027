@@ -1,0 +1,1644 @@
+{
+ "papers": [
+  {
+   "id": "blanc-1",
+   "kind": "blanc",
+   "exam": "board",
+   "title": "Practice paper 1",
+   "qs": [
+    {
+     "q": "Cholécystite aiguë lithiasique grade III de Tokyo : définition et conduite à tenir.",
+     "course": [
+      "cholecystite"
+     ],
+     "plan": [
+      [
+       "Définir",
+       [
+        "!Cholécystite certaine : signe local, signe général et imagerie (TG18)",
+        "!Grade III : au moins une dysfonction d'organe",
+        "Dysfonctions : vasopresseurs, conscience, PaO2/FiO2 < 300, oligurie ou créatinine > 2 mg/dl, INR > 1,5, plaquettes < 100 000/mm³"
+       ]
+      ],
+      [
+       "Évaluer",
+       [
+        "Bilan : NFS, CRP, bilan hépatique, lipase, créatinine, hémostase, hémocultures",
+        "Échographie, scanner injecté si doute ou forme compliquée",
+        "Terrain : ASA et Charlson ; chercher une LVBP"
+       ]
+      ],
+      [
+       "Réanimer",
+       [
+        "!Réanimation, remplissage, antibiothérapie probabiliste, correction des défaillances"
+       ]
+      ],
+      [
+       "Décider",
+       [
+        "!Chirurgie précoce seulement si défaillance rénale ou cardiovasculaire rapidement réversible, Charlson ≤ 3, ASA ≤ II et centre expert",
+        "!Sinon drainage vésiculaire urgent, puis cholécystectomie différée si l'état le permet",
+        "Facteurs péjoratifs : dysfonction neurologique ou respiratoire, bilirubine ≥ 2 mg/dl"
+       ]
+      ],
+      [
+       "Opérer et suivre",
+       [
+        "Cœlioscopie, vue critique ; vue impossible : cholécystectomie subtotale",
+        "Pièce en anatomopathologie, consultation avec le résultat"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Conduite à tenir devant une plaie de la voie biliaire principale découverte à J5 d'une cholécystectomie cœlioscopique.",
+     "course": [
+      "plaie-voie-biliaire"
+     ],
+     "plan": [
+      [
+       "Reconnaître",
+       [
+        "!Toute évolution anormale après cholécystectomie est une plaie jusqu'à preuve du contraire",
+        "Bile dans le drain, douleur, fièvre, cholépéritoine, ou ictère et prurit",
+        "Relire le compte rendu opératoire"
+       ]
+      ],
+      [
+       "Explorer",
+       [
+        "!Scanner injecté avec temps artériel : collection, dilatation, artère hépatique droite",
+        "!Bili-IRM : cartographie complète",
+        "CPRE si la continuité est conservée ; cholangiographie percutanée pour les canaux exclus"
+       ]
+      ],
+      [
+       "Classer",
+       [
+        "!Strasberg A à E, et niveau par rapport à la convergence (E1 à E5)",
+        "Lésion artérielle associée, présence d'un sepsis"
+       ]
+      ],
+      [
+       "Traiter dans l'ordre",
+       [
+        "!Réanimer et traiter le sepsis, drainer la bile, cartographier, puis réparer",
+        "Type A : drainage et CPRE avec sphinctérotomie ou prothèse",
+        "!Transfert en centre expert pour une plaie majeure"
+       ]
+      ],
+      [
+       "Réparer",
+       [
+        "!Hépaticojéjunostomie en Y : canal sain qui saigne, bouche large selon Hepp-Couinaud, sans tension",
+        "!Éviter la période de 2 à 6 semaines ; après 6 semaines chez un patient drainé et nourri"
+       ]
+      ],
+      [
+       "Informer et suivre",
+       [
+        "Information honnête du patient et de la famille",
+        "Bilan de cholestase tous les 6 mois pendant 3 à 5 ans : sténose, angiocholites",
+        "Pièces en anatomopathologie"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Traumatismes fermés du pancréas : classification et indications thérapeutiques.",
+     "course": [
+      "trauma-duodenopancreatique"
+     ],
+     "plan": [
+      [
+       "Poser la question clé",
+       [
+        "!Le canal pancréatique est-il rompu, et à gauche ou à droite de l'axe mésentérique ?"
+       ]
+      ],
+      [
+       "Diagnostiquer",
+       [
+        "Mécanisme : guidon, volant, ceinture ; signes souvent retardés",
+        "!Lipase répétée à partir de 3 à 6 heures : normale au début, elle n'exclut rien",
+        "!Scanner injecté, à répéter à 12 à 24 heures si doute ; IRM si canal incertain",
+        "CPRE chez un patient stable"
+       ]
+      ],
+      [
+       "Classer selon l'AAST",
+       [
+        "!I et II : contusion ou plaie, canal intact",
+        "!III : section distale ou canal distal atteint",
+        "!IV : section proximale ou ampoule ; V : destruction de la tête",
+        "WSES : tout patient instable est de classe IV"
+       ]
+      ],
+      [
+       "Indiquer",
+       [
+        "I et II : surveillance, ou hémostase et drain si laparotomie",
+        "!III : pancréatectomie distale, rate conservée si patient stable et vaisseaux sains",
+        "IV : centre expert ; hémostase et drainage large si instable",
+        "!V : damage control, DPC en deux temps"
+       ]
+      ],
+      [
+       "Prévenir et traiter les complications",
+       [
+        "!Fistule pancréatique, 8 à 33 % : drainage, nutrition, stent",
+        "Pseudokyste, pseudo-anévrisme (embolisation) ; pièce en anatomopathologie"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Pancréatite aiguë biliaire : place de la CPRE et de la cholécystectomie.",
+     "course": [
+      "pancreatite-aigue"
+     ],
+     "plan": [
+      [
+       "Affirmer la pancréatite et sa cause",
+       [
+        "!Deux critères sur trois : douleur, lipase ≥ 3 fois la normale, imagerie",
+        "Échographie dans les 24 à 48 heures : lithiase et VBP ; ALAT > 3 fois la normale évocatrice"
+       ]
+      ],
+      [
+       "Évaluer la gravité",
+       [
+        "!Atlanta révisée : légère, modérément grave, grave si défaillance > 48 heures"
+       ]
+      ],
+      [
+       "Placer la CPRE",
+       [
+        "!Angiocholite associée : CPRE dans les 24 heures",
+        "!Obstruction persistante sans angiocholite : bili-IRM ou écho-endoscopie, puis CPRE si calcul",
+        "Pas de CPRE en urgence sans obstruction"
+       ]
+      ],
+      [
+       "Placer la cholécystectomie",
+       [
+        "!Forme légère : pendant la même hospitalisation, avant la sortie",
+        "!Forme nécrosante : différer jusqu'à régression de l'inflammation et des collections",
+        "Patient inopérable : sphinctérotomie à discuter"
+       ]
+      ],
+      [
+       "Décrire le geste",
+       [
+        "Vérifier douleur, alimentation et bilan hépatique",
+        "Cœlioscopie, vue critique, cholangiographie si doute",
+        "Vésicule en anatomopathologie"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Conduite à tenir devant un adénocarcinome de la vésicule découvert sur la pièce de cholécystectomie.",
+     "course": [
+      "cancer-vesicule"
+     ],
+     "plan": [
+      [
+       "Relire",
+       [
+        "!Histologie : T exact, côté foie ou péritoine, canal cystique, ganglion, emboles",
+        "!Compte rendu opératoire : rupture, bile répandue, extraction en sac"
+       ]
+      ],
+      [
+       "Faire le bilan",
+       [
+        "Scanner thoraco-abdominal, IRM hépatique et biliaire, CA 19-9 et ACE, RCP"
+       ]
+      ],
+      [
+       "Décider selon le T",
+       [
+        "!T1a, marges saines : cholécystectomie simple suffisante",
+        "T1b : discuté ; plutôt reprise si ≥ 1 cm, emboles ou marge douteuse",
+        "!T2 et T3 : reprise carcinologique ; repère de 4 à 8 semaines, sans certitude"
+       ]
+      ],
+      [
+       "Réopérer",
+       [
+        "!Cœlioscopie exploratrice, ganglion inter-aortico-cave en extemporané : positif, on arrête",
+        "!Moignon cystique repris en extemporané : positif, résection biliaire et hépaticojéjunostomie en Y",
+        "!Curage, au moins 6 ganglions, et résection du lit sur 2 à 3 cm ou segments IVb et V",
+        "Ne pas réséquer les orifices de trocart de façon systématique"
+       ]
+      ],
+      [
+       "Après l'opération",
+       [
+        "Pièces orientées en anatomopathologie ; adjuvant par capécitabine à discuter en RCP",
+        "Fuite de bile : drainage et CPRE"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Décrire la technique de la splénectomie d'hémostase par laparotomie.",
+     "course": [
+      "contusion-splenique"
+     ],
+     "plan": [
+      [
+       "Indiquer",
+       [
+        "!Instabilité hémodynamique, ou échec du traitement non opératoire"
+       ]
+      ],
+      [
+       "Installer et ouvrir",
+       [
+        "Champ du menton aux genoux, transfusion et réchauffement",
+        "!Médiane xipho-pubienne, tamponnement des quatre quadrants"
+       ]
+      ],
+      [
+       "Mobiliser",
+       [
+        "!Main gauche sur la rate, attirée en avant et vers la ligne médiane",
+        "!Section du ligament splénophrénique, décollement de la rate avec la queue du pancréas",
+        "Saignement massif : contrôle du hile entre les doigts"
+       ]
+      ],
+      [
+       "Lier",
+       [
+        "!Vaisseaux courts un par un, au ras de la rate, sans prendre l'estomac",
+        "Ligament splénocolique, sans toucher au mésocolon",
+        "!Hile en dernier : artère puis veine, séparément",
+        "!Protéger la queue du pancréas"
+       ]
+      ],
+      [
+       "Contrôler",
+       [
+        "Hémostase de la loge, grande courbure, angle colique, diaphragme gauche",
+        "Exploration complète ; drain seulement si la queue du pancréas est blessée",
+        "Damage control : packs dans la loge et reprise à 24 à 72 heures",
+        "!Rate en anatomopathologie"
+       ]
+      ],
+      [
+       "Prévenir l'infection",
+       [
+        "!Vaccins à partir du 14e jour : pneumocoque, méningocoques, Haemophilus b, grippe",
+        "Toute fièvre est une urgence"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blanc-2",
+   "kind": "blanc",
+   "exam": "board",
+   "title": "Practice paper 2",
+   "qs": [
+    {
+     "q": "Stratégie diagnostique devant un ictère rétentionnel de l'adulte.",
+     "course": [
+      "ictere-retentionnel"
+     ],
+     "plan": [
+      [
+       "Éliminer l'urgence",
+       [
+        "!Fièvre, confusion, hypotension, insuffisance rénale : angiocholite d'abord"
+       ]
+      ],
+      [
+       "Interroger et examiner",
+       [
+        "!Douleur avant ictère : calcul ; ictère nu progressif et amaigrissement : tumeur jusqu'à preuve du contraire",
+        "Prurit, urines, selles, médicaments, chirurgie biliaire, hydatidose",
+        "Grosse vésicule, foie, ascite, ganglions"
+       ]
+      ],
+      [
+       "Confirmer la cholestase",
+       [
+        "Bilirubine conjuguée, PAL, GGT, transaminases, NFS, créatinine",
+        "TP corrigé par la vitamine K : cholestase"
+       ]
+      ],
+      [
+       "Situer l'obstacle",
+       [
+        "!Échographie en première intention : les voies sont-elles dilatées ?",
+        "!Obstacle bas : VBP dilatée, vésicule souvent distendue",
+        "!Obstacle haut : VBP fine, vésicule vide",
+        "Bismuth-Corlette pour l'obstacle hilaire"
+       ]
+      ],
+      [
+       "Trouver la cause et l'extension",
+       [
+        "!Scanner injecté avant toute prothèse si tumeur suspectée",
+        "!Bili-IRM pour l'obstacle haut ; écho-endoscopie et biopsie pour l'obstacle bas",
+        "Duodénoscopie avec biopsies si ampullome ; CPRE seulement thérapeutique"
+       ]
+      ],
+      [
+       "Voies non dilatées",
+       [
+        "Obstruction très récente ou cholestase intrahépatique"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Dilatations kystiques de la voie biliaire principale : classification et principes du traitement chirurgical.",
+     "course": [
+      "dilatation-kystique"
+     ],
+     "plan": [
+      [
+       "Définir",
+       [
+        "VBP d'au moins 10 mm chez l'adulte, sans obstacle",
+        "Anomalie de la jonction bilio-pancréatique : réunion hors de la paroi duodénale"
+       ]
+      ],
+      [
+       "Classer selon Todani",
+       [
+        "!I : extrahépatique (kystique, segmentaire, fusiforme) ; la plus fréquente",
+        "!II : diverticule ; III : cholédococèle",
+        "!IVa : intra et extrahépatique ; IVb : extrahépatique multiple ; V : Caroli",
+        "Bili-IRM : examen clé"
+       ]
+      ],
+      [
+       "Justifier l'exérèse",
+       [
+        "!Risque de cancer : exérèse complète, même sans symptôme",
+        "!Dérivation kysto-digestive contre-indiquée : risque environ quatre fois plus élevé qu'après exérèse"
+       ]
+      ],
+      [
+       "Traiter selon le type",
+       [
+        "!I et IVb : exérèse, cholécystectomie, hépaticojéjunostomie en Y",
+        "II : excision ; III : sphinctérotomie, ou excision transduodénale si grand",
+        "IVa : exérèse extrahépatique, hépatectomie si lésions localisées ; V : hépatectomie ou transplantation"
+       ]
+      ],
+      [
+       "Points techniques",
+       [
+        "!Limite basse au ras de la jonction, sans blesser le canal pancréatique",
+        "Limite haute en muqueuse saine, bouche large",
+        "Kyste collé à la veine porte : laisser la paroi profonde, enlever ou détruire la muqueuse"
+       ]
+      ],
+      [
+       "Suivre",
+       [
+        "!Suivi à vie : cancer, sténose, lithiase intrahépatique ; pièce en anatomopathologie"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Damage control abdominal : indications et principes techniques.",
+     "course": [
+      "contusion-abdominale"
+     ],
+     "plan": [
+      [
+       "Définir",
+       [
+        "!Laparotomie écourtée : arrêter l'hémorragie et la contamination, reconstruire plus tard",
+        "Triade : hypothermie, acidose, coagulopathie"
+       ]
+      ],
+      [
+       "Indiquer tôt",
+       [
+        "!pH < 7,2, température < 34 à 35 °C, INR > 1,5",
+        "Déficit de base > 14 à 15, lactates > 5, plus de 10 culots",
+        "Délabrement hépatique ou duodénopancréatique, grosse plaie veineuse"
+       ]
+      ],
+      [
+       "Premier temps : le bloc",
+       [
+        "!Médiane, quatre quadrants tamponnés, hémostase puis contamination",
+        "!Segments digestifs fermés, sans anastomose",
+        "!Fermeture temporaire sous vide, aponévrose non suturée"
+       ]
+      ],
+      [
+       "Deuxième temps : la réanimation",
+       [
+        "!Réchauffement, coagulation, acidose, calcium",
+        "Transfusion équilibrée ; acide tranexamique avant 3 heures",
+        "Embolisation si saignement artériel"
+       ]
+      ],
+      [
+       "Troisième temps : la reprise",
+       [
+        "!À 24 à 48 heures : ablation des packs, nouvelle exploration, anastomose ou stomie",
+        "Au-delà de 72 heures, la fermeture aponévrotique devient plus difficile"
+       ]
+      ],
+      [
+       "Surveiller",
+       [
+        "Compartiment : pression > 20 mmHg avec nouvelle défaillance",
+        "Pièces en anatomopathologie"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "TIPMP du pancréas : critères de chirurgie et surveillance.",
+     "course": [
+      "tumeurs-kystiques-pancreas"
+     ],
+     "plan": [
+      [
+       "Reconnaître",
+       [
+        "!Kyste relié au canal pancréatique ; canal principal, canaux secondaires ou mixte",
+        "IRM avec bili-IRM en référence ; écho-endoscopie si le résultat change la décision",
+        "ACE > 192 ng/ml ou glucose < 50 mg/dl : mucineux, sans dire s'il est malin"
+       ]
+      ],
+      [
+       "Haut risque, Kyoto 2024 : opérer",
+       [
+        "!Ictère par lésion de la tête",
+        "!Nodule rehaussé ≥ 5 mm ou composante solide",
+        "!Canal principal ≥ 10 mm ; cytologie suspecte ou positive"
+       ]
+      ],
+      [
+       "Signes inquiétants : discuter",
+       [
+        "!Kyste ≥ 30 mm, canal de 5 à 9 mm, nodule < 5 mm, croissance ≥ 2,5 mm par an",
+        "Pancréatite, CA 19-9 élevé, diabète récent, ganglions",
+        "!Au moins deux signes : discuter la chirurgie en RCP"
+       ]
+      ],
+      [
+       "Choisir l'opération",
+       [
+        "!Tête : DPC ; corps et queue suspects : pancréatectomie gauche avec splénectomie",
+        "!Extemporané de la tranche : haut grade ou cancer, étendre"
+       ]
+      ],
+      [
+       "Surveiller",
+       [
+        "< 20 mm : 6 mois puis tous les 18 mois ; 20 à 30 mm : 6 mois deux fois puis tous les ans ; ≥ 30 mm : tous les 6 mois",
+        "!TIPMP opérée non invasive : suivi tant que le patient est opérable",
+        "Pièce en anatomopathologie ; cancer invasif : comme l'adénocarcinome"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Ampullome vatérien : diagnostic et choix du traitement.",
+     "course": [
+      "ampullome"
+     ],
+     "plan": [
+      [
+       "Évoquer",
+       [
+        "Ictère, amaigrissement, polypose adénomateuse familiale",
+        "!Dilatation de la voie biliaire et du Wirsung, sans lithiase"
+       ]
+      ],
+      [
+       "Prouver",
+       [
+        "!Duodénoscopie à vision latérale, au moins trois biopsies",
+        "!Une biopsie bénigne n'élimine pas un cancer",
+        "Sous-type intestinal, pancréatobiliaire ou mixte ; dMMR"
+       ]
+      ],
+      [
+       "Évaluer l'extension",
+       [
+        "!Scanner pancréatique et thoracique avant toute prothèse",
+        "Écho-endoscopie, bili-IRM, CA 19-9, ACE, coloscopie",
+        "TNM : T1 ampoule ou sous-muqueuse, T2 musculeuse, T3 pancréas, T4 artères"
+       ]
+      ],
+      [
+       "Choisir",
+       [
+        "!Adénome ≤ 3 cm, extension canalaire ≤ 1 cm : papillectomie endoscopique",
+        "Échec ou adénome non accessible : ampullectomie chirurgicale avec extemporané",
+        "!Cancer invasif, patient apte : DPC, au moins 17 ganglions",
+        "!Raison : ganglions atteints dans 15 % des pT1 et 29 % des pT2"
+       ]
+      ],
+      [
+       "Compléter",
+       [
+        "Drainage préopératoire non systématique",
+        "Adjuvant selon le stade et le sous-type, dans les 12 semaines",
+        "Suivi tous les 3 à 6 mois pendant 2 ans ; pièce orientée en anatomopathologie"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Décrire la cholédochotomie avec extraction de calculs par laparotomie.",
+     "course": [
+      "lvbp"
+     ],
+     "plan": [
+      [
+       "Indiquer",
+       [
+        "Calcul découvert en laparotomie, échec cœlioscopique, absence d'endoscopie",
+        "Éviter de cholédochotomiser une VBP fine : au moins 7 mm pour la SAGES"
+       ]
+      ],
+      [
+       "Préparer",
+       [
+        "Hémostase corrigée, antibiotique, table compatible avec la scopie"
+       ]
+      ],
+      [
+       "Exposer",
+       [
+        "!Sous-costale droite ou médiane, bilan du foie et du pédicule",
+        "!Cholécystectomie et cholangiographie transcystique",
+        "!Décollement duodéno-pancréatique (Kocher)"
+       ]
+      ],
+      [
+       "Ouvrir et extraire",
+       [
+        "!Fils de traction, cholédochotomie longitudinale juste au-dessus du duodénum",
+        "!Respecter les artères à 3 h et 9 h",
+        "Extraction : expression, pinces de Desjardins, sonde de Fogarty, panier ; compter les calculs"
+       ]
+      ],
+      [
+       "Contrôler",
+       [
+        "!Vacuité vers le haut et vers le bas : cholédochoscopie, cholangiographie"
+       ]
+      ],
+      [
+       "Fermer",
+       [
+        "!Suture primaire résorbable, ou drain de Kehr de 12 à 18 Fr",
+        "!Anastomose bilio-digestive si VBP > 15 mm, empierrement ou sténose basse",
+        "Drain sous-hépatique ; vésicule en anatomopathologie, bile en bactériologie si infection"
+       ]
+      ],
+      [
+       "Suivre",
+       [
+        "Cholangiographie par le Kehr avant ablation, selon le protocole du service",
+        "Calcul résiduel : CPRE ou extraction par le trajet ; fuite : drainage"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blanc-3",
+   "kind": "blanc",
+   "exam": "board",
+   "title": "Practice paper 3",
+   "qs": [
+    {
+     "q": "Adénocarcinome de la tête du pancréas : évaluation de la résécabilité et conséquences thérapeutiques.",
+     "course": [
+      "cancer-pancreas"
+     ],
+     "plan": [
+      [
+       "Explorer avant de décider",
+       [
+        "!Scanner pancréatique biphasique avant toute prothèse, scanner thoracique",
+        "IRM hépatique, CA 19-9 hors ictère, cœlioscopie exploratrice si haut risque",
+        "!Biopsie sous écho-endoscopie avant chimiothérapie, non obligatoire avant chirurgie d'emblée"
+       ]
+      ],
+      [
+       "Classer selon l'anatomie, NCCN",
+       [
+        "!Résécable : aucun contact artériel, veine ≤ 180° sans irrégularité",
+        "!Borderline : AMS ou tronc cœliaque ≤ 180°, veine > 180° ou occlusion reconstructible",
+        "!Localement avancé : artère > 180° ou veine non reconstructible",
+        "Métastase, carcinose, ganglion à distance : pas de résection"
+       ]
+      ],
+      [
+       "Ajouter biologie et état général",
+       [
+        "!CA 19-9 > 500 U/ml hors cholestase ou ganglion prouvé ; comorbidités"
+       ]
+      ],
+      [
+       "Traiter",
+       [
+        "!Résécable à faible risque : DPC, puis mFOLFIRINOX dans les 12 semaines",
+        "!Borderline : chimiothérapie première puis réévaluation",
+        "Localement avancé : chimiothérapie prolongée, résection secondaire choisie",
+        "Le scanner sous-estime la réponse après néoadjuvant"
+       ]
+      ],
+      [
+       "Drainer si besoin",
+       [
+        "Angiocholite, ictère sévère, néoadjuvant ou délai ; prothèse métallique"
+       ]
+      ],
+      [
+       "Pallier",
+       [
+        "Prothèse biliaire ou double dérivation, traitement de l'obstruction duodénale et de la douleur ; décision en RCP"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Traumatisme hépatique fermé chez un patient instable : conduite opératoire.",
+     "course": [
+      "trauma-hepatique"
+     ],
+     "plan": [
+      [
+       "Décider",
+       [
+        "!Instable avec E-FAST positive : laparotomie sans scanner ; WSES IV quel que soit le grade",
+        "Transfusion massive, réchauffement, acide tranexamique"
+       ]
+      ],
+      [
+       "Ouvrir",
+       [
+        "Champ du menton aux genoux",
+        "!Médiane xipho-pubienne, quatre quadrants tamponnés"
+       ]
+      ],
+      [
+       "Contrôler le foie",
+       [
+        "!Compression bimanuelle, puis packing au-dessus et au-dessous",
+        "!Jamais de compresse dans la fracture ; ne pas trop serrer",
+        "!Manœuvre de Pringle si le saignement persiste",
+        "!Saignement malgré le Pringle : veines hépatiques ou veine cave rétro-hépatique"
+       ]
+      ],
+      [
+       "Compléter selon la lésion",
+       [
+        "Suture, ligature élective, épiplooplastie, débridement",
+        "Ligature de l'artère hépatique droite : cholécystectomie associée",
+        "!Pas d'hépatectomie réglée au premier temps"
+       ]
+      ],
+      [
+       "Sortir du bloc",
+       [
+        "!Abdomen ouvert, réanimation, artériographie si saignement artériel possible",
+        "!Reprise : retrait des packs à 24 à 72 heures, patient réchauffé et corrigé",
+        "Chercher une fuite de bile"
+       ]
+      ],
+      [
+       "Complications",
+       [
+        "Resaignement, abcès, biliome (drainage, CPRE et prothèse), hémobilie (embolisation)",
+        "Tissu réséqué en anatomopathologie"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Cholécystectomie cœlioscopique difficile : prévention des plaies biliaires et solutions de repli.",
+     "course": [
+      "cholecystite",
+      "plaie-voie-biliaire"
+     ],
+     "plan": [
+      [
+       "Anticiper",
+       [
+        "Inflammation, évolution prolongée, chirurgie antérieure ; matériel de laparotomie prêt",
+        "!Informer le patient : conversion ou cholécystectomie subtotale possibles"
+       ]
+      ],
+      [
+       "Exposer",
+       [
+        "Ponction d'une vésicule tendue",
+        "!Fundus vers le haut, infundibulum vers le bas et en dehors ; rester au-dessus du sillon de Rouvière"
+       ]
+      ],
+      [
+       "Obtenir la vue critique",
+       [
+        "!Triangle hépatocystique libéré",
+        "!Tiers inférieur de la vésicule décollé du foie",
+        "!Deux structures seulement, vérifiées en avant et en arrière"
+       ]
+      ],
+      [
+       "Vue impossible : s'arrêter",
+       [
+        "!Avis senior, cholangiographie, pas de section",
+        "!Cholécystectomie subtotale, fenestrée (drain) ou reconstituante",
+        "Conversion : une décision de sécurité ; drainage vésiculaire si le patient est inapte"
+       ]
+      ],
+      [
+       "Plaie reconnue",
+       [
+        "!Arrêter la dissection, cholangiographie, chercher une plaie artérielle",
+        "!Expert présent et patient stable : réparer ; sinon drain au contact, schéma, transfert"
+       ]
+      ],
+      [
+       "Fin de l'intervention",
+       [
+        "Extraction en sac, vésicule en anatomopathologie, traçabilité du compte rendu"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Collections pancréatiques au décours d'une pancréatite aiguë : classification et indications du drainage.",
+     "course": [
+      "infection-collections"
+     ],
+     "plan": [
+      [
+       "Classer selon Atlanta",
+       [
+        "!Avant 4 semaines : collection liquidienne aiguë ou collection nécrotique aiguë",
+        "!Après 4 semaines : pseudokyste (sans débris) ou nécrose encapsulée",
+        "Chacune stérile ou infectée ; ne plus dire abcès pancréatique"
+       ]
+      ],
+      [
+       "Explorer",
+       [
+        "!Scanner injecté artériel et portal : paroi, gaz, pseudo-anévrisme",
+        "IRM ou écho-endoscopie pour les débris et le canal",
+        "Kyste sans antécédent de pancréatite : penser à une tumeur kystique"
+       ]
+      ],
+      [
+       "Reconnaître l'infection",
+       [
+        "!Sepsis secondaire, gaz dans la nécrose ; ponction seulement si elle change la conduite"
+       ]
+      ],
+      [
+       "Indiquer",
+       [
+        "!Stérile sans symptôme : surveillance, quelle que soit la taille",
+        "!Symptomatique (douleur, obstruction, ictère) : drainage après encapsulation",
+        "!Infectée : antibiotiques, attendre environ 4 semaines si toléré, drainage plus tôt si aggravation"
+       ]
+      ],
+      [
+       "Choisir la voie",
+       [
+        "!Rétrogastrique : endoscopie transgastrique ; gouttière : drain percutané gauche puis VARD",
+        "Nécrosectomie mini-invasive seulement si le drainage ne suffit pas ; laparotomie en dernier recours"
+       ]
+      ],
+      [
+       "Complications",
+       [
+        "Hémorragie : angioscanner et embolisation ; fistule, canal déconnecté, diabète",
+        "Retrait des LAMS dans les 4 semaines ; cholécystectomie si cause biliaire"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Contusion de l'abdomen avec épanchement intrapéritonéal sans lésion d'organe plein : conduite à tenir.",
+     "course": [
+      "contusion-abdominale"
+     ],
+     "plan": [
+      [
+       "Comprendre",
+       [
+        "!Suspecter une lésion du grêle ou du mésentère"
+       ]
+      ],
+      [
+       "Évaluer",
+       [
+        "!Hémodynamique, ABCDE, examen répété, ecchymose de ceinture",
+        "Traumatisme crânien ou sédation : examen peu fiable",
+        "NFS, CRP, lactates, lipase répétée, β-hCG"
+       ]
+      ],
+      [
+       "Lire le scanner",
+       [
+        "!Signes formels : air ou contraste extraluminal, rupture pariétale",
+        "Signes indirects : épaississement, défaut de rehaussement, mésentère infiltré",
+        "Ne pas oublier duodénum, pancréas, vessie, diaphragme"
+       ]
+      ],
+      [
+       "Décider",
+       [
+        "!Instable, péritonite ou signe formel : laparotomie",
+        "!Stable et examinable : surveillance, nouveau scanner vers 6 heures ou cœlioscopie",
+        "Seuil d'exploration bas si l'examen est impossible ou s'aggrave"
+       ]
+      ],
+      [
+       "Opérer",
+       [
+        "!Dérouler le grêle de Treitz au cæcum sur ses deux faces, puis tout le côlon ; ouvrir l'arrière-cavité",
+        "!Plaie simple : suture ; section ou dévascularisation : résection et anastomose",
+        "Désinsertion mésentérique : hémostase et résection du segment ischémique",
+        "Instable : bouts fermés sans anastomose"
+       ]
+      ],
+      [
+       "Suivre",
+       [
+        "Abcès, fistule, lésion méconnue ; pièce en anatomopathologie"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Décrire la cholécystectomie élargie pour cancer de la vésicule.",
+     "course": [
+      "cancer-vesicule"
+     ],
+     "plan": [
+      [
+       "Indiquer",
+       [
+        "T1b à risque, T2, T3 limité, sans métastase, patient apte"
+       ]
+      ],
+      [
+       "Respecter trois règles",
+       [
+        "!Vésicule non ouverte, pièce dans un sac, canal cystique en extemporané"
+       ]
+      ],
+      [
+       "Explorer",
+       [
+        "!Cœlioscopie ou petite médiane : péritoine et foie",
+        "Incision en J ou L inversé, échographie du foie",
+        "!Kocher, ganglion inter-aortico-cave en extemporané : positif, on arrête"
+       ]
+      ],
+      [
+       "Curer",
+       [
+        "!Groupes 13, 8 et 12, en squelettisant artère, veine porte et voie biliaire",
+        "!Au moins 6 ganglions ; garder la vascularisation de la voie biliaire"
+       ]
+      ],
+      [
+       "Couper le cystique",
+       [
+        "!Au ras de la voie biliaire, extemporané",
+        "!Positif : résection de la voie biliaire et hépaticojéjunostomie en Y"
+       ]
+      ],
+      [
+       "Réséquer le foie en bloc avec la vésicule",
+       [
+        "!Lit sur 2 à 3 cm, ou segments IVb et V",
+        "Pringle : 15 minutes serré, 5 minutes relâché ; pression veineuse centrale basse",
+        "Contrôle de l'hémostase et de la bile, drain"
+       ]
+      ],
+      [
+       "Après",
+       [
+        "!Pièces orientées et séparées en anatomopathologie",
+        "Fuite de bile : drainage et CPRE ; adjuvant en RCP"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blanc-a1",
+   "kind": "blanc",
+   "exam": "assist",
+   "title": "Assistanat practice paper",
+   "qs": [
+    {
+     "q": "Lithiase de la voie biliaire principale, vésicule en place : diagnostic et stratégie thérapeutique.",
+     "course": [
+      "lvbp",
+      "angiocholite-lithiasique"
+     ],
+     "plan": [
+      [
+       "Reconnaître",
+       [
+        "!Colique hépatique, ictère fluctuant, urines foncées ; formes asymptomatiques",
+        "!Chercher une complication : angiocholite, pancréatite, cholécystite",
+        "Bilirubine, GGT, PAL, transaminases, lipase, NFS, CRP, TP"
+       ]
+      ],
+      [
+       "Estimer la probabilité, ASGE 2019",
+       [
+        "!Élevée : calcul vu, angiocholite, ou bilirubine > 4 mg/dl avec VBP dilatée",
+        "!Intermédiaire : bilan hépatique anormal, âge > 55 ans ou VBP dilatée",
+        "VBP dilatée : > 6 mm vésicule en place"
+       ]
+      ],
+      [
+       "Confirmer",
+       [
+        "!Échographie, puis bili-IRM ou écho-endoscopie si probabilité intermédiaire",
+        "!Pas de CPRE diagnostique ; cholangiographie peropératoire possible",
+        "Différentiels : tumeur du pancréas, ampullome, Mirizzi, hydatidose"
+       ]
+      ],
+      [
+       "Fixer les objectifs",
+       [
+        "!Vider la voie biliaire et supprimer la vésicule"
+       ]
+      ],
+      [
+       "Traiter l'urgence",
+       [
+        "!Angiocholite : antibiotiques et drainage selon la gravité ; dans les 12 heures si choc septique",
+        "Instable : prothèse ou drain seul, extraction plus tard"
+       ]
+      ],
+      [
+       "Choisir la stratégie",
+       [
+        "!Équipe entraînée : cholécystectomie et exploration cœlioscopique en un temps",
+        "!Expertise absente : CPRE puis cholécystectomie dans les 2 semaines",
+        "CPRE peropératoire là où elle est réalisable",
+        "Patient fragile : CPRE, cholécystectomie à discuter"
+       ]
+      ],
+      [
+       "Décrire les gestes",
+       [
+        "!Voie transcystique : calculs petits, peu nombreux, sous l'abouchement ; cystique fermé par lacet ou suture",
+        "!Cholédochotomie : VBP d'au moins 7 mm, incision évitant 3 h et 9 h, contrôle haut et bas",
+        "Fermeture primaire ; Kehr si débris, œdème papillaire ou calcul laissé",
+        "!Anastomose bilio-digestive si VBP > 15 mm, empierrement ou sténose basse"
+       ]
+      ],
+      [
+       "Suites et complications",
+       [
+        "Simples : alimentation, bilan en baisse, sortie, consultation à 3 ou 4 semaines",
+        "!Calcul résiduel : CPRE ou trajet du Kehr ; fuite : drainage et CPRE ; sténose",
+        "Après CPRE : pancréatite, hémorragie, perforation",
+        "Vésicule en anatomopathologie, bile en bactériologie si infection"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Contusions de l'abdomen chez l'adulte : stratégie diagnostique et thérapeutique.",
+     "course": [
+      "contusion-abdominale",
+      "trauma-hepatique",
+      "contusion-splenique"
+     ],
+     "plan": [
+      [
+       "Accueillir",
+       [
+        "!ABCDE, rachis protégé, deux voies de gros calibre, réchauffement",
+        "!PAS 80 à 90 mmHg avant l'hémostase ; PAM ≥ 80 mmHg si traumatisme crânien grave",
+        "!Acide tranexamique avant 3 heures : 1 g en 10 minutes puis 1 g sur 8 heures",
+        "Transfusion équilibrée, calcium, protocole de transfusion massive"
+       ]
+      ],
+      [
+       "Explorer au lit",
+       [
+        "!E-FAST, radiographies du thorax et du bassin",
+        "Groupe, NFS, hémostase, fibrinogène, lactates, gaz, lipase, β-hCG"
+       ]
+      ],
+      [
+       "Orienter selon l'hémodynamique",
+       [
+        "!Instable et E-FAST positive : laparotomie",
+        "Instable et E-FAST négative : répéter, chercher thorax, bassin, os longs",
+        "!Stable ou stabilisé : scanner injecté"
+       ]
+      ],
+      [
+       "Traiter sans opérer",
+       [
+        "!Foie et rate : patient stable, scanner, sans péritonite ni lésion creuse, surveillance continue, bloc et embolisation accessibles",
+        "!Fuite artérielle : embolisation ; rate WSES III : embolisation même sans fuite",
+        "!Échec : instabilité, transfusion croissante, péritonite"
+       ]
+      ],
+      [
+       "Reconnaître la lésion creuse",
+       [
+        "!Air ou contraste extraluminal, rupture pariétale : explorer",
+        "!Liquide libre sans lésion d'organe plein : réévaluer, scanner vers 6 heures ou cœlioscopie"
+       ]
+      ],
+      [
+       "Opérer",
+       [
+        "!Médiane, quatre quadrants, hémostase puis contamination, exploration complète",
+        "!Foie : packing et Pringle ; rate chez l'instable : splénectomie",
+        "!Rétropéritoine après traumatisme fermé : zone I toujours, II si expansif, III à respecter",
+        "Kocher, Cattell-Braasch, Mattox"
+       ]
+      ],
+      [
+       "Savoir s'arrêter",
+       [
+        "!Damage control : pH < 7,2, température < 34 à 35 °C, INR > 1,5 ; sans anastomose ; reprise à 24 à 48 heures"
+       ]
+      ],
+      [
+       "Suivre",
+       [
+        "Compartiment abdominal, resaignement, abcès, lésion méconnue",
+        "HBPM selon la stabilité, reprise progressive des activités",
+        "Vaccins après splénectomie ; pièces en anatomopathologie"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "board-2020",
+   "kind": "annale",
+   "exam": "board",
+   "title": "Board 2020",
+   "qs": [
+    {
+     "q": "Conduite à tenir devant un adénocarcinome du rectum situé à 6 cm de la marge anale, classé T3 N+ M0.",
+     "course": [
+      "cancer-rectum"
+     ],
+     "plan": null
+    },
+    {
+     "q": "Fistule pancréatique après duodénopancréatectomie céphalique : définition, diagnostic, facteurs de risque et traitement.",
+     "course": [
+      "cancer-pancreas"
+     ],
+     "plan": [
+      [
+       "Définir, ISGPS 2016",
+       [
+        "!Amylase du liquide de drainage > 3 fois la normale sérique, avec une conséquence clinique",
+        "!Fuite biochimique : sans conséquence, ce n'est plus une fistule",
+        "!Grade B : traitement modifié (drainage, artériographie, drain prolongé)",
+        "!Grade C : réintervention, défaillance d'organe ou décès"
+       ]
+      ],
+      [
+       "Diagnostiquer",
+       [
+        "!Amylase des drains à J1 et J3, CRP",
+        "Fièvre, douleur, aspect du drain, gastroparésie",
+        "!Scanner injecté : collection, pseudo-anévrisme"
+       ]
+      ],
+      [
+       "Facteurs de risque",
+       [
+        "!Pancréas mou et canal fin",
+        "Saignement opératoire, obésité, histologie autre qu'adénocarcinome"
+       ]
+      ],
+      [
+       "Prévenir",
+       [
+        "Anastomose soigneuse canal sur muqueuse, stent, ou anastomose pancréatico-gastrique ; aucune n'est démontrée supérieure",
+        "Drain, retiré tôt si risque et amylase faibles"
+       ]
+      ],
+      [
+       "Traiter",
+       [
+        "!Drain laissé en place, drainage radiologique ou endoscopique des collections",
+        "!Antibiotiques si infection, nutrition",
+        "!Hémorragie, même minime : angioscanner en urgence, embolisation ou stent couvert",
+        "Réintervention en dernier recours"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Conduite à tenir devant une contusion isolée de la rate.",
+     "course": [
+      "contusion-splenique"
+     ],
+     "plan": [
+      [
+       "Évaluer",
+       [
+        "!Hémodynamique, ABCDE, E-FAST",
+        "!Stable : scanner injecté artériel et portal ; vérifier que la lésion est isolée",
+        "Terrain : âge > 55 ans, anticoagulants, rate pathologique"
+       ]
+      ],
+      [
+       "Classer",
+       [
+        "!AAST I à V : IV lésion vasculaire contenue ou dévascularisation > 25 % ; V rate éclatée ou saignement vers le péritoine",
+        "!WSES IV : tout patient instable"
+       ]
+      ],
+      [
+       "Patient stable",
+       [
+        "!Traitement non opératoire : soins continus, bloc et transfusion jour et nuit, embolisation accessible",
+        "!Embolisation si fuite ou pseudo-anévrisme, et WSES III même sans fuite",
+        "HBPM : dans les 24 heures si WSES I, 48 à 72 heures si II ou III",
+        "!Échec : instabilité, transfusion croissante, péritonite"
+       ]
+      ],
+      [
+       "Patient instable",
+       [
+        "!Laparotomie et splénectomie d'hémostase",
+        "Hile en dernier, artère puis veine, queue du pancréas protégée ; rate en anatomopathologie"
+       ]
+      ],
+      [
+       "Suivre",
+       [
+        "Reprise des activités : 4 à 6 semaines, ou 2 à 4 mois si lésion modérée ou sévère",
+        "!Après splénectomie : vaccins à partir du 14e jour, toute fièvre en urgence",
+        "Consignes : douleur, malaise, fièvre"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Conduite à tenir devant une diverticulite sigmoïdienne compliquée d'un abcès pelvien de 6 cm.",
+     "course": [
+      "sigmoidite"
+     ],
+     "plan": null
+    },
+    {
+     "q": "Stratégie thérapeutique devant une lithiase vésiculaire avec signes prédictifs de lithiase de la voie biliaire principale et un cholédoque fin.",
+     "course": [
+      "lvbp"
+     ],
+     "plan": [
+      [
+       "Stratifier",
+       [
+        "!ASGE 2019 : un cholédoque fin sans calcul vu ni angiocholite n'est pas une probabilité élevée",
+        "Bilan hépatique anormal ou âge > 55 ans : probabilité intermédiaire",
+        "VBP fine : ≤ 6 mm vésicule en place"
+       ]
+      ],
+      [
+       "Confirmer avant de traiter",
+       [
+        "!Bili-IRM ou écho-endoscopie, ou cholangiographie peropératoire",
+        "!Pas de CPRE diagnostique"
+       ]
+      ],
+      [
+       "Pas de calcul",
+       [
+        "!Cholécystectomie cœlioscopique seule"
+       ]
+      ],
+      [
+       "Calcul confirmé",
+       [
+        "!Équipe entraînée : voie transcystique dans le même temps que la cholécystectomie",
+        "Petit calcul non obstructif : lavage après glucagon IV",
+        "!Éviter la cholédochotomie sur une VBP fine : risque de sténose",
+        "!Sinon CPRE, peropératoire ou avant une cholécystectomie dans les 2 semaines",
+        "Calcul découvert au bloc et non extrait : CPRE postopératoire"
+       ]
+      ],
+      [
+       "Points techniques",
+       [
+        "Dilatation du cystique sans dépasser le diamètre de la VBP",
+        "!Fermeture du cystique dilaté par lacet ou suture",
+        "Contrôle de vacuité, vésicule en anatomopathologie"
+       ]
+      ],
+      [
+       "Suivre",
+       [
+        "Clinique et bilan hépatique à 3 ou 4 semaines ; calcul résiduel : CPRE"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Conduite à tenir devant une angiocholite lithiasique grade II de Tokyo.",
+     "course": [
+      "angiocholite-lithiasique"
+     ],
+     "plan": [
+      [
+       "Affirmer",
+       [
+        "!Inflammation, cholestase et imagerie : diagnostic certain"
+       ]
+      ],
+      [
+       "Classer",
+       [
+        "!Grade II : au moins 2 parmi leucocytes > 12 000 ou < 4 000, fièvre ≥ 39 °C, âge ≥ 75 ans, bilirubine ≥ 85 µmol/l, hypoalbuminémie",
+        "!Aucune défaillance d'organe, sinon grade III"
+       ]
+      ],
+      [
+       "Traiter sans attendre",
+       [
+        "!Hospitalisation, remplissage, hémocultures puis antibiotiques",
+        "Réévaluation à 48 à 72 heures avec les cultures ; surveiller le passage au grade III"
+       ]
+      ],
+      [
+       "Désobstruer",
+       [
+        "!CPRE dans les 48 à 72 heures : sphinctérotomie et extraction",
+        "Échec : drainage percutané ; chirurgie en dernier recours, cholédochotomie et Kehr",
+        "Bile en bactériologie",
+        "!Antibiotiques 4 à 7 jours après drainage (TG18), 3 jours pour la SPILF 2025"
+       ]
+      ],
+      [
+       "Traiter la vésicule",
+       [
+        "!Cholécystectomie pendant la même hospitalisation si possible, sinon dans les 2 semaines"
+       ]
+      ],
+      [
+       "Complications et suivi",
+       [
+        "Choc septique, abcès hépatique, pancréatite après CPRE, calcul résiduel",
+        "Prothèse plastique : retrait dans les 3 à 6 mois ; vésicule en anatomopathologie"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "board-2024",
+   "kind": "annale",
+   "exam": "board",
+   "title": "Board 2024",
+   "qs": [
+    {
+     "q": "Traitement non opératoire de la contusion hépatique : indications et résultats.",
+     "course": [
+      "trauma-hepatique"
+     ],
+     "plan": [
+      [
+       "Définir",
+       [
+        "!Ne pas opérer d'emblée, mais surveiller et emboliser si besoin"
+       ]
+      ],
+      [
+       "Conditions",
+       [
+        "!Patient stable ou stabilisé, scanner injecté",
+        "!Pas de péritonite ni de lésion creuse associée",
+        "!Surveillance continue, bloc et transfusion disponibles, embolisation accessible ou transfert"
+       ]
+      ],
+      [
+       "Indications selon la lésion",
+       [
+        "!Le grade élevé n'est pas une contre-indication absolue ; WSES I à III",
+        "!Fuite artérielle chez un patient stable : embolisation",
+        "Contre-indications : instabilité, péritonite, plateau technique inadapté"
+       ]
+      ],
+      [
+       "Modalités",
+       [
+        "Soins continus si WSES II ou III, examen répété, hémoglobine sérielle",
+        "Mobilisation et alimentation précoces ; scanner de contrôle selon les signes"
+       ]
+      ],
+      [
+       "Résultats",
+       [
+        "!Succès jusqu'à 85 % des lésions mineures à modérées ; environ un tiers des lésions sévères peut en bénéficier",
+        "!Complications 12 à 14 % dans les hauts grades ; resaignement 1,7 à 5,9 %",
+        "69 % des hémorragies retardées restent traitables sans chirurgie"
+       ]
+      ],
+      [
+       "Échec et complications",
+       [
+        "!Échec : instabilité, transfusion croissante, péritonite ; laparotomie ou embolisation",
+        "Biliome : drainage ; fistule : CPRE et prothèse ; hémobilie : embolisation",
+        "Reprise des activités après 3 à 4 mois dans les formes modérées et sévères"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Infection de la nécrose pancréatique : diagnostic et principes du traitement.",
+     "course": [
+      "infection-collections"
+     ],
+     "plan": [
+      [
+       "Suspecter",
+       [
+        "!Fièvre, sepsis ou nouvelle défaillance, souvent après la 2e semaine",
+        "Éliminer les autres foyers : cathéter, poumon, urines, angiocholite"
+       ]
+      ],
+      [
+       "Prouver",
+       [
+        "!Scanner injecté : gaz dans la nécrose, paroi, pseudo-anévrisme",
+        "Hémocultures, CRP, procalcitonine si disponible",
+        "!Ponction à l'aiguille non systématique : seulement si elle change la conduite"
+       ]
+      ],
+      [
+       "Principe",
+       [
+        "!Stratégie graduelle : antibiotiques, drainage, puis nécrosectomie mini-invasive",
+        "!Pas d'antibioprophylaxie"
+       ]
+      ],
+      [
+       "Attendre si possible",
+       [
+        "!Environ 4 semaines pour l'encapsulation ; plus tôt si le sepsis n'est pas contrôlé",
+        "POINTER : drainage différé, moins de gestes ; un tiers guérit sous antibiotiques seuls",
+        "Nutrition entérale"
+       ]
+      ],
+      [
+       "Drainer puis retirer",
+       [
+        "!Endoscopie transgastrique si collection accolée ; drain percutané gauche si gouttière",
+        "!Pas d'amélioration : nécrosectomie endoscopique ou VARD ; ne retirer que la nécrose détachée",
+        "Laparotomie en dernier recours"
+       ]
+      ],
+      [
+       "Complications et suivi",
+       [
+        "!Hémorragie : angioscanner, embolisation",
+        "Fistule, canal déconnecté, diabète, insuffisance exocrine",
+        "Bactériologie et anatomopathologie ; cholécystectomie si cause biliaire"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Cholécystite aiguë lithiasique : diagnostic et principes du traitement.",
+     "course": [
+      "cholecystite"
+     ],
+     "plan": [
+      [
+       "Diagnostiquer",
+       [
+        "!TG18 : signes locaux, signes généraux, imagerie ; A et B suspicion, les trois certitude",
+        "!Échographie en première intention ; scanner si doute ou complication",
+        "NFS, CRP, bilan hépatique, lipase ; chercher une LVBP"
+       ]
+      ],
+      [
+       "Classer",
+       [
+        "!III : dysfonction d'organe ; II : leucocytes > 18 000, masse, > 72 h, inflammation locale marquée ; I : les autres",
+        "Terrain : ASA, Charlson"
+       ]
+      ],
+      [
+       "Traitement médical",
+       [
+        "!Hospitalisation, remplissage, antalgiques, antibiothérapie probabiliste",
+        "Arrêt des antibiotiques après chirurgie d'une forme non compliquée"
+       ]
+      ],
+      [
+       "Traitement chirurgical",
+       [
+        "!Cholécystectomie cœlioscopique dans les 7 jours de l'admission et les 10 jours du début ; à défaut, au-delà de 6 semaines",
+        "!Haut risque opérable : cœlioscopie plutôt que drainage (CHOCOLATE)",
+        "!Inopérable et échec médical : drainage vésiculaire",
+        "Grade III : réanimation ; chirurgie précoce dans des conditions strictes"
+       ]
+      ],
+      [
+       "Sécurité",
+       [
+        "!Vue critique ; impossible : cholécystectomie subtotale",
+        "Pièce en anatomopathologie"
+       ]
+      ],
+      [
+       "Suites",
+       [
+        "Sortie à J1 ou J2 si simple ; fuite : drainage et CPRE ; plaie biliaire : centre expert"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Conduite à tenir devant une diverticulite aiguë sigmoïdienne compliquée.",
+     "course": [
+      "sigmoidite"
+     ],
+     "plan": null
+    },
+    {
+     "q": "Stratégie thérapeutique devant un adénocarcinome du côlon sigmoïde en occlusion (stent exclu).",
+     "course": [
+      "occlusion-tumeur-colique"
+     ],
+     "plan": null
+    },
+    {
+     "q": "Décrire la technique chirurgicale de la duodénopancréatectomie céphalique par voie classique pour adénocarcinome de la tête du pancréas.",
+     "course": [
+      "cancer-pancreas"
+     ],
+     "plan": [
+      [
+       "Explorer",
+       [
+        "!Médiane sus-ombilicale ; foie, péritoine, ganglions ; métastase confirmée : arrêt",
+        "Chercher une artère hépatique droite venant de l'AMS"
+       ]
+      ],
+      [
+       "Exposer",
+       [
+        "!Kocher élargi jusqu'aux veines rénales",
+        "!Arrière-cavité, veine mésentérique supérieure au bord inférieur du pancréas",
+        "!Clampage d'épreuve de la gastroduodénale, puis ligature",
+        "Cholécystectomie, section du canal hépatique commun, extemporané",
+        "Tunnel rétro-isthmique devant l'axe mésentérico-porte"
+       ]
+      ],
+      [
+       "Réséquer",
+       [
+        "Section gastrique environ 2 cm avant le pylore ; jéjunum 15 à 20 cm après l'angle de Treitz",
+        "!Section du col du pancréas, extemporané de la tranche",
+        "!Lame rétroportale au bord droit de l'AMS, pancréaticoduodénales inférieures liées à leur origine",
+        "!Curage : pédicule, hépatique commune, veine porte ; au moins 12 ganglions"
+       ]
+      ],
+      [
+       "Reconstruire sur une anse",
+       [
+        "!Pancréatico-jéjunale, canal sur muqueuse au 5-0, ou pancréatico-gastrique",
+        "!Hépatico-jéjunale 5 à 10 cm en aval",
+        "!Gastro-jéjunale 30 à 60 cm en aval"
+       ]
+      ],
+      [
+       "Terminer",
+       [
+        "Drains près des anastomoses pancréatique et biliaire ; moignon de la gastroduodénale protégé",
+        "!Pièce orientée, marges encrées, anatomopathologie"
+       ]
+      ],
+      [
+       "Surveiller",
+       [
+        "Amylase des drains à J1 et J3 ; fistule, hémorragie, gastroparésie"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "assist-2024",
+   "kind": "annale",
+   "exam": "assist",
+   "title": "Assistanat 2024",
+   "qs": [
+    {
+     "q": "Les adénocarcinomes du bas rectum non métastatiques, non compliqués : bilan d'extension et prise en charge thérapeutique.",
+     "course": [
+      "cancer-rectum"
+     ],
+     "plan": null
+    },
+    {
+     "q": "Conduite à tenir immédiate et à distance devant une section complète du cholédoque survenue lors d'une cholécystectomie cœlioscopique.",
+     "course": [
+      "plaie-voie-biliaire"
+     ],
+     "plan": [
+      [
+       "Reconnaître au bloc",
+       [
+        "!Bile inattendue, canal ouvert, second canal : arrêter la dissection",
+        "!Second avis, cholangiographie ; aucun clip à l'aveugle",
+        "!Chercher une plaie artérielle associée"
+       ]
+      ],
+      [
+       "Classer",
+       [
+        "!Strasberg E, et distance à la convergence : E1 > 2 cm, E2 < 2 cm, E3 au ras, E4 convergence détruite"
+       ]
+      ],
+      [
+       "Immédiat, expert présent",
+       [
+        "!Patient stable, sans sepsis, anatomie connue : réparation possible, jusqu'à 72 heures",
+        "!Section complète : hépaticojéjunostomie en Y"
+       ]
+      ],
+      [
+       "Immédiat, sans expert",
+       [
+        "!Ne pas aggraver : ni dissection du hile, ni réparation hasardeuse",
+        "!Laver, drain sous-hépatique au contact, schéma, images, transfert",
+        "Drainer le canal proximal seulement si c'est simple",
+        "!Informer le patient et la famille"
+       ]
+      ],
+      [
+       "Préparer la réparation à distance",
+       [
+        "!Traiter le sepsis, drainer la bile, nourrir",
+        "!Scanner avec temps artériel et bili-IRM",
+        "!Éviter 2 à 6 semaines ; réparer après 6 semaines, patient sans inflammation"
+       ]
+      ],
+      [
+       "Décrire l'hépaticojéjunostomie",
+       [
+        "!Plaque hilaire abaissée, recoupe jusqu'à une tranche qui saigne",
+        "!Bouche large sur le canal gauche selon Hepp-Couinaud",
+        "Compter les canaux ; anse en Y transmésocolique sans tension",
+        "Un plan, fil résorbable 4-0 à 6-0 ; test d'étanchéité, drain",
+        "Vésicule et segment biliaire en anatomopathologie"
+       ]
+      ],
+      [
+       "Suivre",
+       [
+        "!Consultation à 1 mois, puis bilan de cholestase tous les 6 mois pendant 3 à 5 ans",
+        "!Fuite : drainage ; sténose et angiocholites : bili-IRM, dilatation, réfection",
+        "Risque de cirrhose biliaire secondaire"
+       ]
+      ],
+      [
+       "Prévenir",
+       [
+        "Vue critique, cholangiographie, cholécystectomie subtotale si la vue est impossible"
+       ]
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

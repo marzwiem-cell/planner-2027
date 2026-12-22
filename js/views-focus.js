@@ -38,7 +38,7 @@ on('f-go', () => { const f = F(); if (!f) return; f.since = Date.now(); bell(tru
 on('f-end', () => finish());
 // A soft bell, made here with two sine tones. It can only sound while the planner is open.
 let ac;
-function bell(prime) { try { ac ??= new AudioContext(); ac.resume(); if (prime) return; [[528, 0], [792, .5]].forEach(([hz, d]) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + d; o.frequency.value = hz; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16, t + .04); g.gain.exponentialRampToValueAtTime(.0001, t + 3); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + 3.1); }); navigator.vibrate?.([200, 120, 200]); } catch { /* silence is fine */ } }
+export function bell(prime) { try { ac ??= new AudioContext(); ac.resume(); if (prime) return; [[528, 0], [792, .5]].forEach(([hz, d]) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + d; o.frequency.value = hz; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16, t + .04); g.gain.exponentialRampToValueAtTime(.0001, t + 3); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + 3.1); }); navigator.vibrate?.([200, 120, 200]); } catch { /* silence is fine */ } }
 function finish() {
   const f = F(); if (!f || ring) return; ring = true;
   const full = spent() >= f.len * 60, m = Math.round(spent() / 60), d = f.date, t = task(f.id);

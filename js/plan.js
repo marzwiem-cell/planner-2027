@@ -58,7 +58,9 @@ function attempt({ courses, settings: s, events = [], tasks = [], progress = {},
     }
     const mine = t => t.exam === exam.id;
     const spent = id => keep.filter(t => mine(t) && t.type === kind && t.course === id).reduce((a, t) => a + t.mins, 0);
-    const queue = courses.filter(c => !progress[c.id]?.skip).map(c => ({ c, left: !second && progress[c.id]?.status === 'done' ? 0 : Math.max(0, need[tierOf(c)] - spent(c.id)) }));
+    // A course can be set aside for one exam only. If it was never learnt, it gets its full first-learning time in the next phase.
+    const off = id => progress[id]?.skip === true || progress[id]?.skip === exam.id, needOf = c => (second && progress[c.id]?.skip && progress[c.id]?.status !== 'done' ? LEARN : need)[tierOf(c)];
+    const queue = courses.filter(c => !off(c.id)).map(c => ({ c, left: !second && progress[c.id]?.status === 'done' ? 0 : Math.max(0, needOf(c) - spent(c.id)) }));
     const learnt = {}, reviews = {}, practised = {};
     for (const q of queue) {
       const ds = keep.filter(t => mine(t) && t.course === q.c.id && t.type === kind).map(t => t.date).sort();
@@ -92,13 +94,13 @@ function attempt({ courses, settings: s, events = [], tasks = [], progress = {},
     };
     const hadWeek = keep.filter(t => mine(t) && t.type === kind && t.date >= addDays(days[0].d, -6)).map(t => t.course);
     const weight = c => (c.ep ? 2 : 0) + tierOf(c) + (progress[c.id]?.flag ? 3 : 0) + (progress[c.id]?.mastery && progress[c.id].mastery <= 2 ? 2 : 0);
-    const nextPractice = (filter = () => true) => courses.filter(c => (second || learnt[c.id]) && !progress[c.id]?.skip && filter(c)).sort((a, b) => (practised[a.id] - weight(a) / 8) - (practised[b.id] - weight(b) / 8))[0];
+    const nextPractice = (filter = () => true) => courses.filter(c => (second || learnt[c.id]) && !off(c.id) && filter(c)).sort((a, b) => (practised[a.id] - weight(a) / 8) - (practised[b.id] - weight(b) / 8))[0];
     const practice = (d, slot, type, mins, filter) => { const c = nextPractice(filter); if (!c || slot.left < mins) return false; practised[c.id]++; put(d, slot, type, mins, c.id); return true; };
     // Courses marked difficult or weakly known go first when a day is full.
     const hardOne = id => !!(progress[id]?.flag || (progress[id]?.mastery && progress[id].mastery <= 2));
     const recallInto = (d, slot, max) => { let n = 0; for (const x of courses.map(c => [dueDate(c.id), c.id]).filter(x => x[0] && x[0] <= d).sort((a, b) => hardOne(b[1]) - hardOne(a[1]) || (a[0] < b[0] ? -1 : 1))) { if (n >= max || slot.left < 30) break; put(d, slot, 'recall', 30, x[1]); reviews[x[1]].n++; reviews[x[1]].last = d; n++; } return n; };
     let rot = 0, finalIx = 0;
-    const finalCourses = [...courses].sort((a, b) => weight(b) - weight(a));
+    const finalCourses = courses.filter(c => !off(c.id)).sort((a, b) => weight(b) - weight(a));
     days.forEach((x, di) => {
       const { d, slots } = x, last = di === days.length - 1;
       if (finals.has(d)) {
