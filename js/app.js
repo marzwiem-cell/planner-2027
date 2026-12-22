@@ -14,7 +14,7 @@ import * as Q from './views-read.js';
 import * as Se from './views-settings.js';
 const VIEWS = { home: ['Home', 'home', H.home], study: ['Study', 'study', St.study], calendar: ['Calendar', 'calendar', C.calendar], habits: ['Habits', 'habits', K.habits], spiritual: ['Spiritual', 'spiritual', K.spiritual], care: ['Health and beauty', 'health', K.care], finances: ['Finances', 'finance', F.finance], review: ['Weekly review', 'review', R.review], settings: ['Settings', 'settings', Se.settings] };
 // Reading pages that belong to the Spiritual view.
-const READ = { quran: ['Quran', Q.quranPage], 'adhkar-sabah': ['Adhkar Sabah', () => Q.adhkarPage('sabah')], 'adhkar-masaa': ['Adhkar Masaa', () => Q.adhkarPage('masaa')] };
+const READ = { mesbaha: ['Mesbaha', Q.mesbahaPage], quran: ['Quran', Q.quranPage], 'adhkar-sabah': ['Adhkar Sabah', () => Q.adhkarPage('sabah')], 'adhkar-masaa': ['Adhkar Masaa', () => Q.adhkarPage('masaa')] };
 const INPUTS = { ...H.inputs, ...St.inputs, ...K.inputs, ...F.inputs, ...R.inputs, ...Q.inputs, ...Se.inputs };
 const LIVE = ['cq', 'notes', 'cnotes', 'well', 'rev'];   // saved while typing, without redrawing the page
 const $ = id => document.getElementById(id);
@@ -25,7 +25,7 @@ function draw() {
   const fa = same && f?.dataset?.a ? [f.dataset.a, f.dataset.p] : null;
   applyLight(+U.nowTime().slice(0, 2), S.settings.evening);
   document.body.classList.toggle('full', id === 'focus' || !!id?.startsWith('read-'));
-  if (!same) K.resetDay();
+  if (!same) { K.resetDay(); Q.leaveAdhkar(); }
   const m = $('main'); m.innerHTML = (updated ? `<div class="note"><p><b>New course pages and improvements are ready.</b></p><button class="btn s" ${A('update')}>Update now</button></div>` : '') + (storageOk ? '' : '<div class="note"><p><b>This browser is not saving your data.</b> Private browsing or full storage can cause this. Save a backup in Settings before closing.</p></div>') + (READ[id] ? READ[id][1]() : id === 'focus' ? Fo.focusPage() : id?.startsWith('read-') ? Fo.readPage(id.slice(5)) : id ? St.coursePage(id) : VIEWS[v][2]());
   document.title = (READ[id]?.[0] || VIEWS[v][0]) + ' · Planner 2027';
   $('side').innerHTML = `<div class="brand">Planner<i>2027</i></div>` + Object.entries(VIEWS).map(([k, x]) => `<a href="#${k}" ${k === v ? 'aria-current="page"' : ''}>${icon(x[1])}${x[0]}</a>`).join('');
@@ -36,7 +36,7 @@ function draw() {
   if (lv) { const to = lv.style.transform; if (levels.w && levels.w !== to) { lv.style.transform = levels.w; lv.getBoundingClientRect(); lv.style.transform = to; } levels.w = to; }
   if (wr && id !== 'focus') { const lf = [...wr.querySelectorAll('.lf')], n = lf.filter(x => x.classList.contains('on')).length, was = levels.r ?? 0; if (was !== n) { lf.forEach((x, i) => x.classList.toggle('on', i < was)); wr.getBoundingClientRect(); lf.forEach((x, i) => x.classList.toggle('on', i < n)); } levels.r = n; }
   if (same) { scrollTo(0, y); const e = fid ? $(fid) : fa ? [...m.querySelectorAll(`[data-a="${fa[0]}"]`)].find(x => x.dataset.p === fa[1]) : null; if (e) { e.focus({ preventScroll: true }); if (selr) try { e.setSelectionRange(...selr); } catch { /* not a text field */ } } } else scrollTo(0, 0);
-  last = key; St.afterDraw(); Fo.afterDraw();
+  last = key; St.afterDraw(); Q.strandDraw(); Fo.afterDraw();
 }
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-a]'); if (!b || b.disabled) { if (e.target.closest('dialog a[href^="#"]')) $('dlg').close(); return; }

@@ -53,7 +53,7 @@ function finish() {
 }
 on('f-done', a => { const [id, m] = a.split(','), t = task(id); document.getElementById('dlg').close(); if (!t || t.status === 'done') return; t.actual = +m; actions.task(id); });
 setInterval(() => {
-  const f = F(); awake(!!(document.visibilityState === 'visible' && (f?.since && location.hash === '#focus' || location.hash.startsWith('#read-'))));
+  const f = F(); awake(!!(document.visibilityState === 'visible' && (f?.since && location.hash === '#focus' || location.hash.startsWith('#read-') || location.hash === '#mesbaha')));
   if (!f?.since) return; const left = f.len * 60 - spent(), e = document.getElementById('ftime');
   if (left <= 0) return finish();
   if (e) { e.textContent = clock(left); const p = Math.round(100 * spent() / (f.len * 60)), w = document.getElementById('fw'); if (w && +w.dataset.pct !== p) redraw(); }

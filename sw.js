@@ -1,8 +1,8 @@
 // Offline copy of the app. Raise VERSION with every release so devices pick up the new files together.
-const VERSION = 'v18';
-const CORE = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', ...['app', 'util', 'store', 'plan', 'courses', 'icons', 'scene', 'ui', 'views-home', 'views-study', 'views-calendar', 'views-care', 'views-finance', 'views-review', 'views-read', 'views-focus', 'views-settings'].map(f => `js/${f}.js`), ...['cormorant-garamond-latin-500-normal', 'cormorant-garamond-latin-500-italic', 'cormorant-garamond-latin-600-normal', 'figtree-latin-wght-normal'].map(f => `fonts/${f}.woff2`), 'icons/planner-w1-192.png', 'icons/planner-w1-512.png', 'data/courses/index.json', 'data/adhkar.json', 'fonts/amiri-arabic-400-normal.woff2'];
+const VERSION = 'v19';
+const CORE = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', ...['app', 'util', 'store', 'plan', 'courses', 'icons', 'scene', 'ui', 'views-home', 'views-study', 'views-calendar', 'views-care', 'views-finance', 'views-review', 'views-read', 'views-focus', 'views-settings'].map(f => `js/${f}.js`), ...['cormorant-garamond-latin-500-normal', 'cormorant-garamond-latin-500-italic', 'cormorant-garamond-latin-600-normal', 'figtree-latin-wght-normal'].map(f => `fonts/${f}.woff2`), 'icons/planner-wm-192.png', 'icons/planner-wm-512.png', 'data/courses/index.json', 'data/adhkar.json', 'fonts/amiri-arabic-400-normal.woff2'];
 // The Quran text and its fonts never change with a release, so they keep their own copy and are downloaded once.
-const QURAN = 'quran-1', QFILES = ['data/quran/hafs.json', 'fonts/UthmanicHafs.ttf', 'data/quran/qalun.json', 'fonts/UthmanicQaloun.ttf'];
+const QURAN = 'quran-1', QFILES = ['data/quran/qalun.json', 'fonts/UthmanicQaloun.ttf'];
 const NAME = 'planner-' + VERSION;
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(NAME); await c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })));
@@ -14,7 +14,7 @@ self.addEventListener('install', e => e.waitUntil((async () => {
   // Everything is stored, so the new version takes over now instead of waiting for every window to close.
   await self.skipWaiting();
 })()));
-self.addEventListener('activate', e => e.waitUntil((async () => { for (const k of await caches.keys()) if (k.startsWith('planner-') && k !== NAME) await caches.delete(k); await self.clients.claim(); })()));
+self.addEventListener('activate', e => e.waitUntil((async () => { for (const k of await caches.keys()) if (k.startsWith('planner-') && k !== NAME) await caches.delete(k); const q = await caches.open(QURAN); for (const r of await q.keys()) if (!QFILES.some(u => r.url.endsWith('/' + u))) await q.delete(r); await self.clients.claim(); })()));
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   e.respondWith((async () => { const big = QFILES.some(u => e.request.url.split('?')[0].endsWith('/' + u)), c = await caches.open(big ? QURAN : NAME), hit = await c.match(e.request, { ignoreSearch: true }) || (e.request.mode === 'navigate' && await c.match('index.html')); if (hit) return hit; const r = await fetch(e.request); if (r.ok) c.put(e.request, r.clone()); return r; })());
