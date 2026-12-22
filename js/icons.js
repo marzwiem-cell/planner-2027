@@ -49,9 +49,9 @@ export const icon = (n, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24" aria
 export const EVENT_CATS = { birthday: ['Birthday', '#A98545', 'cake'], anniversary: ['Anniversary', '#A9705F', 'rings'], family: ['Family', '#71805C', 'home'], professional: ['Professional', '#5D7482', 'case'], medical: ['Medical', '#5C827B', 'cross'], exam: ['Examination', '#385644', 'cap'], travel: ['Travel', '#747694', 'plane'], deadline: ['Deadline', '#9A5B4B', 'flag'], personal: ['Personal', '#857455', 'leaf'] };
 export const cat = e => EVENT_CATS[e.cat] || EVENT_CATS.personal;
 
-// The day's ring: one fine arc, held by two olive branches whose leaves fill as the day does.
+// The day's ring: one clear arc, held by two olive branches of four leaves each, which fill as the day does.
 export function wreath(pct, id = 'w', label = "of today's plan") {
-  const r = 78, arc = 2 * Math.PI * r, n = 12, on = Math.round(n * pct / 100); let s = '';
-  for (let i = 0; i < n; i++) { const side = i % 2 ? -1 : 1, k = Math.floor(i / 2), a = side * (166 - k * 14); s += `<path class="lf ${i < on ? 'on' : ''}" style="transition-delay:${i * 35}ms" transform="rotate(${a} 100 100) translate(100 10) scale(${side} 1) rotate(${k % 2 ? 18 : -28})" d="M0 0C-4 -7 -12 -9 -19 -5C-15 2 -7 4 0 0Z"/>`; }
-  return `<svg class="wreath" viewBox="-6 -6 212 212" role="img" aria-label="${pct}% ${label}" data-pct="${pct}" id="${id}"><circle cx="100" cy="100" r="${r}" class="trk"/><circle cx="100" cy="100" r="${r}" class="arc" transform="rotate(-90 100 100)" stroke-dasharray="${(arc * Math.min(100, pct) / 100).toFixed(1)} ${arc.toFixed(1)}" ${pct ? '' : 'stroke-opacity="0"'}/><path class="stem" d="M106 190A90 90 0 0 0 187 122M94 190A90 90 0 0 1 13 122"/>${s}</svg>`;
+  const r = 76, arc = 2 * Math.PI * r, n = 8, on = Math.round(n * pct / 100); let s = '';
+  for (let i = 0; i < n; i++) { const side = i % 2 ? -1 : 1, k = Math.floor(i / 2), a = side * (163 - k * 19); s += `<path class="lf ${i < on ? 'on' : ''}" style="transition-delay:${i * 35}ms" transform="rotate(${a} 100 100) translate(100 9) scale(${side * 1.4} 1.4) rotate(${k % 2 ? 14 : -26})" d="M0 0C-4 -7 -12 -9 -19 -5C-15 2 -7 4 0 0Z"/>`; }
+  return `<svg class="wreath" viewBox="-6 -6 212 212" role="img" aria-label="${pct}% ${label}" data-pct="${pct}" id="${id}"><circle cx="100" cy="100" r="${r}" class="trk"/><circle cx="100" cy="100" r="${r}" class="arc" transform="rotate(-90 100 100)" stroke-dasharray="${(arc * Math.min(100, pct) / 100).toFixed(1)} ${arc.toFixed(1)}" ${pct ? '' : 'stroke-opacity="0"'}/><path class="stem" d="M110 190.500A91 91 0 0 0 184 135M90 190.500A91 91 0 0 1 16 135"/>${s}</svg>`;
 }

@@ -10,7 +10,8 @@ export const dow = d => utc(d).getUTCDay();
 export const diff = (a, b) => Math.round((utc(b) - utc(a)) / 864e5);
 export const daysInMonth = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
 export const weekStart = d => addDays(d, -dow(d));
-export const fmt = (d, o = { weekday: 'long', day: 'numeric', month: 'long' }) => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', ...o }).format(utc(d));
+// One way to write dates everywhere: 'Fri 25 Dec' or 'Friday 25 December 2026'. Browsers disagree on commas and on 'Sept', so both are settled here.
+export const fmt = (d, o = { weekday: 'long', day: 'numeric', month: 'long' }) => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', ...o }).format(utc(d)).replace(/,/g, '').replace(/\bSept\b/, 'Sep');
 export const short = d => fmt(d, { weekday: 'short', day: 'numeric', month: 'short' });
 export const isDate = s => /^\d{4}-\d\d-\d\d$/.test(s || '') && !isNaN(utc(s)) && utc(s).toISOString().slice(0, 10) === s;
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

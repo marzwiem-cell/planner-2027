@@ -2,7 +2,7 @@
 // The light follows the hour in Tunis. Drawn from a fixed seed, so it is always the same bouquet.
 function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const f1 = n => n.toFixed(1), VX = 372, VY = 246;   // mouth of the vase
-function sprigs() {
+function sprigs(k = 1) {   // k below 1 gathers the sprays closer together
   const r = rng(11), stems = [], buds = [];
   const grow = (x, y, a, len, depth) => {
     const bend = a + (r() - .5) * .3, x2 = x + Math.cos(bend) * len, y2 = y + Math.sin(bend) * len;
@@ -11,7 +11,7 @@ function sprigs() {
     const n = depth > 1 ? 2 : 3;
     for (let i = 0; i < n; i++) grow(x2, y2, bend + (i - (n - 1) / 2) * (.46 + r() * .24), len * (.55 + r() * .14), depth - 1);
   };
-  for (const [a, l] of [[-2.72, 42], [-2.42, 44], [-2.02, 38], [-1.2, 40], [-.8, 42], [-.42, 38]]) grow(VX + (a + 1.57) * 5, VY, a, l, 3);
+  for (const [a, l] of [[-2.72, 42], [-2.42, 44], [-2.02, 38], [-1.2, 40], [-.8, 42], [-.42, 38]]) grow(VX + (a + 1.57) * 5, VY, (a + 1.57) * k - 1.57, l, 3);
   return { s: stems.join(''), b: buds };
 }
 const at = (x, y, rot, s, body) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${body}</g>`;
@@ -26,7 +26,7 @@ const bud0 = `<path d="M0 0C-7 -9 -7 -26 0 -37C7 -26 7 -9 0 0Z" fill="url(#lf)" 
 const rose = `<circle r="11" fill="url(#ro)"/><path d="M-11 0C-12 -9 -3 -13 4 -11C12 -9 13 1 9 6C5 12 -5 12 -9 7C-12 3 -10 -1 -11 0Z" fill="url(#ro)" stroke="#A8716B" stroke-width=".5"/><path d="M-7 4C-9 -4 -3 -9 3 -8C9 -6 9 1 5 5C1 8 -4 7 -5 3C-6 -2 -2 -5 1 -4C5 -3 5 1 2 3C0 4 -2 2 -1 0" fill="none" stroke="#9B625D" stroke-width=".9" stroke-linecap="round" opacity=".75"/><path d="M-10 3C-6 11 5 12 9 5" fill="none" stroke="#F3D9D0" stroke-width=".8" opacity=".8"/>`;
 const leafy = (pts, c) => pts.map(([x, y, a, s]) => `<path transform="translate(${x} ${y}) rotate(${a}) scale(${s})" d="M0 0C5 -8 15 -9 23 -2C15 6 6 6 0 0Z" fill="${c}"/><path transform="translate(${x} ${y}) rotate(${a}) scale(${s})" d="M0 0C8 -2 15 -3 22 -2" stroke="#fff" stroke-opacity=".28" stroke-width=".8" fill="none"/>`).join('');
 const LEAVES = [[352, 238, 200, 1.15], [340, 226, 218, .9], [392, 238, -20, 1.15], [405, 226, -38, .95], [360, 246, 160, 1], [385, 247, 22, 1], [330, 236, 172, .8], [420, 233, 5, .85], [366, 214, -112, .9], [381, 212, -66, .9]];
-let B;
+let B, T;
 const LIGHT = {
   dawn: { wall: ['#EBDCD0', '#D3BEB1'], pane: '#FFEFE0', sh: '#8F7469', bud: '#FFFBF5', stem: '#7E8260', leaf: '#93A184', desk: '#DCC8BA', po: .9 },
   day: { wall: ['#F1EADB', '#DDD3BF'], pane: '#FFFBEF', sh: '#95876D', bud: '#FFFFFC', stem: '#74805A', leaf: '#8E9F7D', desk: '#E3D8C5', po: .95 },
@@ -60,12 +60,12 @@ export function scene(k) {
 // The bouquet alone, lighter and without a background, for the welcome card. Its roses and leaves turn with the season.
 const SEASON = { winter: ['#E9DDD0', '#D9C4B6', '#C3A797', '#94A28A'], spring: ['#F3DDD6', '#E8C6BE', '#CF9F97', '#9DB08B'], summer: ['#F8E6CB', '#F0D1AC', '#D9AC80', '#8EA27A'], autumn: ['#EBCBAE', '#D9A885', '#B77F5F', '#A39A6C'] };
 export function bouquet(s, night) {
-  B ??= sprigs(); const [r1, r2, r3, lf] = SEASON[s], stem = night ? '#9A9A73' : '#8A9670', bud = night ? '#F1E4CB' : '#FFFEFA', edge = night ? '#7B705A' : '#C9BFA6';
-  const dots = B.b.map(([x, y, q]) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(q * .9)}"/>`).join('');
+  T ??= sprigs(.7); const [r1, r2, r3, lf] = SEASON[s], stem = night ? '#9A9A73' : '#8A9670', bud = night ? '#F1E4CB' : '#FFFEFA', edge = night ? '#7B705A' : '#C9BFA6';
+  const dots = T.b.map(([x, y, q]) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(q * .9)}"/>`).join('');
   const vase = 'M356 246C360 262 344 276 344 299C344 313 354 318 372 318S400 313 400 299C400 276 384 262 388 246Z';
   const flowers = at(350, 212, -26, .62, lily()) + at(393, 205, 22, .64, lily()) + at(330, 232, -60, .5, bud0) + at(417, 226, 60, .5, bud0) + at(371, 228, 0, .72, rose);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="294 126 156 196"><defs><radialGradient id="lf" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="44"><stop stop-color="#DCE0B2"/><stop offset=".3" stop-color="#FBF8EA"/><stop offset="1" stop-color="${bud}"/></radialGradient><radialGradient id="lb" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="44"><stop stop-color="#C9CE9C"/><stop offset=".4" stop-color="#EFE9D6"/><stop offset="1" stop-color="#F7F0E0"/></radialGradient><linearGradient id="le"><stop stop-color="#A7A27D"/><stop offset="1" stop-color="#C2B596"/></linearGradient><radialGradient id="ro" cx=".45" cy=".4" r=".7"><stop stop-color="${r3}"/><stop offset=".6" stop-color="${r2}"/><stop offset="1" stop-color="${r1}"/></radialGradient></defs>
-  <path d="M369 246C366 272 364 290 362 310M372 246C373 272 372 292 374 312M376 246C380 270 382 290 384 309" stroke="${stem}" stroke-width="1.2" fill="none" opacity=".7"/><path d="${B.s}" fill="none" stroke="${stem}" stroke-width=".7" stroke-linecap="round" opacity=".85"/>${leafy(LEAVES.filter((_, i) => i !== 6 && i !== 7).map(([x, y, a, k]) => [x, y, a, k * .82]), lf)}<g fill="${bud}" stroke="${edge}" stroke-width=".4">${dots}</g>
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="280 145 172 178"><defs><radialGradient id="lf" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="44"><stop stop-color="#DCE0B2"/><stop offset=".3" stop-color="#FBF8EA"/><stop offset="1" stop-color="${bud}"/></radialGradient><radialGradient id="lb" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="44"><stop stop-color="#C9CE9C"/><stop offset=".4" stop-color="#EFE9D6"/><stop offset="1" stop-color="#F7F0E0"/></radialGradient><linearGradient id="le"><stop stop-color="#A7A27D"/><stop offset="1" stop-color="#C2B596"/></linearGradient><radialGradient id="ro" cx=".45" cy=".4" r=".7"><stop stop-color="${r3}"/><stop offset=".6" stop-color="${r2}"/><stop offset="1" stop-color="${r1}"/></radialGradient></defs>
+  <path d="M369 246C366 272 364 290 362 310M372 246C373 272 372 292 374 312M376 246C380 270 382 290 384 309" stroke="${stem}" stroke-width="1.2" fill="none" opacity=".7"/><path d="${T.s}" fill="none" stroke="${stem}" stroke-width=".7" stroke-linecap="round" opacity=".85"/>${leafy(LEAVES.filter((_, i) => i !== 6 && i !== 7).map(([x, y, a, k]) => [x, y, a, k * .82]), lf)}<g fill="${bud}" stroke="${edge}" stroke-width=".4">${dots}</g>
   <path d="M350 212Q360 230 370 247M393 205Q382 228 375 247M330 232Q348 238 367 248M417 226Q396 236 377 248" stroke="${stem}" stroke-width="1.2" fill="none"/>${flowers}<path d="${vase}" fill="#fff" fill-opacity="${night ? .08 : .3}" stroke="${night ? '#B9A67E' : '#C9BC9F'}" stroke-width="1"/><path d="M346.500 288C356 291 388 291 397.500 288" stroke="${night ? '#B9A67E' : '#CFC4AA'}" stroke-width=".8" fill="none"/><path d="M356 246.300Q372 250 388 246.300" stroke="#C2A66B" stroke-width="1.3" fill="none"/></svg>`;
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }
