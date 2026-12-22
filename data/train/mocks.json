@@ -1100,6 +1100,920 @@
    ]
   },
   {
+   "id": "blanc-4",
+   "kind": "blanc",
+   "exam": "board",
+   "title": "Practice paper 4",
+   "qs": [
+    {
+     "q": "Occlusion du grêle sur bride : traitement non opératoire, conditions, surveillance et limites.",
+     "course": [
+      "occlusion-aigue"
+     ],
+     "plan": [
+      [
+       "Conditions",
+       [
+        "!Pas de péritonite, de choc, d'ischémie ni d'anse fermée",
+        "!Scanner injecté : siège, cause, anse fermée, souffrance",
+        "Hernie étranglée éliminée : orifices herniaires examinés"
+       ]
+      ],
+      [
+       "Moyens",
+       [
+        "!À jeun, sonde gastrique, correction hydroélectrolytique",
+        "!Contraste hydrosoluble : 100 ml non dilués après au moins 2 heures d'aspiration",
+        "Antalgiques, HBPM"
+       ]
+      ],
+      [
+       "Surveillance",
+       [
+        "!Examens répétés, diurèse, NFS, CRP, lactates",
+        "!Clichés à 8 et 24 heures",
+        "Des lactates normaux n'excluent pas une ischémie débutante"
+       ]
+      ],
+      [
+       "Succès",
+       [
+        "!Contraste dans le côlon à 24 heures : alimentation progressive",
+        "Réadmission : 12 % à 1 an, 20 % à 5 ans"
+       ]
+      ],
+      [
+       "Échec",
+       [
+        "!Aggravation, péritonite, contraste absent du côlon à 24 heures avec clinique défavorable",
+        "!Pas de résolution à 72 heures : chirurgie ; au-delà, débattu"
+       ]
+      ],
+      [
+       "Chirurgie",
+       [
+        "!Médiane, voie de référence ; section de la bride, viabilité, grêle déroulé en entier",
+        "Cœlioscopie : patient stable, bride unique probable, premier trocart loin des cicatrices"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Volvulus du cæcum : diagnostic et traitement.",
+     "course": [
+      "volvulus"
+     ],
+     "plan": [
+      [
+       "Définir",
+       [
+        "!Rotation du cæcum mobile : type 1 axial, type 2 en boucle, type 3 bascule"
+       ]
+      ],
+      [
+       "Reconnaître",
+       [
+        "!Sujet souvent plus jeune, côlon droit mobile, chirurgie ou grossesse",
+        "Douleur, vomissements, distension asymétrique",
+        "!Rechercher fièvre, défense, choc"
+       ]
+      ],
+      [
+       "Explorer",
+       [
+        "!Scanner injecté : tourbillon, bec d'oiseau, défaut de rehaussement, gaz libre",
+        "Radiographie : cæcum dilaté parfois projeté dans le haut gauche",
+        "Biologie avec lactates"
+       ]
+      ],
+      [
+       "Traiter",
+       [
+        "!Réanimation courte, chirurgie urgente ; pas de détorsion endoscopique habituelle",
+        "!Colectomie droite, même si l'intestin est viable",
+        "Cæcopexie : seulement si résection impossible, plus de récidives"
+       ]
+      ],
+      [
+       "Technique",
+       [
+        "!Duodénum et uretère droit repérés, vaisseaux iléocoliques liés",
+        "!Anastomose iléocolique si stable ; iléostomie si choc ou péritonite",
+        "Anse nécrosée non détordue",
+        "!Pièce en anatomopathologie"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "Fuite : drainage ou reprise et stomie ; abcès, iléus"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Adénocarcinome du côlon opéré : indications du traitement adjuvant.",
+     "course": [
+      "cancer-colon-non-meta"
+     ],
+     "plan": [
+      [
+       "Ce qu'il faut savoir avant de décider",
+       [
+        "!pTNM, au moins 12 ganglions, marges, emboles, engainements",
+        "!Statut MMR pour tous",
+        "!Recherche d'un déficit en DPD avant une fluoropyrimidine",
+        "Récupération, état général, RCP"
+       ]
+      ],
+      [
+       "Stade I",
+       [
+        "Surveillance"
+       ]
+      ],
+      [
+       "Stade II",
+       [
+        "!Pas de chimiothérapie systématique",
+        "!À proposer si pT4 ou moins de 12 ganglions",
+        "Autres facteurs : grade, emboles, occlusion, bourgeonnement",
+        "!dMMR : pas de fluoropyrimidine seule"
+       ]
+      ],
+      [
+       "Stade III",
+       [
+        "!Fluoropyrimidine et oxaliplatine, à débuter dans les 8 semaines",
+        "!T3 N1 : CAPOX 3 mois",
+        "!T4 ou N2 : 6 mois",
+        "dMMR : atézolizumab ajouté à FOLFOX à discuter (ATOMIC, 86,4 % contre 76,6 % à 3 ans)"
+       ]
+      ],
+      [
+       "Surveiller",
+       [
+        "Neuropathie à l'oxaliplatine : adapter la durée",
+        "!Clinique, ACE, scanner, coloscopie à 1 an puis 3 ans",
+        "Oncogénétique si dMMR ou contexte familial"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Appendicite aiguë non compliquée de l'adulte : place du traitement antibiotique seul.",
+     "course": [
+      "appendicite"
+     ],
+     "plan": [
+      [
+       "Affirmer la forme non compliquée",
+       [
+        "!Scanner : ni abcès, ni perforation, ni stercolithe",
+        "Score AIR ou AAS, CRP"
+       ]
+      ],
+      [
+       "À qui le proposer",
+       [
+        "!Adulte sélectionné, stable, informé, suivi garanti"
+       ]
+      ],
+      [
+       "À qui ne pas le proposer",
+       [
+        "!Stercolithe, sepsis, péritonite",
+        "!Grossesse, immunodépression importante, doute tumoral"
+       ]
+      ],
+      [
+       "Comment",
+       [
+        "!Voie intraveineuse puis relais oral",
+        "!Réévaluation à 24 à 48 heures, appendicectomie si échec"
+       ]
+      ],
+      [
+       "Informer",
+       [
+        "!Récidive : environ un patient sur trois ou plus est opéré dans les années suivantes",
+        "L'appendicectomie reste le traitement définitif"
+       ]
+      ],
+      [
+       "Comparer",
+       [
+        "!Appendicectomie cœlioscopique dans les 24 heures : référence",
+        "Chez l'enfant : 34 % d'échecs à 1 an contre 7 % après chirurgie"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Fistule anastomotique après résection antérieure du rectum : diagnostic et conduite à tenir.",
+     "course": [
+      "cancer-rectum"
+     ],
+     "plan": [
+      [
+       "Facteurs de risque",
+       [
+        "!Sexe masculin, anastomose basse, irradiation",
+        "Dénutrition, tabac, transfusion, corticoïdes"
+       ]
+      ],
+      [
+       "Suspecter",
+       [
+        "!Fièvre, tachycardie, iléus, CRP élevée à J3 et J5, écoulement"
+       ]
+      ],
+      [
+       "Confirmer",
+       [
+        "!Scanner avec opacification rectale"
+       ]
+      ],
+      [
+       "Classer",
+       [
+        "!ISREC : A sans conséquence, B traitement sans réintervention, C réintervention"
+       ]
+      ],
+      [
+       "Traiter",
+       [
+        "!Antibiotiques et réanimation",
+        "!Collection : drainage radiologique ou transanal",
+        "!Stomie de dérivation si absente",
+        "!Péritonite ou choc : reprise, démontage selon la vitalité du côlon"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "Contrôler l'anastomose avant de fermer l'iléostomie",
+        "Sténose, LARS, stomie définitive possible"
+       ]
+      ],
+      [
+       "Prévenir",
+       [
+        "!Anastomose sans tension, bien vascularisée, test à l'air, iléostomie de protection"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Décrire l'entérolithotomie par laparotomie pour iléus biliaire.",
+     "course": [
+      "ileus-biliaire"
+     ],
+     "plan": [
+      [
+       "Avant",
+       [
+        "!Remplissage, estomac vidé, antibioprophylaxie",
+        "Scanner relu : siège du calcul, autres calculs"
+       ]
+      ],
+      [
+       "Voie et exploration",
+       [
+        "!Médiane ; grêle, région vésiculaire sans décoller le bloc",
+        "!Calcul à la jonction entre grêle dilaté et grêle plat",
+        "Paroi au contact : ulcération, nécrose"
+       ]
+      ],
+      [
+       "Extraction",
+       [
+        "!Calcul repoussé doucement vers l'amont, sans forcer",
+        "Clamps doux, champ protégé",
+        "!Entérotomie longitudinale sur le bord antimésentérique, en amont du calcul",
+        "Variante : ouverture en aval, en grêle sain"
+       ]
+      ],
+      [
+       "Fermeture",
+       [
+        "!En travers, fil résorbable 3-0"
+       ]
+      ],
+      [
+       "Vérifier",
+       [
+        "!Palper tout le grêle, le côlon, le duodénum et la vésicule",
+        "!Calcul à facettes : chercher d'autres calculs"
+       ]
+      ],
+      [
+       "Situations particulières",
+       [
+        "!Nécrose, perforation ou calcul enclavé : résection, anastomose ou stomie si choc",
+        "!Fistule laissée en place",
+        "Pièce éventuelle en anatomopathologie"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blanc-5",
+   "kind": "blanc",
+   "exam": "board",
+   "title": "Practice paper 5",
+   "qs": [
+    {
+     "q": "Péritonite d'origine diverticulaire : choix de l'intervention.",
+     "course": [
+      "sigmoidite"
+     ],
+     "plan": [
+      [
+       "Évaluer",
+       [
+        "!Hinchey III purulente, IV stercorale : l'exploration tranche",
+        "!Stabilité, vasopresseurs, terrain, compétence de l'opérateur",
+        "Réanimation et antibiotiques sans délai"
+       ]
+      ],
+      [
+       "Patient stable",
+       [
+        "!Résection et anastomose, avec ou sans iléostomie",
+        "LADIES : survie sans stomie à 12 mois de 94,6 % contre 71,7 % après Hartmann"
+       ]
+      ],
+      [
+       "Patient en choc ou fragile",
+       [
+        "!Intervention de Hartmann",
+        "!Instabilité extrême : damage control, second temps à 24 à 48 heures"
+       ]
+      ],
+      [
+       "Lavage cœlioscopique",
+       [
+        "!Péritonite purulente très sélectionnée, pas en routine",
+        "Jamais si matières ou trou visible ; plus de récidives dans SCANDIV"
+       ]
+      ],
+      [
+       "Règles techniques",
+       [
+        "!Section basse sur le haut rectum, côlon souple en amont",
+        "!Uretère gauche, attiré dans l'inflammation",
+        "Méso coupé près du côlon, sauf doute de cancer",
+        "Toilette, prélèvements"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "!Antibiotiques 4 jours après contrôle de la source",
+        "!Pièce en anatomopathologie, à la recherche d'un cancer",
+        "Rétablissement après Hartmann à distance ; il n'est pas toujours réalisé"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Bilan préthérapeutique d'un adénocarcinome du côlon.",
+     "course": [
+      "cancer-colon-non-meta"
+     ],
+     "plan": [
+      [
+       "Clinique",
+       [
+        "!Anémie, transit, masse, amaigrissement, antécédents familiaux"
+       ]
+      ],
+      [
+       "Tumeur",
+       [
+        "!Coloscopie totale, biopsies, tatouage",
+        "!Coloscopie incomplète : coloscanner, puis coloscopie postopératoire",
+        "!Statut MMR sur la biopsie"
+       ]
+      ],
+      [
+       "Extension",
+       [
+        "!Scanner thoraco-abdomino-pelvien injecté",
+        "!ACE",
+        "IRM hépatique si lésion douteuse ; TEP non systématique"
+       ]
+      ],
+      [
+       "Terrain",
+       [
+        "!NFS, albumine, état fonctionnel",
+        "Évaluation gériatrique ; fer et nutrition"
+       ]
+      ],
+      [
+       "Oncogénétique",
+       [
+        "dMMR sans méthylation de MLH1 ni mutation BRAF, âge jeune, famille"
+       ]
+      ],
+      [
+       "Ce que le bilan change",
+       [
+        "!RCP ; organe envahi : résection en bloc",
+        "!dMMR localement avancé : immunothérapie avant chirurgie à discuter",
+        "cT4 pMMR : chimiothérapie néoadjuvante à discuter"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Traitement néoadjuvant de l'adénocarcinome du rectum : indications et modalités.",
+     "course": [
+      "cancer-rectum"
+     ],
+     "plan": [
+      [
+       "Le bilan qui décide",
+       [
+        "!IRM récente : T, N, fascia recti, EMVI, ganglions latéraux ; MMR ; RCP"
+       ]
+      ],
+      [
+       "Pas de néoadjuvant",
+       [
+        "!cT1-T2 N0 ; cT3a-b N0 du haut ou du moyen rectum, marge libre : TME d'emblée"
+       ]
+      ],
+      [
+       "Haut risque : TNT",
+       [
+        "!cT4, cN2, marge menacée, EMVI+, ganglions latéraux",
+        "!PRODIGE 23 : 6 FOLFIRINOX, radiochimiothérapie, TME, chimiothérapie",
+        "RAPIDO : 5 × 5 Gy puis chimiothérapie ; plus de récidives locales à 5 ans, 10 % contre 6 %"
+       ]
+      ],
+      [
+       "Risque intermédiaire",
+       [
+        "!Radiochimiothérapie",
+        "PROSPECT : FOLFOX et radiothérapie sélective, exclus T4 et marge à moins de 3 mm"
+       ]
+      ],
+      [
+       "dMMR",
+       [
+        "!Immunothérapie à discuter"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "!Réévaluer : examen, endoscopie, IRM",
+        "!Chirurgie 6 à 8 semaines après radiochimiothérapie longue ; au-delà de 11 semaines, morbidité accrue",
+        "!Réponse clinique complète : surveillance active, suivi intensif",
+        "94 % des repousses surviennent dans les 2 premières années"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Occlusion colique gauche tumorale : place de la prothèse.",
+     "course": [
+      "occlusion-tumeur-colique"
+     ],
+     "plan": [
+      [
+       "Conditions",
+       [
+        "!Occlusion clinique et radiologique confirmée, sans perforation",
+        "Équipe entraînée ; sténose courte, incomplète, peu angulée : situation favorable"
+       ]
+      ],
+      [
+       "Indications",
+       [
+        "!Palliatif : traitement préféré",
+        "!Curable : pont vers la chirurgie, décision partagée, alternative à la résection urgente",
+        "ASCRS 2022 : prothèse ou dérivation, puis colectomie programmée"
+       ]
+      ],
+      [
+       "Contre-indications",
+       [
+        "!Perforation, péritonite, ischémie, choc septique",
+        "!Bas rectum, occlusion multifocale ; prudence sous antiangiogénique"
+       ]
+      ],
+      [
+       "Pose",
+       [
+        "!Endoscopie et radioscopie, guide, prothèse métallique non couverte",
+        "!Ne pas dilater"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "!Résection à environ 2 semaines",
+        "Régime sans résidus, consignes",
+        "!Complications : perforation, migration, obstruction"
+       ]
+      ],
+      [
+       "Résultats et alternative",
+       [
+        "CROSCO-1 : stomie à 1 an 44,4 % contre 73,4 % après chirurgie d'urgence, étude non randomisée",
+        "!Prothèse impossible : colostomie de décompression ou résection"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Tumeur neuroendocrine découverte sur une pièce d'appendicectomie : conduite à tenir.",
+     "course": [
+      "appendicite"
+     ],
+     "plan": [
+      [
+       "Lire l'histologie",
+       [
+        "!Taille, grade, siège, marges",
+        "!Emboles, envahissement du méso"
+       ]
+      ],
+      [
+       "Moins de 1 cm",
+       [
+        "!R0, G1 ou G2 : appendicectomie suffisante"
+       ]
+      ],
+      [
+       "De 1 à 2 cm",
+       [
+        "!Zone discutée : RCP",
+        "!Pour une colectomie droite : plus de 15 mm, G2, emboles, méso envahi sur plus de 3 mm, base, R1"
+       ]
+      ],
+      [
+       "2 cm ou plus",
+       [
+        "!Colectomie droite avec curage"
+       ]
+      ],
+      [
+       "Justifier",
+       [
+        "Ganglions atteints : environ 2,5 % sous 1 cm, 31 % de 1 à 2 cm, 64 % au-delà"
+       ]
+      ],
+      [
+       "Informer",
+       [
+        "!Expliquer le résultat et la suite au patient",
+        "Adénocarcinome : bilan, RCP, le plus souvent colectomie droite"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Décrire l'intervention de Hartmann pour occlusion sur cancer du sigmoïde.",
+     "course": [
+      "occlusion-tumeur-colique"
+     ],
+     "plan": [
+      [
+       "Avant",
+       [
+        "!Réanimation, sonde gastrique, antibioprophylaxie, site de stomie marqué"
+       ]
+      ],
+      [
+       "Exploration",
+       [
+        "!Médiane ; cæcum, tumeur, foie, péritoine, tumeur synchrone",
+        "Côlon très tendu : le vider d'abord"
+       ]
+      ],
+      [
+       "Résection",
+       [
+        "!Règles carcinologiques gardées même en urgence",
+        "!Uretère gauche et vaisseaux génitaux repérés",
+        "!Ligature à l'origine, au moins 12 ganglions",
+        "Marges en amont et en aval"
+       ]
+      ],
+      [
+       "Moignon rectal",
+       [
+        "!Fermé à l'agrafeuse ou à la main, repéré"
+       ]
+      ],
+      [
+       "Colostomie",
+       [
+        "!Terminale, iliaque gauche, à travers le muscle droit",
+        "!Bout bien coloré, sans tension, orifice de deux doigts",
+        "Fermer l'abdomen avant d'ouvrir la stomie"
+       ]
+      ],
+      [
+       "Cas particulier",
+       [
+        "!Cæcum déchiré ou ischémique : colectomie subtotale"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "!Pièce en anatomopathologie avec MMR, RCP",
+        "Prévenir : beaucoup de stomies ne sont jamais fermées"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blanc-a2",
+   "kind": "blanc",
+   "exam": "assist",
+   "title": "Assistanat practice paper 2",
+   "qs": [
+    {
+     "q": "Adénocarcinome du côlon droit non métastatique : bilan et traitement.",
+     "course": [
+      "cancer-colon-non-meta"
+     ],
+     "plan": [
+      [
+       "Reconnaître",
+       [
+        "!Anémie, masse, troubles du transit, antécédents familiaux"
+       ]
+      ],
+      [
+       "Bilan",
+       [
+        "!Coloscopie totale, biopsies avec MMR ; scanner thoraco-abdomino-pelvien ; ACE",
+        "Anémie, albumine, état fonctionnel, gériatrie ; oncogénétique si besoin"
+       ]
+      ],
+      [
+       "Stratégie",
+       [
+        "!RCP ; colectomie sans délai inutile si pas de néoadjuvant",
+        "!dMMR localement avancé : immunothérapie avant chirurgie à discuter",
+        "cT4 pMMR : chimiothérapie néoadjuvante à discuter"
+       ]
+      ],
+      [
+       "Colectomie droite",
+       [
+        "!Exploration, puis vaisseaux ou décollement d'abord",
+        "!Duodénum, uretère droit, tronc de Henle protégés",
+        "!Vaisseaux iléocoliques, coliques droits et branche droite de la colique moyenne liés à l'origine",
+        "!Au moins 12 ganglions, mésocôlon intact, organe envahi en bloc",
+        "!Anastomose iléotransverse ; pièce en anatomopathologie",
+        "Cœlioscopie équivalente en mains entraînées ; angle droit : colectomie élargie"
+       ]
+      ],
+      [
+       "Suites et complications",
+       [
+        "!Fistule : scanner, drainage ou reprise avec stomie",
+        "Hémorragie, iléus, plaie urétérale ou duodénale",
+        "Réhabilitation, CRP à J3 et J5"
+       ]
+      ],
+      [
+       "Adjuvant",
+       [
+        "!Stade III : fluoropyrimidine et oxaliplatine ; 3 mois si T3 N1, 6 mois si T4 ou N2",
+        "!Stade II : si pT4 ou moins de 12 ganglions ; dMMR : pas de fluoropyrimidine seule"
+       ]
+      ],
+      [
+       "Surveillance",
+       [
+        "!Clinique et ACE tous les 3 à 6 mois pendant 3 ans, puis 6 mois jusqu'à 5 ans ; scanner ; coloscopie à 1 an"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Les occlusions aiguës du grêle : diagnostic et conduite à tenir.",
+     "course": [
+      "occlusion-aigue",
+      "ileus-biliaire"
+     ],
+     "plan": [
+      [
+       "Affirmer",
+       [
+        "!Douleur, vomissements précoces, arrêt des gaz, météorisme ; cicatrices",
+        "!Tous les orifices herniaires, toucher rectal"
+       ]
+      ],
+      [
+       "Chercher la gravité",
+       [
+        "!Douleur continue, fièvre, tachycardie, défense, choc",
+        "Des lactates normaux n'excluent pas une ischémie débutante"
+       ]
+      ],
+      [
+       "Scanner injecté",
+       [
+        "!Occlusion, siège, cause, anse fermée, souffrance",
+        "!Anse fermée : deux zones de transition, anse en C ou U, tourbillon"
+       ]
+      ],
+      [
+       "Causes",
+       [
+        "!Adhérences environ 65 %, hernies, tumeurs, Crohn",
+        "Iléus biliaire : triade de Rigler, sujet âgé sans cicatrice"
+       ]
+      ],
+      [
+       "Mesures communes",
+       [
+        "!Sonde gastrique, correction hydroélectrolytique, bilan, HBPM"
+       ]
+      ],
+      [
+       "Opérer d'emblée",
+       [
+        "!Péritonite, ischémie, anse fermée, hernie étranglée"
+       ]
+      ],
+      [
+       "Traitement non opératoire",
+       [
+        "!Bride sans gravité : contraste hydrosoluble, contrôle à 24 heures, 72 heures au plus en général"
+       ]
+      ],
+      [
+       "Technique",
+       [
+        "!Médiane, section de la bride, viabilité, grêle déroulé du Treitz à la valvule",
+        "!Résection en zone saine ; pas d'anastomose si choc, péritonite ou vasopresseurs",
+        "Cœlioscopie chez le patient choisi, conversion précoce",
+        "!Iléus biliaire : entérolithotomie, tout le grêle palpé",
+        "Pièce en anatomopathologie"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "Plaie du grêle méconnue, fuite, abcès, récidive"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blanc-a3",
+   "kind": "blanc",
+   "exam": "assist",
+   "title": "Assistanat practice paper 3",
+   "qs": [
+    {
+     "q": "Les volvulus du côlon : diagnostic et traitement.",
+     "course": [
+      "volvulus"
+     ],
+     "plan": [
+      [
+       "Deux sièges principaux",
+       [
+        "!Sigmoïde : sujet âgé, constipation, maladie neurologique, mégacôlon",
+        "!Cæcum : souvent plus jeune, côlon droit mobile, chirurgie ou grossesse"
+       ]
+      ],
+      [
+       "Diagnostiquer",
+       [
+        "!Arrêt des gaz, distension majeure et asymétrique, épisodes semblables résolutifs",
+        "!Scanner injecté : tourbillon, bec d'oiseau, deux points de transition",
+        "Radiographie : grain de café partant du bassin",
+        "!Ischémie, perforation, choc : à chercher avant toute endoscopie"
+       ]
+      ],
+      [
+       "Sigmoïde viable",
+       [
+        "!Détorsion endoscopique, tube rectal 1 à 3 jours",
+        "!Sigmoïdectomie pendant le même séjour ; récidive de 43 à 75 % après détorsion seule"
+       ]
+      ],
+      [
+       "Sigmoïde compliqué ou échec",
+       [
+        "!Résection urgente, anse nécrosée non détordue",
+        "!Anastomose si bonnes conditions ; Hartmann ou Bouilly-Volkmann sinon",
+        "Mégacôlon : colectomie subtotale"
+       ]
+      ],
+      [
+       "Cæcum",
+       [
+        "!Colectomie droite, même si l'intestin est viable",
+        "Endoscopie : pas la stratégie habituelle ; cæcopexie si résection impossible"
+       ]
+      ],
+      [
+       "Grossesse",
+       [
+        "Équipe chirurgicale et obstétricale ; l'ischémie impose l'opération à tous les termes"
+       ]
+      ],
+      [
+       "Pronostic et suites",
+       [
+        "!Décès : environ 25 % si côlon nécrosé ou perforé, 1 à 9 % s'il est sain",
+        "Fuite, abcès, stomie, récidive ; pièce en anatomopathologie"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Occlusions coliques néoplasiques : stratégie thérapeutique selon le siège.",
+     "course": [
+      "occlusion-tumeur-colique"
+     ],
+     "plan": [
+      [
+       "Évaluer",
+       [
+        "!Scanner : siège, cæcum, souffrance, perforation, métastases, tumeur synchrone",
+        "!Valvule compétente : anse fermée ; alerte cæcale de 9 à 12 cm"
+       ]
+      ],
+      [
+       "Réanimer",
+       [
+        "!Sonde gastrique si vomissements, remplissage, correction ionique, sites de stomie marqués"
+       ]
+      ],
+      [
+       "Urgence vitale",
+       [
+        "!Perforation, ischémie, péritonite : bloc immédiat, résection carcinologique si possible",
+        "!Instabilité : damage control"
+       ]
+      ],
+      [
+       "Côlon gauche, patient stable",
+       [
+        "!Prothèse puis colectomie à environ 2 semaines, décision partagée",
+        "!Ou colostomie de décompression puis colectomie",
+        "!Ou résection-anastomose en un temps ; Hartmann si haut risque",
+        "!Colectomie subtotale : cæcum déchiré ou ischémique, tumeur droite synchrone"
+       ]
+      ],
+      [
+       "Côlon droit",
+       [
+        "!Colectomie droite et anastomose ; iléostomie si choc ou péritonite sévère"
+       ]
+      ],
+      [
+       "Rectum",
+       [
+        "!Stomie, pas de prothèse, puis IRM, RCP et néoadjuvant"
+       ]
+      ],
+      [
+       "Palliatif",
+       [
+        "!Prothèse, sinon stomie"
+       ]
+      ],
+      [
+       "Règles carcinologiques",
+       [
+        "!Ligature à l'origine, au moins 12 ganglions, pièce en anatomopathologie avec MMR"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "Fistule, perforation sur prothèse, stomie définitive",
+        "RCP ; coloscopie complète dans les 3 à 6 mois si l'amont n'a pas été exploré"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
    "id": "board-2020",
    "kind": "annale",
    "exam": "board",
@@ -1110,7 +2024,56 @@
      "course": [
       "cancer-rectum"
      ],
-     "plan": null
+     "plan": [
+      [
+       "Situer",
+       [
+        "!Moyen rectum (plus de 5 à 10 cm), localement avancé"
+       ]
+      ],
+      [
+       "Bilan",
+       [
+        "!IRM pelvienne : T et profondeur, N, distance au fascia recti, EMVI, ganglions latéraux",
+        "!Coloscopie complète et biopsies avec statut MMR",
+        "!Scanner thoraco-abdomino-pelvien, ACE",
+        "Terrain : nutrition, continence, fertilité, comorbidités"
+       ]
+      ],
+      [
+       "Décider en RCP",
+       [
+        "!Haut risque (cT4, cN2, marge menacée, EMVI+, ganglions latéraux) : TNT, puis TME",
+        "!Risque intermédiaire : radiochimiothérapie, FOLFOX sélectif type PROSPECT ou TNT, selon la marge",
+        "TNT type PRODIGE 23 : 6 FOLFIRINOX, puis radiochimiothérapie, TME et chimiothérapie",
+        "dMMR : immunothérapie néoadjuvante à discuter"
+       ]
+      ],
+      [
+       "Réévaluer",
+       [
+        "!Examen, endoscopie et IRM ; chirurgie 6 à 8 semaines après radiochimiothérapie longue",
+        "Réponse clinique complète : surveillance active proposée, avec suivi intensif"
+       ]
+      ],
+      [
+       "Opérer",
+       [
+        "!Exérèse totale du mésorectum dans le plan avasculaire, nerfs hypogastriques gardés",
+        "!Artère mésentérique inférieure liée, angle gauche abaissé, anastomose basse sans tension",
+        "!Iléostomie latérale de protection",
+        "Pièce fraîche et orientée en anatomopathologie : qualité du mésorectum, marges, ganglions"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "!Fistule : scanner avec opacification rectale, grades ISREC A, B, C",
+        "Troubles urinaires et sexuels, LARS ; fermeture de l'iléostomie après contrôle",
+        "Clinique et ACE tous les 3 à 6 mois pendant 2 ans, puis 6 mois jusqu'à 5 ans ; scanner annuel"
+       ]
+      ]
+     ]
     },
     {
      "q": "Fistule pancréatique après duodénopancréatectomie céphalique : définition, diagnostic, facteurs de risque et traitement.",
@@ -1212,7 +2175,48 @@
      "course": [
       "sigmoidite"
      ],
-     "plan": null
+     "plan": [
+      [
+       "Diagnostiquer",
+       [
+        "!Scanner injecté : taille et accès de l'abcès, air à distance, fistule, sténose, signes de cancer",
+        "!Classer selon Hinchey modifiée",
+        "Terrain : immunodépression, corticoïdes, insuffisance rénale",
+        "Biologie : NFS, CRP, créatinine, lactates et hémocultures si sepsis ; pas de coloscopie en phase aiguë"
+       ]
+      ],
+      [
+       "Classer ce cas",
+       [
+        "!Abcès pelvien : Hinchey II ; WSES 2A, car plus de 4 cm"
+       ]
+      ],
+      [
+       "Traiter en urgence",
+       [
+        "!Hospitalisation, antibiotiques couvrant entérobactéries et anaérobies",
+        "!Drainage percutané : l'abcès dépasse 4 à 5 cm, avec culture",
+        "Drainage impossible : antibiotiques si l'état le permet, sinon chirurgie"
+       ]
+      ],
+      [
+       "Surveiller",
+       [
+        "!Réévaluer à 48 à 72 heures",
+        "!Échec : nouveau drainage ou chirurgie",
+        "!Péritonite : résection-anastomose si stable, Hartmann si choc ou terrain lourd"
+       ]
+      ],
+      [
+       "À distance",
+       [
+        "!Coloscopie à 4 à 6 semaines : éliminer un cancer",
+        "!Proposer une sigmoïdectomie élective selon le terrain (EAES-SAGES 2026)",
+        "Section basse sur le haut rectum, côlon souple en amont, uretère gauche repéré",
+        "Pièce en anatomopathologie ; fibres, activité physique, arrêt du tabac"
+       ]
+      ]
+     ]
     },
     {
      "q": "Stratégie thérapeutique devant une lithiase vésiculaire avec signes prédictifs de lithiase de la voie biliaire principale et un cholédoque fin.",
@@ -1489,7 +2493,57 @@
      "course": [
       "sigmoidite"
      ],
-     "plan": null
+     "plan": [
+      [
+       "Diagnostiquer",
+       [
+        "!Scanner injecté : taille et accès de l'abcès, air à distance, fistule, sténose, signes de cancer",
+        "!Classer selon Hinchey modifiée",
+        "Terrain : immunodépression, corticoïdes, insuffisance rénale",
+        "Biologie : NFS, CRP, créatinine, lactates et hémocultures si sepsis ; pas de coloscopie en phase aiguë"
+       ]
+      ],
+      [
+       "Abcès",
+       [
+        "!Moins de 4 à 5 cm : antibiotiques, réévaluation à 48 à 72 heures",
+        "!Plus gros : drainage percutané et antibiotiques, avec culture",
+        "Échec : nouveau drainage ou chirurgie"
+       ]
+      ],
+      [
+       "Péritonite",
+       [
+        "!Patient stable, compétence colorectale : résection et anastomose, avec ou sans iléostomie",
+        "!Choc, fragilité, immunodépression : intervention de Hartmann",
+        "!Instabilité extrême : damage control, second temps à 24 à 48 heures",
+        "Lavage cœlioscopique : pas en routine, jamais en cas de péritonite stercorale",
+        "Antibiotiques 4 jours après contrôle de la source"
+       ]
+      ],
+      [
+       "Fistule et sténose",
+       [
+        "!Fistule colovésicale : scanner, cystoscopie au besoin, sigmoïdectomie élective",
+        "!Sténose : exclure un cancer, résection"
+       ]
+      ],
+      [
+       "Technique",
+       [
+        "!Section basse sur le haut rectum, côlon souple en amont",
+        "Uretère gauche repéré, artère mésentérique inférieure gardée si possible ; carcinologique si doute"
+       ]
+      ],
+      [
+       "À distance",
+       [
+        "!Coloscopie 4 à 6 semaines après un abcès traité médicalement",
+        "Sigmoïdectomie à proposer après un abcès selon le terrain",
+        "Pièce en anatomopathologie"
+       ]
+      ]
+     ]
     },
     {
      "q": "Stratégie thérapeutique devant un adénocarcinome du côlon sigmoïde en occlusion (stent exclu).",
@@ -1616,7 +2670,64 @@
      "course": [
       "cancer-rectum"
      ],
-     "plan": null
+     "plan": [
+      [
+       "Définir",
+       [
+        "!Bas rectum : jusqu'à 5 cm de la marge anale ; préciser le rapport au sphincter et au releveur"
+       ]
+      ],
+      [
+       "Bilan local",
+       [
+        "!Toucher rectal : hauteur, mobilité, tonus ; rectoscopie",
+        "!IRM pelvienne : T, N, fascia recti, EMVI, sphincter, releveurs, ganglions latéraux",
+        "Écho-endoscopie pour distinguer T1 et T2",
+        "!Classification de Rullier, types I à IV"
+       ]
+      ],
+      [
+       "Bilan général",
+       [
+        "!Coloscopie complète et biopsies avec MMR ; scanner thoraco-abdomino-pelvien ; ACE",
+        "Nutrition, continence, fertilité, oncogériatrie"
+       ]
+      ],
+      [
+       "Stratégie en RCP",
+       [
+        "!cT1-T2 N0 : TME d'emblée ; conservation d'organe chez un patient sélectionné",
+        "!cT4, cN2, marge menacée, EMVI+, ganglions latéraux : TNT, puis TME",
+        "Risque intermédiaire : radiochimiothérapie ou TNT selon la marge",
+        "!PRODIGE 23 préféré à RAPIDO si le sphincter est menacé : moins de récidives locales",
+        "dMMR : immunothérapie à discuter ; réponse complète : surveillance active possible"
+       ]
+      ],
+      [
+       "Choisir l'opération",
+       [
+        "!TME et anastomose colo-anale si marges saines et sphincter continent",
+        "Résection intersphinctérienne : type II et certains types III, équipe entraînée",
+        "!Amputation abdominopérinéale : sphincter externe ou releveur envahi, marge impossible, incontinence préalable",
+        "Marge distale de 1 cm acceptable après traitement néoadjuvant"
+       ]
+      ],
+      [
+       "Points techniques",
+       [
+        "!Plan avasculaire, nerfs gardés, iléostomie de protection",
+        "Amputation : s'arrêter à l'origine des releveurs, pièce cylindrique sans taille",
+        "Pièce en anatomopathologie : grade de Quirke, ypTNM"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "!Fistule : scanner opacifié, drainage ou reprise ; LARS, troubles urinaires et sexuels",
+        "Surveillance clinique et ACE, scanner annuel, coloscopie à 1 an, 3 ans, puis tous les 5 ans"
+       ]
+      ]
+     ]
     },
     {
      "q": "Conduite à tenir immédiate et à distance devant une section complète du cholédoque survenue lors d'une cholécystectomie cœlioscopique.",
@@ -1689,6 +2800,1198 @@
      ]
     }
    ]
+  },
+  {
+   "id": "board-2019",
+   "kind": "annale",
+   "exam": "board",
+   "title": "Board 2019",
+   "qs": [
+    {
+     "q": "Traitement non opératoire d'une contusion splénique : indications et évolution.",
+     "course": [
+      "contusion-splenique"
+     ],
+     "plan": [
+      [
+       "Conditions",
+       [
+        "!Patient stable, scanner injecté avec temps artériel et portal",
+        "!Soins continus, bloc et transfusion disponibles jour et nuit, embolisation ou transfert rapide"
+       ]
+      ],
+      [
+       "Indications",
+       [
+        "!Tout patient stable sans autre indication chirurgicale, quel que soit le grade",
+        "!Contre-indications : instabilité, péritonite, lésion creuse, éviscération, empalement",
+        "Traumatisme crânien grave : seulement si le recours est immédiat"
+       ]
+      ],
+      [
+       "Embolisation",
+       [
+        "!Fuite artérielle chez un patient stable ; WSES III, même sans fuite",
+        "Proximale ou distale sélective, selon la lésion"
+       ]
+      ],
+      [
+       "Surveillance",
+       [
+        "!Examen et hémoglobine répétés, toutes les 6 à 8 heures pendant 24 heures",
+        "Lever dans les 24 heures si WSES I, après 2 jours si WSES II ou III",
+        "HBPM dans les 24 heures si WSES I, entre 48 et 72 heures sinon",
+        "Contrôle par imagerie à 48 à 72 heures dans les formes graves"
+       ]
+      ],
+      [
+       "Évolution favorable",
+       [
+        "!Sortie à 1 jour si lésion mineure, 3 jours si sévère ; consultation à 5 à 7 jours",
+        "!Activités : 4 à 6 semaines si mineure, 2 à 4 mois si modérée ou sévère"
+       ]
+      ],
+      [
+       "Échec et complications",
+       [
+        "!Facteurs d'échec : plus de 55 ans, grade élevé, fuite, transfusion croissante",
+        "!Hémorragie secondaire : embolisation si stable, bloc si instable",
+        "Pseudo-anévrisme, abcès ou infarctus splénique",
+        "Splénectomie : vaccins à partir du 14e jour, toute fièvre est une urgence"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Traitement d'un volvulus du côlon sigmoïde.",
+     "course": [
+      "volvulus"
+     ],
+     "plan": [
+      [
+       "Évaluer",
+       [
+        "!Chercher ischémie, perforation, péritonite ou choc : clinique, lactates, scanner injecté",
+        "Voie veineuse, correction ionique, sonde gastrique si vomissements"
+       ]
+      ],
+      [
+       "Sigmoïde viable",
+       [
+        "!Détorsion par endoscope souple en première intention",
+        "!Muqueuse noire : arrêter et opérer",
+        "Tube rectal 1 à 3 jours, jamais à l'aveugle",
+        "!Sigmoïdectomie, si possible pendant la même hospitalisation",
+        "Récidive après détorsion seule : environ 43 à 75 % à long terme"
+       ]
+      ],
+      [
+       "Chirurgie d'emblée",
+       [
+        "!Ischémie, perforation, péritonite, choc septique ou échec de la détorsion"
+       ]
+      ],
+      [
+       "Technique",
+       [
+        "!Médiane ; anse viable vidée puis détordue ; anse nécrosée non détordue",
+        "!Méso coupé à 3 ou 4 cm du côlon, uretère gauche protégé, toute la boucle retirée",
+        "!Anastomose si patient stable, bouts vascularisés, sans souillure ni tension",
+        "!Hartmann ou Bouilly-Volkmann si choc, péritonite ou bouts douteux",
+        "Mégacôlon associé : colectomie subtotale",
+        "À froid : mini-incision iliaque gauche ou cœlioscopie possibles"
+       ]
+      ],
+      [
+       "Cas particuliers et suites",
+       [
+        "Pexie et détorsion seule : à éviter, plus de récidives",
+        "Fixation endoscopique : seulement à très haut risque opératoire",
+        "Pièce en anatomopathologie ; traiter la constipation"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Complications postopératoires d'une appendicectomie pour appendicite aiguë.",
+     "course": [
+      "appendicite"
+     ],
+     "plan": [
+      [
+       "Réflexe",
+       [
+        "!Fièvre, douleur, iléus ou CRP qui remonte après J3 : scanner injecté",
+        "!Péritonite ou choc : reprise sans attendre l'imagerie"
+       ]
+      ],
+      [
+       "Infectieuses",
+       [
+        "!Infection de paroi : ouvrir, évacuer, soins",
+        "!Abcès profond, environ 2 à 3 % : antibiotiques ; drainage guidé si 4 cm ou plus",
+        "Échec, collections multiples : reprise, lavage, vérification du moignon",
+        "!Lâchage du moignon, péritonite : reprise, toilette, contrôle de la base",
+        "!Syndrome du 5e jour : scanner, reprise si péritonite"
+       ]
+      ],
+      [
+       "Hémorragiques",
+       [
+        "!Saignement du méso ou d'un orifice : réanimation, reprise"
+       ]
+      ],
+      [
+       "Digestives",
+       [
+        "!Fistule cæcale : traitement conservateur si dirigée et sans sepsis ; si elle persiste, chercher un obstacle, un Crohn ou un cancer",
+        "Occlusion précoce : chercher un abcès ; occlusion tardive sur bride",
+        "Appendicite du moignon : rare, compléter l'exérèse"
+       ]
+      ],
+      [
+       "Autres",
+       [
+        "Pyléphlébite, éventration",
+        "!Non spécifiques : thrombose et embolie pulmonaire, pneumopathie, infection urinaire"
+       ]
+      ],
+      [
+       "Prévenir",
+       [
+        "!Antibioprophylaxie, section au ras du cæcum, hémostase du méso",
+        "Aspirer plutôt que laver, pas de drain systématique, antibiotiques 2 à 3 jours si forme compliquée",
+        "Lire l'histologie en consultation"
+       ]
+      ]
+     ],
+     "src": [
+      [
+       "Conduite devant l'hémorragie, la fistule cæcale, le lâchage du moignon et la pyléphlébite : enseignement classique, sans source ouverte à ce jour",
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "Technique chirurgicale d'une hémicolectomie droite pour un adénocarcinome du cæcum.",
+     "course": [
+      "cancer-colon-non-meta"
+     ],
+     "plan": [
+      [
+       "Préparer",
+       [
+        "!Bilan fait, RCP, anémie et nutrition corrigées, antibioprophylaxie"
+       ]
+      ],
+      [
+       "Installer et explorer",
+       [
+        "Décubitus dorsal, médiane ou transverse droite, ou cœlioscopie",
+        "!Foie, péritoine, ovaires, tumeur, seconde tumeur ; organe envahi : résection en bloc"
+       ]
+      ],
+      [
+       "Mobiliser",
+       [
+        "!Vaisseaux d'abord ou décollement d'abord, dans le plan du fascia de Toldt",
+        "!Repérer duodénum, uretère droit et vaisseaux génitaux"
+       ]
+      ],
+      [
+       "Ligatures",
+       [
+        "!À l'origine : vaisseaux iléocoliques, coliques droits, branche droite de la colique moyenne",
+        "!Tronc de Henle : pas de traction",
+        "Au moins 12 ganglions, mésocôlon intact ; pas de D3 systématique"
+       ]
+      ],
+      [
+       "Section",
+       [
+        "Ligament gastrocolique ouvert, angle droit abaissé",
+        "!Iléon à environ 10 cm de la valvule, transverse bien vascularisé"
+       ]
+      ],
+      [
+       "Rétablir",
+       [
+        "!Anastomose iléotransverse latéro-latérale, sans tension ni torsion",
+        "Hémostase, fermeture",
+        "!Pièce orientée en anatomopathologie : pTNM, marges, ganglions, MMR"
+       ]
+      ],
+      [
+       "Variante cœlioscopique",
+       [
+        "Pédicule iléocolique tendu, décollement de dedans en dehors, duodénum en arrière",
+        "Extraction protégée par une incision de Pfannenstiel",
+        "Convertir : envahissement complexe, saignement, anatomie incertaine"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Prise en charge d'un ulcère duodénal perforé.",
+     "course": [
+      "ulcere-perfore"
+     ],
+     "plan": [
+      [
+       "Diagnostiquer",
+       [
+        "!Scanner ; radiographies si le scanner n'est pas disponible rapidement",
+        "Pas d'air libre mais doute persistant : contraste hydrosoluble"
+       ]
+      ],
+      [
+       "Réanimer sans retarder",
+       [
+        "!Remplissage, objectif de PAM de 65 mmHg ou plus, baisse des lactates",
+        "!Antibiotiques à large spectre immédiats"
+       ]
+      ],
+      [
+       "Indication",
+       [
+        "!Opérer si pneumopéritoine important, fuite de contraste ou péritonite",
+        "!Opérer le plus tôt possible, surtout après 70 ans",
+        "Traitement non opératoire : pas en routine, seulement si perforation couverte prouvée par opacification"
+       ]
+      ],
+      [
+       "Voie",
+       [
+        "!Cœlioscopie si patient stable et équipe compétente",
+        "!Voie ouverte si patient instable"
+       ]
+      ],
+      [
+       "Geste",
+       [
+        "!Perforation de moins de 2 cm : suture ; ajout d'épiploon non tranché par la WSES",
+        "!Perforation de 2 cm ou plus : résection, ou réparation avec ou sans exclusion pylorique",
+        "Duodénostomie en dernier recours ; damage control si choc septique grave",
+        "Prélèvements péritonéaux ; pas de clip, de colle ni de stent en routine"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "!Antibiotiques 3 à 5 jours, antifongique non systématique",
+        "Fuite de la suture : scanner opacifié ; drainage ou reprise",
+        "Traiter la cause : arrêt des AINS, recherche d'Helicobacter pylori"
+       ]
+      ]
+     ],
+     "src": [
+      [
+       "Traitement de la fuite et de la cause : enseignement classique, sans source ouverte à ce jour",
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "Prise en charge d'une plaie pénétrante par arme blanche de l'hypochondre gauche.",
+     "course": [],
+     "plan": [
+      [
+       "Penser à la région",
+       [
+        "!Zone thoraco-abdominale : plèvre, diaphragme, rate, estomac, côlon, pancréas, rein",
+        "!Évaluer thorax et abdomen ensemble"
+       ]
+      ],
+      [
+       "Accueil",
+       [
+        "!ABCDE, voies veineuses, groupe, E-FAST, radiographie du thorax",
+        "Repérer toutes les plaies avec des marqueurs métalliques",
+        "Drain thoracique si hémothorax ou pneumothorax"
+       ]
+      ],
+      [
+       "Laparotomie immédiate",
+       [
+        "!Instabilité qui ne répond pas, ou seulement de façon passagère",
+        "!Péritonite",
+        "!Éviscération",
+        "Sang dans la sonde gastrique ou au rectum, issue de bile ou de selles par la plaie"
+       ]
+      ],
+      [
+       "Patient stable",
+       [
+        "!Exploration locale : le fascia est-il franchi ?",
+        "!Scanner injecté",
+        "!Traitement non opératoire sélectif : examens répétés pendant au moins 24 heures, bloc disponible",
+        "Résultat d'une série de 175 plaies antérieures : 72 % sans opération"
+       ]
+      ],
+      [
+       "Le piège du diaphragme gauche",
+       [
+        "!Patient stable sans péritonite : cœlioscopie plutôt que scanner seul (EAST 2018)",
+        "Sensibilité regroupée : 0,98 pour la cœlioscopie, 0,77 pour le scanner",
+        "!Lésion aiguë : réparation par voie abdominale, cœlioscopique si aucune autre lésion n'est suspectée"
+       ]
+      ],
+      [
+       "Au bloc",
+       [
+        "!Exploration complète, hémostase puis contrôle des souillures",
+        "Explorer les hématomes des zones 1, 2 et 3, expansifs ou non",
+        "!Damage control si choc, coagulopathie, acidose ou hypothermie",
+        "Acide tranexamique dans les 3 heures si hémorragie : 1 g, puis 1 g en 8 heures"
+       ]
+      ]
+     ],
+     "src": [
+      [
+       "Open Manual of Surgery, plaies pénétrantes de l'abdomen",
+       "https://www.vumc.org/global-surgical-atlas/sites/default/files/public_files/PDF/Approach%20to%20Penetrating%20Abdominal%20Trauma.pdf"
+      ],
+      [
+       "EAST 2018, lésions du diaphragme",
+       "https://east.org/education-resources/practice-management-guidelines/details/diaphragmatic-injury-evaluation-and-management-of"
+      ],
+      [
+       "Yucel et al., plaies abdominales par arme blanche, 2015",
+       "https://pmc.ncbi.nlm.nih.gov/articles/PMC4565291"
+      ],
+      [
+       "Recommandation européenne 2023, hémorragie traumatique",
+       "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977110"
+      ]
+     ]
+    }
+   ],
+   "note": "Session du 12 novembre 2019. Questions manuscrites, relues sur ta photo."
+  },
+  {
+   "id": "assist-2019",
+   "kind": "annale",
+   "exam": "assist",
+   "title": "Assistanat, 2019 probable",
+   "qs": [
+    {
+     "q": "Le traitement chirurgical d'un adénocarcinome du moyen rectum classé T3 N0 M0 : techniques chirurgicales et résultats précoces.",
+     "course": [
+      "cancer-rectum"
+     ],
+     "plan": [
+      [
+       "Poser l'indication",
+       [
+        "!Moyen rectum : plus de 5 à 10 cm de la marge anale",
+        "!T3a-b N0, marge libre, sans facteur de risque : TME d'emblée",
+        "!Marge menacée ou EMVI+ : traitement néoadjuvant avant la chirurgie",
+        "RCP sur IRM récente, coloscopie, scanner, ACE, MMR"
+       ]
+      ],
+      [
+       "Avant l'incision",
+       [
+        "Repérage de stomie, préparation colique, antibioprophylaxie, double abord"
+       ]
+      ],
+      [
+       "Temps abdominal",
+       [
+        "!Exploration du foie et du péritoine",
+        "!Uretère gauche et vaisseaux génitaux repérés",
+        "!Artère mésentérique inférieure liée en gardant les nerfs ; veine au bord du pancréas",
+        "!Angle gauche abaissé"
+       ]
+      ],
+      [
+       "Exérèse totale du mésorectum",
+       [
+        "!Plan avasculaire, d'abord en arrière, derrière le fascia recti",
+        "!Nerfs hypogastriques gardés ; ne pas ouvrir le fascia présacré",
+        "Ailerons coupés au ras du mésorectum ; en avant, fascia de Denonvilliers",
+        "!Descendre au plancher sans cône ; vérifier la marge distale, laver, agrafer"
+       ]
+      ],
+      [
+       "Rétablir",
+       [
+        "!Anastomose colorectale basse, termino-terminale, latéro-terminale ou réservoir en J ; test à l'air",
+        "!Iléostomie latérale de protection",
+        "Pièce fraîche orientée : qualité du mésorectum, marges, ganglions"
+       ]
+      ],
+      [
+       "Autres voies",
+       [
+        "!Cœlioscopie : mêmes temps, extraction sus-pubienne protégée",
+        "Robot : mêmes temps ; TME transanale : centres formés"
+       ]
+      ],
+      [
+       "Résultats précoces",
+       [
+        "!Fistule anastomotique : facteurs de risque, scanner opacifié, grades ISREC A, B, C",
+        "Hémorragie présacrée, iléus, infection, thrombose",
+        "!Troubles urinaires et sexuels, LARS",
+        "Déshydratation sur iléostomie ; fermeture après contrôle de l'anastomose"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Traitement chirurgical de la sigmoïdite diverticulaire : indications et méthodes.",
+     "course": [
+      "sigmoidite"
+     ],
+     "plan": [
+      [
+       "Indications en urgence",
+       [
+        "!Péritonite généralisée, sepsis non contrôlé, échec du drainage",
+        "Occlusion persistante, hémorragie incontrôlable"
+       ]
+      ],
+      [
+       "Indications à froid",
+       [
+        "!Fistule, sténose symptomatique, doute sur un cancer",
+        "!Après un abcès traité, selon le terrain",
+        "!Récidives altérant la qualité de vie : décision partagée ; le nombre de poussées ne suffit pas",
+        "Immunodéprimé : à discuter après un épisode"
+       ]
+      ],
+      [
+       "Règles communes",
+       [
+        "!Section basse sur le haut rectum, côlon souple en amont",
+        "!Uretère gauche vu avant toute section",
+        "Artère mésentérique inférieure et rectale supérieure gardées si possible",
+        "Doute sur un cancer : résection carcinologique"
+       ]
+      ],
+      [
+       "Méthodes à froid",
+       [
+        "!Sigmoïdectomie cœlioscopique et anastomose en un temps, environ 6 semaines après la poussée",
+        "Laparotomie si cœlioscopie impossible",
+        "Fistule colovésicale : décoller côté côlon, suturer la vessie si orifice visible, la tester"
+       ]
+      ],
+      [
+       "Méthodes en urgence",
+       [
+        "!Résection-anastomose, avec ou sans iléostomie : patient stable",
+        "!Hartmann : choc, fragilité, immunodépression",
+        "!Damage control : résection courte, reprise à 24 à 48 heures",
+        "Lavage cœlioscopique : péritonite purulente très sélectionnée",
+        "Dérivation seule : elle laisse le foyer septique en place"
+       ]
+      ],
+      [
+       "Résultats",
+       [
+        "!LADIES : survie sans stomie à 12 mois de 94,6 % après anastomose, 71,7 % après Hartmann",
+        "SCANDIV à 5 ans : récidives 21 % après lavage, 4 % après résection",
+        "Fistule, plaie de l'uretère, rupture du moignon rectal",
+        "Pièce en anatomopathologie, à la recherche d'un cancer"
+       ]
+      ]
+     ]
+    }
+   ],
+   "note": "Date manuscrite coupée sur la photo : l'année 2019 est probable, pas certaine."
+  },
+  {
+   "id": "assist-2017",
+   "kind": "annale",
+   "exam": "assist",
+   "title": "Assistanat 2017",
+   "qs": [
+    {
+     "q": "Prise en charge thérapeutique d'un adénocarcinome de la tête du pancréas.",
+     "course": [
+      "cancer-pancreas"
+     ],
+     "plan": [
+      [
+       "Évaluer",
+       [
+        "!Scanner pancréatique avant toute prothèse, scanner thoracique, CA 19-9",
+        "!Résécable, borderline, localement avancé ou métastatique ; tenir compte de l'anatomie, de la biologie et de l'état général",
+        "RCP en centre à fort volume ; biopsie indispensable avant chimiothérapie"
+       ]
+      ],
+      [
+       "Préparer",
+       [
+        "!Pas de drainage biliaire systématique ; indiqué si angiocholite, ictère sévère ou néoadjuvant",
+        "Prothèse métallique ; nutrition, TP corrigé"
+       ]
+      ],
+      [
+       "Résécable",
+       [
+        "!Duodénopancréatectomie céphalique, puis chimiothérapie adjuvante dans les 12 semaines",
+        "!mFOLFIRINOX si patient apte : survie médiane de 54,4 mois contre 35,0 avec la gemcitabine",
+        "Néoadjuvant : pas un standard dans la forme résécable"
+       ]
+      ],
+      [
+       "Borderline",
+       [
+        "!Chimiothérapie première, réévaluation, puis chirurgie si absence de progression",
+        "Résection veineuse acceptée si elle permet une exérèse complète"
+       ]
+      ],
+      [
+       "Localement avancé ou métastatique",
+       [
+        "!Chimiothérapie ; résection secondaire dans des cas choisis"
+       ]
+      ],
+      [
+       "Palliation",
+       [
+        "!Ictère : prothèse métallique",
+        "!Obstruction duodénale : prothèse ou gastroentérostomie",
+        "Douleur : antalgiques, neurolyse cœliaque ; enzymes, nutrition, prévention des thromboses"
+       ]
+      ],
+      [
+       "Suites de la DPC",
+       [
+        "!Fistule pancréatique : fuite biochimique, grades B et C de l'ISGPS",
+        "!Hémorragie tardive : angioscanner, embolisation ou stent couvert",
+        "Gastroparésie, fistule biliaire, diabète, insuffisance exocrine",
+        "Pièce en anatomopathologie ; suivi avec CA 19-9 et scanner"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Prise en charge thérapeutique d'une angiocholite aiguë hydatique.",
+     "course": [
+      "angiocholite-hydatique"
+     ],
+     "plan": [
+      [
+       "Comprendre",
+       [
+        "!Kyste hydatique du foie rompu dans les voies biliaires : membranes et vésicules filles dans la voie biliaire principale",
+        "Gravité selon Tokyo 2018"
+       ]
+      ],
+      [
+       "Phase 1 : traiter l'angiocholite",
+       [
+        "!Réanimation, hémocultures, antibiotiques précoces",
+        "!Désobstruction : CPRE avec sphinctérotomie et extraction ; dans les 12 heures si choc septique",
+        "CPRE impossible ou échec : drainage percutané, sinon chirurgie",
+        "CPRE première puis chirurgie : 21 % de complications contre 92 % dans une petite série"
+       ]
+      ],
+      [
+       "Phase 2 : traiter la cause",
+       [
+        "!Trois questions : voie biliaire principale libre ? quelle fistule ? quel geste sur le kyste ?",
+        "!Ni PAIR ni scolicide en cas de communication biliaire",
+        "!Résection du dôme saillant, évacuation des membranes"
+       ]
+      ],
+      [
+       "Traiter la fistule",
+       [
+        "!Petite : suture et drainage",
+        "!Large, latérale : DITFO si la voie biliaire est libre et la cavité souple de moins de 15 cm",
+        "!Déconnexion de Perdromo si le DITFO est contre-indiqué",
+        "Drainage bipolaire : fistule terminale suturable",
+        "Pas de consensus sur la meilleure technique des larges fistules"
+       ]
+      ],
+      [
+       "Voie biliaire principale",
+       [
+        "!Cholédochotomie si elle n'est pas libre : extraction, contrôle, drain de Kehr"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "Albendazole, avec contrôle de la NFS et du bilan hépatique",
+        "!Fistule biliaire externe, abcès de cavité, angiocholite résiduelle : CPRE, drainage",
+        "Mortalité de 14,5 % dans une série de 55 angiocholites opérées",
+        "Pièces en anatomopathologie, suivi prolongé"
+       ]
+      ]
+     ],
+     "src": [
+      [
+       "Antibiotiques, cholédochotomie, drain de Kehr et complications des drains : enseignement classique, sans source ouverte à ce jour",
+       ""
+      ]
+     ]
+    }
+   ],
+   "note": "Session du 18 juillet 2017."
+  },
+  {
+   "id": "old-abces",
+   "kind": "annale",
+   "exam": "old",
+   "title": "Les abcès appendiculaires",
+   "qs": [
+    {
+     "q": "Les abcès appendiculaires.",
+     "course": [
+      "appendicite"
+     ],
+     "plan": [
+      [
+       "Définir",
+       [
+        "!Collection purulente cloisonnée autour de l'appendice ; plastron : masse d'accolement sans pus franc",
+        "Rupture dans le péritoine : péritonite"
+       ]
+      ],
+      [
+       "Reconnaître",
+       [
+        "!Douleur iliaque droite de plusieurs jours, fièvre, masse ou défense localisée, CRP élevée",
+        "Forme pelvienne : ténesme, signes urinaires, toucher rectal douloureux"
+       ]
+      ],
+      [
+       "Confirmer",
+       [
+        "!Scanner injecté : taille, siège, voie de drainage, stercolithe, tumeur",
+        "Série tunisienne de 150 abcès : diagnostic par scanner 91,5 %, par échographie 56 %"
+       ]
+      ],
+      [
+       "Discuter",
+       [
+        "Cancer du cæcum, maladie de Crohn, diverticulite droite, abcès d'origine génitale"
+       ]
+      ],
+      [
+       "Traiter",
+       [
+        "!Péritonite ou choc : réanimation, antibiotiques, chirurgie urgente",
+        "!Moins de 4 cm, stable : antibiotiques seuls possibles",
+        "!4 cm ou plus, accessible : antibiotiques et drainage guidé",
+        "!Échec ou abcès inaccessible : drainage chirurgical, appendicectomie si faisable",
+        "Équipe experte : appendicectomie cœlioscopique d'emblée ; conversion 46,8 % dans la série tunisienne"
+       ]
+      ],
+      [
+       "Temps du drainage chirurgical",
+       [
+        "!Prélèvement, évacuation, cloisons effondrées doucement, drain au contact",
+        "!Appendicectomie seulement si la base est accessible sans danger"
+       ]
+      ],
+      [
+       "À distance",
+       [
+        "!Après 35 à 40 ans : coloscopie et scanner de contrôle, risque de tumeur",
+        "Appendicectomie à distance : discussion individuelle",
+        "!Pièce en anatomopathologie"
+       ]
+      ]
+     ]
+    }
+   ],
+   "note": "Posée en 2017."
+  },
+  {
+   "id": "old-poly",
+   "kind": "annale",
+   "exam": "old",
+   "title": "Conduite à tenir devant un polytraumatisé",
+   "qs": [
+    {
+     "q": "Conduite à tenir devant un polytraumatisé.",
+     "course": [
+      "contusion-abdominale"
+     ],
+     "plan": [
+      [
+       "Organiser",
+       [
+        "!Transport direct vers un centre adapté ; réduire le délai jusqu'au contrôle du saignement",
+        "!Équipe prête ; évaluer et traiter en même temps ; tout reprendre si l'état se dégrade"
+       ]
+      ],
+      [
+       "A : voies aériennes et rachis cervical",
+       [
+        "!Désobstruer, oxygène, collier cervical",
+        "!Intubation si Glasgow de 8 ou moins, voies aériennes menacées ou instabilité grave"
+       ]
+      ],
+      [
+       "B : respiration",
+       [
+        "!Pneumothorax compressif : diagnostic clinique, décompression sans attendre l'imagerie",
+        "!Hémothorax massif : drain ; thoracotomie si 1 500 ml d'emblée ou 250 ml par heure pendant trois heures",
+        "Pneumothorax ouvert : pansement fixé sur trois côtés, puis drain"
+       ]
+      ],
+      [
+       "C : circulation",
+       [
+        "!Comprimer, garrot si saignement d'un membre menaçant la vie",
+        "!Chercher les cinq sites : thorax, péritoine, rétropéritoine, bassin, os longs",
+        "!Pression systolique de 80 à 90 mmHg jusqu'à l'hémostase ; PAM de 80 ou plus si traumatisme crânien grave",
+        "!Acide tranexamique dans les 3 heures : 1 g en 10 minutes, puis 1 g en 8 heures",
+        "Remplissage restreint, transfusion précoce, hémoglobine cible de 70 à 90 g/l",
+        "Ceinture pelvienne si fracture du bassin suspectée"
+       ]
+      ],
+      [
+       "D et E",
+       [
+        "!Glasgow, pupilles, motricité ; éviter hypoxie et hypotension",
+        "!Déshabiller, examiner le dos, réchauffer : 36 à 37 °C"
+       ]
+      ],
+      [
+       "Imagerie",
+       [
+        "!Instable : FAST, thorax et bassin au lit ; pas de scanner",
+        "!Stable ou stabilisé : scanner corps entier injecté précoce"
+       ]
+      ],
+      [
+       "Hiérarchiser",
+       [
+        "!Instable avec épanchement intrapéritonéal : laparotomie",
+        "!Damage control : choc hémorragique, saignement persistant, coagulopathie, acidose, hypothermie",
+        "Bassin : contention, packing prépéritonéal ou embolisation",
+        "Scanner cérébral après l'évaluation primaire si le patient est stable"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "!Bilan secondaire de la tête aux pieds, avec interrogatoire",
+        "!Bilan tertiaire dans les 24 heures : chercher les lésions oubliées"
+       ]
+      ]
+     ],
+     "src": [
+      [
+       "American College of Surgeons, ABCs of Trauma",
+       "https://facs.org/-/media/files/education/core-curriculum/trauma_i_initial_eval"
+      ],
+      [
+       "Recommandation européenne 2023, hémorragie traumatique",
+       "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977110"
+      ]
+     ]
+    }
+   ],
+   "note": "Posée en 2017."
+  },
+  {
+   "id": "old-hcg",
+   "kind": "annale",
+   "exam": "old",
+   "title": "Les contusions de l'hypochondre gauche",
+   "qs": [
+    {
+     "q": "Les contusions de l'hypochondre gauche.",
+     "course": [
+      "contusion-splenique",
+      "contusion-abdominale"
+     ],
+     "plan": [
+      [
+       "Organes menacés",
+       [
+        "!Rate d'abord ; pancréas caudal, rein gauche, diaphragme, côlon, estomac, base du thorax"
+       ]
+      ],
+      [
+       "Reconnaître",
+       [
+        "!Douleur de l'hypochondre gauche, irradiation à l'épaule gauche (signe de Kehr)",
+        "Fractures des 9e à 12e côtes gauches",
+        "!Un examen normal n'élimine pas la lésion"
+       ]
+      ],
+      [
+       "Explorer",
+       [
+        "!E-FAST ; hémoglobine répétée, groupe, lactates, hémostase",
+        "!Patient stable : scanner injecté, temps artériel et portal",
+        "!Classer : AAST I à V ; WSES I à IV, qui ajoute l'hémodynamique"
+       ]
+      ],
+      [
+       "Patient instable",
+       [
+        "!Ne répond pas à la réanimation, E-FAST positive : laparotomie",
+        "!Splénectomie ; pas de voie cœlioscopique en phase hémorragique"
+       ]
+      ],
+      [
+       "Patient stable",
+       [
+        "!Traitement non opératoire quel que soit le grade, sans autre indication chirurgicale",
+        "!Embolisation : fuite artérielle, WSES III",
+        "Surveillance, lever, HBPM selon la gravité",
+        "Facteurs d'échec : plus de 55 ans, grade élevé, fuite, transfusion croissante"
+       ]
+      ],
+      [
+       "Autres lésions",
+       [
+        "!Péritonite ou lésion creuse : chirurgie",
+        "Fistule pancréatique caudale : drainage, endoscopie si besoin",
+        "!Rupture du diaphragme : à chercher et à réparer"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "!Hémorragie secondaire : embolisation si stable, bloc si instable",
+        "!Après splénectomie : vaccins, antibioprophylaxie, toute fièvre est une urgence",
+        "Activités : 4 à 6 semaines si lésion mineure, 2 à 4 mois sinon"
+       ]
+      ]
+     ]
+    }
+   ],
+   "note": "Posée en 2017. Le sujet de 2019 : « contusions isolées »."
+  },
+  {
+   "id": "old-ileus",
+   "kind": "annale",
+   "exam": "old",
+   "title": "L'iléus biliaire",
+   "qs": [
+    {
+     "q": "L'iléus biliaire : diagnostic et traitement.",
+     "course": [
+      "ileus-biliaire"
+     ],
+     "plan": [
+      [
+       "Définir",
+       [
+        "!Occlusion par un calcul passé dans l'intestin par une fistule bilio-digestive",
+        "!Fistule cholécysto-duodénale dans 75 % ; blocage dans l'iléon terminal, environ 60 %, au-delà de 2,5 cm"
+       ]
+      ],
+      [
+       "Reconnaître",
+       [
+        "!Sujet âgé, souvent une femme, occlusion du grêle sans cicatrice ni hernie",
+        "Évolution intermittente (*tumbling*), antécédent biliaire parfois absent"
+       ]
+      ],
+      [
+       "Explorer",
+       [
+        "!Scanner injecté : triade de Rigler, occlusion, aérobilie, calcul en position anormale",
+        "Triade complète dans 78 % des scanners",
+        "!Chercher d'autres calculs, une souffrance du grêle, une masse vésiculaire"
+       ]
+      ],
+      [
+       "Préparer",
+       [
+        "Remplissage, ionogramme, sonde gastrique, antibiotiques, comorbidités"
+       ]
+      ],
+      [
+       "Choisir",
+       [
+        "!Âgé ou fragile : entérolithotomie seule",
+        "!Jeune, stable, anatomie claire, opérateur entraîné : un temps à discuter",
+        "Second temps si symptômes, calculs restants ou patient jeune",
+        "!Bouveret : endoscopie d'abord"
+       ]
+      ],
+      [
+       "Technique de l'entérolithotomie",
+       [
+        "!Repousser doucement le calcul vers l'amont",
+        "!Entérotomie longitudinale antimésentérique, fermeture en travers",
+        "!Palper tout le grêle, le côlon, le duodénum et la vésicule",
+        "Nécrose ou perforation : résection ; fistule laissée en place",
+        "Pièce éventuelle en anatomopathologie"
+       ]
+      ],
+      [
+       "Résultats",
+       [
+        "!Récidive de 5 à 20 % après entérolithotomie seule, dont 85 % dans les 6 mois",
+        "Mortalité : 11,7 % contre 16,9 % après un temps dans une revue ancienne"
+       ]
+      ]
+     ]
+    }
+   ],
+   "note": "Posée en 2019."
+  },
+  {
+   "id": "old-mte",
+   "kind": "annale",
+   "exam": "old",
+   "title": "La maladie thromboembolique",
+   "qs": [
+    {
+     "q": "Maladie thromboembolique.",
+     "course": [],
+     "plan": [
+      [
+       "Définir",
+       [
+        "!Thrombose veineuse profonde et embolie pulmonaire : une même maladie"
+       ]
+      ],
+      [
+       "Terrain",
+       [
+        "!Chirurgie, fracture ou traumatisme majeur, antécédent, cancer, immobilisation, œstrogènes, obésité",
+        "Environ 40 % des embolies n'ont pas de facteur identifié"
+       ]
+      ],
+      [
+       "Thrombose profonde",
+       [
+        "!Écho-doppler veineux",
+        "!Proximale : anticoagulation d'au moins 3 mois",
+        "Distale isolée à faible risque : écho-doppler chaque semaine pendant 2 semaines, ou anticoagulation"
+       ]
+      ],
+      [
+       "Embolie : diagnostiquer",
+       [
+        "Dyspnée, douleur thoracique, syncope, hémoptysie ; signes peu spécifiques",
+        "!Probabilité clinique d'abord",
+        "!Probabilité faible ou intermédiaire : D-dimères, seuil de 500 µg/l ou âge × 10 après 50 ans",
+        "!Probabilité forte : angioscanner d'emblée"
+       ]
+      ],
+      [
+       "Embolie : évaluer la gravité",
+       [
+        "!Haut risque : arrêt cardiaque, choc obstructif, ou pression systolique < 90 mmHg persistante",
+        "PESI ou sPESI, ventricule droit, troponine"
+       ]
+      ],
+      [
+       "Traiter",
+       [
+        "!Anticoaguler sans attendre l'imagerie si la probabilité est intermédiaire ou forte",
+        "!Anticoagulant oral direct préféré aux antivitamines K ; à éviter si grossesse ou insuffisance rénale sévère",
+        "!Haut risque : héparine non fractionnée et thrombolyse",
+        "!Thrombolyse contre-indiquée : embolectomie chirurgicale ou geste par cathéter",
+        "Pas de filtre cave systématique"
+       ]
+      ],
+      [
+       "Durée",
+       [
+        "!Au moins 3 mois ; arrêt à 3 mois si facteur majeur transitoire, comme une chirurgie",
+        "Prolonger si récidive ou cancer actif ; consultation à 3 à 6 mois"
+       ]
+      ],
+      [
+       "Prévenir en chirurgie digestive",
+       [
+        "!Chirurgie abdomino-pelvienne à risque élevé : HBPM 4 semaines, même après cœlioscopie",
+        "!Risque intermédiaire : HBPM au moins 7 jours",
+        "Risque faible : pas de prévention systématique ; elle se discute selon les facteurs personnels"
+       ]
+      ]
+     ],
+     "src": [
+      [
+       "ESC 2019, embolie pulmonaire, texte de la recommandation",
+       "https://access.archive-ouverte.unige.ch/access/metadata/cca775c8-e559-4abd-b219-8af74d4c1a02/download"
+      ],
+      [
+       "Konstantinides et Meyer, ce que change l'ESC 2019",
+       "https://pmc.ncbi.nlm.nih.gov/articles/PMC7467952"
+      ],
+      [
+       "SFAR 2024, prévention périopératoire",
+       "https://sfar.org/wp-content/uploads/2024/05/240516-Txt-definitif-.pdf"
+      ],
+      [
+       "Thrombose veineuse, synthèse de CHEST 2021",
+       "https://www.ccjm.org/node/12212"
+      ],
+      [
+       "ASH, traitement, résumé AFP 2021",
+       "https://www.aafp.org/pubs/afp/issues/2021/1000/p429.pdf"
+      ]
+     ]
+    }
+   ],
+   "note": "Posée en 2015. Sujet absent de tes 50 cours."
+  },
+  {
+   "id": "old-perit",
+   "kind": "annale",
+   "exam": "old",
+   "title": "Le syndrome péritonéal",
+   "qs": [
+    {
+     "q": "Syndrome péritonéal.",
+     "course": [
+      "peritonite-aigue"
+     ],
+     "plan": [
+      [
+       "Définir",
+       [
+        "!Signes traduisant l'inflammation du péritoine, localisée ou diffuse"
+       ]
+      ],
+      [
+       "Reconnaître",
+       [
+        "!Douleur abdominale, fièvre, rigidité pariétale",
+        "Iléus, vomissements ; signes discrets chez le sujet âgé, immunodéprimé ou sous corticoïdes",
+        "!Chercher les signes de sepsis et de choc"
+       ]
+      ],
+      [
+       "Classer",
+       [
+        "!Primaire : sans perforation, sur ascite ou dialyse",
+        "!Secondaire : perforation, nécrose ou infection d'un organe",
+        "!Tertiaire : persiste ou récidive 48 heures ou plus après un traitement apparemment réussi"
+       ]
+      ],
+      [
+       "Chercher la cause",
+       [
+        "!Ulcère perforé, appendicite, sigmoïdite, cancer perforé, vésicule, ischémie",
+        "Femme jeune : cause gynécologique, β-hCG",
+        "Fièvre typhoïde, Crohn, traumatisme : perforation du grêle"
+       ]
+      ],
+      [
+       "Explorer",
+       [
+        "!Scanner injecté si l'état le permet, sans retarder le bloc",
+        "Biologie, lactates, hémocultures",
+        "Ascite : ponction, plus de 250 polynucléaires neutrophiles par µl"
+       ]
+      ],
+      [
+       "Traiter",
+       [
+        "!Réanimation et antibiotiques sans délai",
+        "!Péritonite diffuse : exploration chirurgicale immédiate",
+        "!Contrôle de la source ; collection localisée chez un patient stable : drainage percutané",
+        "Damage control si instabilité grave",
+        "Primaire : antibiotiques, pas de chirurgie"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "!Antibiotiques environ 4 jours après contrôle de la source (STOP-IT)",
+        "Signes persistants : chercher une collection",
+        "!Toute pièce en anatomopathologie"
+       ]
+      ]
+     ],
+     "src": [
+      [
+       "Formes discrètes, causes selon le terrain et bilan : enseignement classique, sans source ouverte à ce jour",
+       ""
+      ],
+      [
+       "WSES et sociétés partenaires 2023, contrôle de la source",
+       "https://pmc.ncbi.nlm.nih.gov/articles/PMC10362628"
+      ],
+      [
+       "StatPearls, péritonite septique",
+       "https://www.statpearls.com/point-of-care/27028"
+      ]
+     ]
+    }
+   ],
+   "note": "Posée en 2015."
+  },
+  {
+   "id": "old-append",
+   "kind": "annale",
+   "exam": "old",
+   "title": "L'appendicite aiguë",
+   "qs": [
+    {
+     "q": "Appendicite aiguë.",
+     "course": [
+      "appendicite"
+     ],
+     "plan": [
+      [
+       "Diagnostic clinique",
+       [
+        "!Douleur périombilicale puis iliaque droite, anorexie, vomissements, fébricule, défense",
+        "Formes rétrocæcale, pelvienne, sous-hépatique, mésocœliaque"
+       ]
+      ],
+      [
+       "Examens",
+       [
+        "!NFS, CRP, bandelette urinaire, β-hCG chez toute femme en âge de procréer",
+        "!Scores AIR et AAS ; Alvarado seul insuffisant pour confirmer",
+        "!Échographie, puis scanner faible dose injecté si doute ; IRM pendant la grossesse",
+        "Diamètre de plus de 6 mm, infiltration graisseuse, stercolithe"
+       ]
+      ],
+      [
+       "Discuter",
+       [
+        "Adénite mésentérique, Crohn, Meckel, grossesse extra-utérine, torsion, colique néphrétique, cancer du cæcum"
+       ]
+      ],
+      [
+       "Forme non compliquée",
+       [
+        "!Appendicectomie cœlioscopique dans les 24 heures",
+        "!Antibiotiques seuls : adulte sélectionné, sans stercolithe, informé du risque de récidive"
+       ]
+      ],
+      [
+       "Technique",
+       [
+        "!Bandelettes jusqu'à la base, méso coupé, ligature simple, extraction en sac",
+        "!Base nécrosée : collerette de cæcum sain ou résection iléocæcale"
+       ]
+      ],
+      [
+       "Formes compliquées",
+       [
+        "!Péritonite : chirurgie urgente, toilette",
+        "!Abcès : antibiotiques, drainage guidé, ou cœlioscopie précoce en équipe experte",
+        "Aspirer plutôt que laver, pas de drain systématique"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "!Antibiotiques : aucun si forme simple, 2 à 3 jours si forme compliquée",
+        "!Histologie systématique ; TNE de moins de 1 cm : appendicectomie suffisante",
+        "!Abcès profond, infection de paroi, lâchage du moignon",
+        "Après 35 à 40 ans et abcès : coloscopie et scanner de contrôle"
+       ]
+      ]
+     ]
+    }
+   ],
+   "note": "Posée en 2015."
   }
  ]
 }

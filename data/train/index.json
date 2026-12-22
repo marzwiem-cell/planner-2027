@@ -1,7 +1,11 @@
 [
  "ampullome",
  "angiocholite-lithiasique",
+ "appendicite",
+ "cancer-colon-non-meta",
+ "cancer-estomac",
  "cancer-pancreas",
+ "cancer-rectum",
  "cancer-vesicule",
  "cholecystite",
  "contusion-abdominale",
@@ -14,9 +18,15 @@
  "occlusion-aigue",
  "occlusion-tumeur-colique",
  "pancreatite-aigue",
+ "peritonite-aigue",
+ "peritonite-postop",
  "plaie-voie-biliaire",
+ "sigmoidite",
  "trauma-duodenopancreatique",
  "trauma-hepatique",
  "tumeurs-kystiques-pancreas",
+ "ulcere-hemorragique",
+ "ulcere-perfore",
+ "ulcere-stenosant",
  "volvulus"
 ]
