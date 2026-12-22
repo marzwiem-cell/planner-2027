@@ -2962,6 +2962,151 @@
    ]
   },
   {
+   "id": "blanc-a6",
+   "kind": "blanc",
+   "exam": "assist",
+   "title": "Assistanat practice paper 6",
+   "qs": [
+    {
+     "q": "Tumeurs stromales gastro-intestinales : diagnostic et traitement.",
+     "course": [
+      "gist"
+     ],
+     "plan": [
+      [
+       "Reconnaître",
+       [
+        "!Hémorragie digestive, anémie, masse, ou découverte fortuite",
+        "Urgences : hémopéritoine, occlusion, invagination, perforation"
+       ]
+      ],
+      [
+       "Confirmer",
+       [
+        "!Endoscopie : masse sous-muqueuse, biopsies classiques souvent négatives",
+        "!Écho-endoscopie avec biopsie : KIT (CD117) et DOG1",
+        "!Scanner thoraco-abdomino-pelvien : foie et péritoine",
+        "!Mutations KIT et PDGFRA avant un imatinib préopératoire"
+       ]
+      ],
+      [
+       "Estimer le risque",
+       [
+        "!Taille, mitoses, siège, rupture",
+        "!Haut risque : plus de 10 cm, plus de 10 mitoses ou rupture",
+        "Hors estomac : plus grave à taille égale"
+       ]
+      ],
+      [
+       "Forme localisée",
+       [
+        "Moins de 2 cm dans l'estomac : surveillance ou exérèse selon la biopsie",
+        "!Résécable : chirurgie R0, organe préservé, sans curage",
+        "!Résection mutilante : imatinib 400 mg, chirurgie à 6 à 12 mois"
+       ]
+      ],
+      [
+       "Règles opératoires",
+       [
+        "!Ne jamais saisir ni rompre la tumeur",
+        "!Marge macroscopique d'environ 1 cm ; sac d'extraction",
+        "Résection gastrique atypique ; cœlioscopie déconseillée au-delà de 8 cm",
+        "Duodénum : résection limitée si possible",
+        "!Pièce entière en anatomopathologie : taille, mitoses, marges, mutation"
+       ]
+      ],
+      [
+       "Après l'opération",
+       [
+        "!Haut risque ou rupture : imatinib 3 ans si mutation sensible",
+        "!PDGFRA D842V : pas d'imatinib adjuvant",
+        "Surveillance du foie et du péritoine"
+       ]
+      ],
+      [
+       "Métastatique",
+       [
+        "!Imatinib au long cours, puis sunitinib et régorafénib",
+        "Chirurgie au cas par cas en RCP"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Tumeurs neuroendocrines de l'intestin grêle : diagnostic et prise en charge chirurgicale.",
+     "course": [
+      "tne-digestives"
+     ],
+     "plan": [
+      [
+       "Reconnaître",
+       [
+        "!Douleurs intermittentes, occlusion, ischémie par mésentérite rétractile",
+        "!Syndrome carcinoïde : bouffées sèches, diarrhée, bronchospasme, cœur droit",
+        "Souvent muette"
+       ]
+      ],
+      [
+       "Explorer",
+       [
+        "!Scanner avec temps artériel : tumeur, masse mésentérique, vaisseaux, foie",
+        "!IRM hépatique, TEP au 68Ga-DOTA",
+        "5-HIAA urinaires, chromogranine A",
+        "!Échographie cardiaque si syndrome carcinoïde"
+       ]
+      ],
+      [
+       "Classer",
+       [
+        "!Grade selon Ki-67 et mitoses ; G3 distinct du carcinome neuroendocrine",
+        "Masse mésentérique : niveaux I à IV"
+       ]
+      ],
+      [
+       "Décider",
+       [
+        "!RCP spécialisée ; tumeur et mésentère chez tout malade opérable",
+        "Métastases hépatiques résécables : chirurgie de la tumeur et du foie",
+        "Urgence : traiter la complication, puis chirurgie programmée"
+       ]
+      ],
+      [
+       "Prévenir la crise carcinoïde",
+       [
+        "!Octréotide 12 heures avant, pendant et après, jusqu'à stabilité"
+       ]
+      ],
+      [
+       "Opérer",
+       [
+        "!Médiane ; exploration du foie, du péritoine et des ovaires",
+        "!Palper tout le grêle : tumeurs multiples dans environ 30 %",
+        "!Curage du mésentère avec épargne des vaisseaux, au moins trois branches jéjunales",
+        "Clampage d'essai ; au moins 8 ganglions",
+        "!Mesurer le grêle restant, viser plus de 200 cm ; garder la valvule si possible",
+        "Cholécystectomie à discuter",
+        "!Pièces en anatomopathologie avec Ki-67"
+       ]
+      ],
+      [
+       "Traitement médical",
+       [
+        "!Analogue de la somatostatine si récepteurs positifs",
+        "Lutétium-DOTATATE à la progression"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "Ischémie du grêle, fuite chyleuse, diarrhée, grêle court",
+        "!Surveillance prolongée : récidive possible après 10 ans"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
    "id": "board-2020",
    "kind": "annale",
    "exam": "board",
