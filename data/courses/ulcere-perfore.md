@@ -73,19 +73,70 @@ Sonde gastrique, jeûne, IPP, antibiotiques et surveillance étroite.
 - **Chirurgie définitive de l'ulcère** (vagotomie, gastrectomie) : très rare en urgence. À discuter si hémorragie associée, sténose ou ulcère géant, chez un patient stable.
 
 ## Principes opératoires
-### Suture avec épiplooplastie
-1. Position opérateur entre les jambes ou à gauche, trocart ombilical, optique 30 degrés.
-2. Prélèvement bactériologique et mycologique.
-3. Exploration : face antérieure du bulbe, estomac, puis arrière-cavité si rien n'est trouvé. Prendre en compte une **perforation double, antérieure et postérieure**.
-4. **Biopsie des berges si ulcère gastrique**.
-5. Suture par 2 à 4 points perpendiculaires à l'axe de l'organe, sans rétrécir. **Épiploon pédiculé** fixé sur la perforation (Graham), sans l'étrangler.
-6. Test d'étanchéité à l'air ou au bleu.
-7. **Lavage abondant** des deux coupoles, des gouttières et du Douglas. Drainage selon la contamination.
+### Suture avec épiplooplastie par laparotomie, étape par étape [3, 4]
+**Quand** : patient instable, cœlioscopie impossible, grande perforation.
+1. Décubitus dorsal, sonde gastrique, sonde urinaire, antibiotiques, IPP.
+2. **Médiane sus-ombilicale**, de la xiphoïde à l'ombilic.
+3. **Prélever** le liquide, aspirer. Relever le foie.
+4. **Trouver la perforation** : le plus souvent face antérieure du premier duodénum, juste après le pylore. Sinon estomac, puis face postérieure par l'arrière-cavité. Chercher un second ulcère.
+5. **Ulcère gastrique : biopsies des berges**, toujours. Duodénal : pas de biopsie, sauf aspect suspect.
+6. Enlever les tissus morts jusqu'au tissu sain.
+7. **Trois à cinq points de 3-0**, commencés à environ 5 mm du bord, **dans l'axe du duodénum** pour ne pas le rétrécir. Ne pas prendre la face postérieure. Laisser les fils sur pinces.
+8. **Lever une languette d'épiploon bien vascularisée**, assez longue pour venir sans tension.
+9. **Fixer l'épiploon** :
+    - **berges souples** : nouer la suture, puis fixer l'épiploon par-dessus (Graham modifié) ;
+    - **berges friables** : poser l'épiploon dans la perforation et **nouer les fils sur lui**, sans rapprocher.
+10. Nouer **sans étrangler** l'épiploon.
+11. **Test d'étanchéité** : sérum sous le foie, air par la sonde gastrique.
+12. **Laver** au sérum tiède jusqu'à un liquide clair : coupoles, gouttières, Douglas.
+13. **Drain aspiratif** près de la réparation selon l'équipe. Dans une revue, 79 % des équipes en laissaient un [5].
+14. Fermer. Peau ouverte si contamination majeure.
 
-### Grande perforation duodénale
-- Pas de suture sous tension. Options : patch jéjunal, anastomose sur anse en Y, exclusion pylorique avec gastrojéjunostomie, antrectomie.
-- Duodénostomie sur sonde en dernier recours.
-- Protéger la voie biliaire et l'ampoule.
+### Suture avec épiplooplastie par cœlioscopie, étape par étape [4, 5, 6]
+**Voie de choix chez le patient stable.**
+1. Jambes écartées, **opérateur entre les jambes** ou à gauche. Pression de 12 mmHg.
+2. **Trois ou quatre trocarts** : 12 mm près de l'ombilic, un de 5 mm dans chaque flanc, et 5 mm sous la xiphoïde pour écarter le foie. Optique à 30 degrés.
+3. Tête relevée. Aspirer et prélever.
+4. Soulever le foie, suivre l'estomac jusqu'au pylore, **voir la perforation**. Biopsies si elle est gastrique.
+5. Passer les points de 2-0 ou 3-0 dans l'axe du duodénum. **Nœuds dans le ventre** : les nœuds poussés du dehors coupent les berges friables [5].
+6. Garder les fils longs, amener l'épiploon, **nouer dessus**. Fixer en trois ou quatre points.
+7. Test à l'air ou au bleu.
+8. **Laver** : 2 à 6 litres dans la moitié des séries [5]. Changer la position pour chaque quadrant.
+9. Drain sous la réparation selon l'équipe.
+10. Fermer l'aponévrose des orifices de 10 mm ou plus.
+
+**Convertir** : perforation trop grande (souvent > 10 mm), siège non trouvé, berges qui se déchirent, instabilité. Conversion moyenne : 12,4 % [5].
+
+**Résultats de cette revue** : moins de douleur, de complications et un séjour plus court, mais **plus de fuites** (6,3 contre 2,6 %), surtout sans épiplooplastie [5]. Les essais récents ne retrouvent pas de différence nette sur la fuite [2].
+
+### Grande perforation duodénale, 2 cm ou plus
+**Ne jamais suturer sous tension.** Mortalité rapportée dans une série : 50 % pour les ulcères géants, contre 5,7 % pour les petits [7].
+
+| Option | Principe |
+|---|---|
+| **Antrectomie** avec anse en Y | Lésion enlevée, patient stable, duodénum fermable |
+| **Pyloroplastie** | Perforation proche du pylore |
+| **Patch jéjunal** | Séreuse d'une anse suturée sur le trou |
+| **Exclusion pylorique** | Réparer, fermer le pylore par gastrotomie, gastrojéjunostomie |
+| **Duodénostomie sur sonde** | Dernier recours, fistule dirigée |
+
+**Réparation protégée par trois sondes, étape par étape** [8]
+1. **Manœuvre de Kocher** : voir la lésion, supprimer la tension.
+2. Suturer en un ou deux plans, avec épiploon ou séreuse.
+3. **Drain biliaire** par le canal cystique après cholécystectomie.
+4. À 5 à 15 cm après l'angle de Treitz, sonde montée à contre-courant jusqu'au duodénum : **décompression**.
+5. **Jéjunostomie d'alimentation** en aval.
+6. Lavage et drains.
+
+*Décrite chez 3 patients avec une perforation après endoscopie : peu de preuves pour l'ulcère.*
+
+### Ulcère gastrique perforé
+- **Excision** de l'ulcère si le siège le permet : inciser autour, compléter depuis l'intérieur, **fermer en travers** en deux plans, muqueux puis séromusculaire enfouissant. Vérifier la couleur des berges [9]. La lésion est examinée en entier.
+- Sinon **biopsies**, suture et épiploon.
+- Suspicion de cancer ou ulcère géant : gastrectomie partielle chez un patient stable, ou réparation simple puis chirurgie carcinologique après l'histologie.
+
+### Damage control
+Choc septique : fermer ou drainer la fuite, laver, fermeture provisoire. **Reconstruction à 24 à 48 heures** [4].
 
 **Toute biopsie ou pièce part en anatomopathologie.**
 
@@ -117,8 +168,15 @@ Sonde gastrique, jeûne, IPP, antibiotiques et surveillance étroite.
 ## Références
 1. WSES 2020, ulcère perforé ou hémorragique. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC6947898)
 2. Cœlioscopie contre voie ouverte, méta-analyse d'essais. [Texte intégral](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12043367/)
+3. Graham Patch Closure of Duodenal Ulcer, Open Manual of Surgery, Vanderbilt. [PDF](https://www.vumc.org/global-surgical-atlas/sites/default/files/public_files/PDF/Graham%20Patch%20Closure%20of%20Duodenal%20Ulcer.pdf)
+4. Hudnall et al., EAST, chirurgie de l'ulcère compliqué, J Trauma Acute Care Surg, 2022. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC9233136), [DOI](https://doi.org/10.1097/TA.0000000000003636)
+5. Cœlioscopie et ulcère perforé, revue de 56 articles, Surgical Endoscopy, 2010. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC2869436), [DOI](https://doi.org/10.1007/s00464-009-0765-z)
+6. Harvitkar et al., péritonites par perforation opérées par cœlioscopie, Cureus, 2021. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC8640191)
+7. Ulcère duodénal géant perforé, cas et revue, Cureus, 2020. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC7815296)
+8. Technique des trois sondes pour perforation duodénale, 2011. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC3254034), [DOI](https://doi.org/10.1159/000335742)
+9. Partial Wedge Gastrectomy, Open Manual of Surgery, Vanderbilt. [PDF](https://www.vumc.org/global-surgical-atlas/sites/default/files/public_files/PDF/Partial%20Wedge%20gastrectomy.pdf), décrite pour les petites tumeurs
 
-Les scores, la méthode de Taylor, les techniques et les délais de contrôle endoscopique relèvent de l'enseignement classique.
+**Sans source ouverte à ce jour** : les scores, la méthode de Taylor, les temps du patch jéjunal et de l'exclusion pylorique et les délais de contrôle endoscopique viennent de l'enseignement classique.
 
 ## Questions d'oral
 ? Quelles sont les conditions du traitement de Taylor ?

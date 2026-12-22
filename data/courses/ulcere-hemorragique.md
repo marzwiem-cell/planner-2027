@@ -29,7 +29,8 @@ Un correctif de cette recommandation a été publié en 2026 ; son contenu n'a p
 
 ### ACG 2021, différence utile [2]
 - Pas de position pour ou contre l'IPP avant endoscopie, alors que l'ESGE 2026 l'accepte sans retarder l'examen.
-- Patient à haut risque : IPP deux fois par jour jusqu'à J14 après les trois premiers jours.
+- Patient à haut risque : IPP deux fois par jour jusqu'à J14 après les trois premiers jours. Le consensus international de 2019 va dans le même sens [4].
+- **Seuil de transfusion** : ce consensus retient 8 g/dl sans maladie cardiovasculaire, un seuil plus haut en cas de cardiopathie, et ne s'applique pas à l'hémorragie massive [4]. **Sous anticoagulant : ne pas retarder l'endoscopie** [4].
 
 ## Classifications et scores
 ### Forrest
@@ -103,20 +104,59 @@ Différentiels : varices, Mallory-Weiss, Dieulafoy, cancer, œsophagite, fistule
 Préférée après échec endoscopique, surtout si comorbidités. Dans une méta-analyse d'études non randomisées, elle entraîne plus de récidives hémorragiques que la chirurgie, mais moins de complications ; mortalité sans différence significative [3].
 
 ## Principes opératoires
-### Ulcère duodénal postérieur
-1. Laparotomie médiane, équipe et sang prêts. Manœuvre de Kocher.
-2. **Duodénotomie ou pyloroduodénotomie longitudinale**, compression digitale.
-3. **Sutures en X au-dessus et au-dessous de l'ulcère**, avec point médial pour contrôler l'artère gastroduodénale et ses branches pancréatiques. Éviter la VBP.
-4. Si nécessaire, ligature de l'artère gastroduodénale au bord supérieur du duodénum et de la gastroépiploïque droite.
-5. Fermeture transversale, type pyloroplastie si le pylore est ouvert.
+### Avant l'incision
+Patient réanimé **pendant** l'opération : sang au bloc, correction de l'hémostase, réchauffement. Estomac protégé : intubation à séquence rapide. **Siège connu par l'endoscopie.** Fil et matériel vasculaire prêts.
 
-### Ulcère gastrique
-- **Excision ou résection cunéiforme** quand possible.
-- Suture hémostatique et **biopsies** si l'état ou le siège interdit l'excision.
-- Gastrectomie partielle pour grand ulcère, échec local ou suspicion tumorale.
-- **Toute pièce ou biopsie en anatomopathologie.**
+### Ulcère duodénal postérieur : hémostase par duodénotomie, étape par étape [5, 6]
+**Laparotomie : voie de référence dans cette urgence** [6].
+1. **Médiane** de la xiphoïde à l'ombilic.
+2. Explorer : foie de cirrhose, tumeur, estomac plein de sang.
+3. **Repérer le pylore** au doigt. Manœuvre de Kocher si le duodénum est fixé.
+4. **Incision longitudinale** de quelques centimètres, à cheval sur le duodénum et l'antre. Fils tracteurs sur les deux berges.
+5. Aspirer les caillots. **Comprimer l'ulcère au doigt** : laisser l'anesthésiste rattraper le retard.
+6. **Lier l'artère gastroduodénale** au fond de l'ulcère, fil résorbable de 2-0 ou plus gros :
+    - un point **au-dessus**, à 12 heures ;
+    - un point **au-dessous**, à 6 heures ;
+    - un **point en U du côté médial**, pour la branche pancréatique transverse.
+7. Au bord de l'ulcère, points **peu profonds, 5 à 6 mm au plus**. **La voie biliaire principale est juste derrière.** Au doute, repérer la voie biliaire avec une sonde.
+8. Lâcher la compression, vérifier l'hémostase, remonter la tension, vérifier encore.
+9. **Fermer en travers**, comme une pyloroplastie, en deux plans : surjet muqueux résorbable, puis points séromusculaires.
+10. Tension : libérer davantage le duodénum.
+11. Drain au contact et sonde d'alimentation en aval selon l'équipe. Fermeture.
 
-La vagotomie n'est plus systématique depuis les IPP et l'éradication de *H. pylori*. Elle se discute rarement.
+**Le saignement continue** : lier l'artère gastroduodénale au bord supérieur du duodénum et la gastroépiploïque droite au bord inférieur.
+
+**Ulcère géant, plus de 3 cm, ou suture impossible** : antrectomie avec anse en Y, si le patient la supporte [6].
+
+### Antrectomie et anse en Y, étape par étape [6]
+1. Ouvrir le ligament gastrocolique et le petit épiploon.
+2. **Couper l'estomac à l'agrafeuse à l'incisure angulaire.**
+3. Décoller l'antre en arrière, vers le premier duodénum. Adhérences denses dans l'ulcère chronique.
+4. **Protéger l'ampoule** : ouvrir le duodénum en avant et la palper de l'intérieur si l'anatomie est douteuse.
+5. Couper le duodénum en zone saine. Moignon difficile : fermeture sur sonde et drainage.
+6. Couper le jéjunum à environ **30 cm** de l'angle de Treitz. Monter une **anse en Y de 40 cm au moins**.
+7. Gastrojéjunostomie mécanique, puis anastomose au pied de l'anse.
+8. **Pièce en anatomopathologie.**
+
+### Ulcère gastrique hémorragique
+- **Excision ou résection cunéiforme** quand le siège le permet [8] :
+    1. ouvrir l'arrière-cavité si la lésion est postérieure ;
+    2. ouvrir l'estomac près de l'ulcère, compléter l'excision sous contrôle de la vue ;
+    3. hémostase des berges, vérifier leur couleur ;
+    4. **fermer en travers**, deux plans, muqueux puis séromusculaire enfouissant ;
+    5. garder au moins une branche vagale si la petite courbure est touchée.
+- **Petite courbure ou face postérieure haute** : gastrotomie antérieure, points hémostatiques et **biopsies**.
+- Gastrectomie partielle si grand ulcère, échec local ou suspicion de cancer.
+
+### Vagotomie
+Plus systématique. À discuter seulement chez un patient **stable** dont l'ulcère a récidivé malgré un traitement de *H. pylori* [5]. Jamais si l'état est instable ou si *H. pylori* n'a jamais été traité.
+
+### Et par cœlioscopie ?
+- **Pas la voie de référence** : saignement actif, estomac plein de caillots, choc.
+- Une équipe rapporte **un cas** : pyloroplastie, suture des artères gastroduodénale et pancréatique transverse, vagotomie et jéjunostomie par cœlioscopie, chez un patient stable [7].
+- Mêmes temps qu'en ouvert, matériel de laparotomie prêt. À réserver à un centre expert.
+
+**Toute pièce ou biopsie en anatomopathologie.**
 
 ## Suites postopératoires
 - Surveillance hémodynamique, NFS, transit, douleur et fièvre.
@@ -149,8 +189,12 @@ La vagotomie n'est plus systématique depuis les IPP et l'éradication de *H. py
 2. ACG 2021. [Texte](https://docs.bvsalud.org/biblioref/2021/07/1281327/acg_clinical_guideline__upper_gastrointestinal_and14.pdf)
 3. Embolisation ou chirurgie, méta-analyse 2019. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC6359767)
 4. Consensus international 2019. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC7233308)
+5. Duodenotomy and oversew of a bleeding duodenal ulcer, Open Manual of Surgery, Vanderbilt. [PDF](https://www.vumc.org/global-surgical-atlas/sites/default/files/public_files/PDF/Duodenotomy%20and%20oversew%20bleeding%20duodenal%20ulcer.pdf)
+6. Hudnall et al., EAST, chirurgie de l'ulcère compliqué, J Trauma Acute Care Surg, 2022. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC9233136), [DOI](https://doi.org/10.1097/TA.0000000000003636)
+7. Traitement cœlioscopique d'un ulcère duodénal hémorragique, résumé de congrès. [SAGES](https://www.sages.org/meetings/annual-meeting/abstracts-archive/laparoscopic-treatment-of-bleeding-duodenal-ulcer/)
+8. Partial Wedge Gastrectomy, Open Manual of Surgery, Vanderbilt. [PDF](https://www.vumc.org/global-surgical-atlas/sites/default/files/public_files/PDF/Partial%20Wedge%20gastrectomy.pdf), décrite pour les petites tumeurs
 
-La technique chirurgicale, les délais de reprise des antithrombotiques et le calendrier de contrôle relèvent de l'enseignement classique.
+**Sans source ouverte à ce jour** : la ligature complémentaire hors du duodénum, le repérage de la voie biliaire, la gastrotomie pour un ulcère haut, les délais de reprise des antithrombotiques et le calendrier de contrôle viennent de l'enseignement classique.
 
 ## Questions d'oral
 ? Quels ulcères traiter par endoscopie ?

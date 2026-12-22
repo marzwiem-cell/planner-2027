@@ -88,26 +88,68 @@ Désescalade avec les prélèvements.
 - **Traitement non opératoire** : réservé à des causes précises, couvertes et surveillées ; jamais à une péritonite diffuse.
 
 ## Principes opératoires
-1. Anesthésie à estomac plein, champ large. **Médiane** adaptée au siège suspecté.
-2. **Prélèvement bactériologique**, et fongique selon le terrain. Aspiration.
-3. **Exploration complète** : estomac, duodénum, vésicule, grêle sur toute sa longueur, côlon, appendice, pelvis, arrière-cavité.
-4. **Traiter la cause** :
+### Règles communes
+1. **Réanimer en même temps que l'on opère.** Antibiotiques avant l'incision, estomac vidé, sonde urinaire.
+2. **Contrôler la source** : c'est le geste qui sauve.
+3. Prélever, laver, ne drainer que si c'est utile.
+4. Fermer l'aponévrose dès que possible.
+5. **Toute pièce ou biopsie va en anatomopathologie.**
 
+### Laparotomie de péritonite, étape par étape [5, 6]
+1. Décubitus dorsal, champ du mamelon au pubis. Induction à estomac plein.
+2. **Médiane**, la voie qui permet de tout explorer. Sus-ombilicale si ulcère probable, sous-ombilicale si origine basse. Agrandir sans hésiter.
+3. **Prélever le liquide** : bactériologie, et levures selon le terrain. Sa nature oriente :
+
+| Liquide | Penser à |
+|---|---|
+| Bilieux, alimentaire | Estomac, duodénum |
+| Bile pure | Vésicule, voie biliaire |
+| Pus | Appendice, sigmoïde, annexes |
+| Selles | Côlon |
+| Sanglant, odeur de nécrose | Ischémie |
+
+4. **Aspirer**, puis contenir la fuite : clamp souple, compresse ou suture provisoire.
+5. **Explorer tout l'abdomen** dans le même ordre : estomac et bulbe, foie et vésicule, angle de Treitz, **grêle jusqu'à la valvule**, appendice, cadre colique, pelvis. Ouvrir l'**arrière-cavité** si rien n'est trouvé.
+6. **Traiter la cause** (tableau plus bas).
+7. **Toilette** au sérum tiède, quadrant par quadrant : coupoles, gouttières, sous le foie, entre les anses, **Douglas**. Jusqu'à un liquide clair. Volumes publiés : 6 à 15 litres [6], 10 litres et plus à chaque lavage dans une série allemande [7].
+8. Retirer seulement les fausses membranes qui **se détachent facilement** [6]. Pas d'antiseptique ni d'antibiotique dans le lavage : aucun bénéfice montré [6].
+9. **Aspirer tout le liquide restant.**
+10. Drain **au contact d'une zone à risque** seulement.
+11. Fermer l'aponévrose. **Peau laissée ouverte** si la contamination est majeure.
+
+### Traiter la cause
 | Source | Geste |
 |---|---|
-| Ulcère | Suture, biopsies si gastrique |
-| Appendice | Appendicectomie |
-| Vésicule | Cholécystectomie |
-| Grêle | Suture ou résection ; anastomose si bonnes conditions, sinon stomie |
-| Côlon | Résection ; anastomose protégée ou Hartmann |
-| Fuite anastomotique | Drainage, stomie ou démontage |
+| **Ulcère** | Suture avec épiploon, biopsies si gastrique |
+| **Appendice** | Appendicectomie |
+| **Vésicule** | Cholécystectomie, subtotale si dangereuse |
+| **Grêle** | Suture si petite plaie saine, sinon résection. Anastomose si bonnes conditions, **stomie** sinon |
+| **Côlon** | Résection. Anastomose avec ou sans stomie, ou **Hartmann** |
+| **Ischémie** | Résection du mort, second look |
+| **Annexes** | Conserver si possible, avis gynécologique |
 
-5. **Toilette** au sérum tiède jusqu'à liquide clair, retrait des fausses membranes faciles à enlever.
-6. Drainage sélectif d'un espace mal évacué ; pas de drainage systématique.
-7. Fermeture aponévrotique solide. Peau laissée ouverte ou pansement adapté si contamination majeure.
-8. **Laparostomie** si compartiment, second look nécessaire ou source non contrôlée. Reprise programmée à 24 à 48 heures et fermeture précoce.
+**Anastomose ou stomie ?** Stomie si choc, vasopresseurs, œdème, dénutrition, ischémie, immunodépression.
 
-**Toute pièce ou biopsie va en anatomopathologie.**
+### Cœlioscopie, étape par étape [5]
+**Qui** : patient stable, peu distendu, équipe entraînée. Non si choc, coagulopathie ou hypercapnie > 50 mmHg.
+1. Jambes écartées, patient bien attaché : il sera basculé. Estomac vidé.
+2. **Premier trocart à l'ombilic**, en ouvert si le ventre est distendu. Cicatrice : hypocondre gauche.
+3. Optique de 10 mm, trocarts de travail de 5 mm **placés selon la cause trouvée**.
+4. Aspirer et prélever. Liquide bilieux : chercher en haut. Pus ou selles : chercher en bas.
+5. Explorer : tête haute pour l'étage sus-mésocolique, tête basse pour le pelvis. Dérouler le grêle avec des pinces atraumatiques.
+6. Traiter la cause.
+7. **Laver chaque quadrant en changeant la position**, ajouter un trocart si besoin. Tout aspirer.
+8. Drain selon la cause.
+
+**Convertir** : contamination massive, cause non trouvée ou anatomie peu claire, hémopéritoine, geste difficile. Une série de 25 patients montre la faisabilité, pas la supériorité [5].
+
+### Damage control et abdomen ouvert
+1. **Premier temps court** : contrôler la fuite, résection à l'agrafeuse sans rétablir, laver, fermeture provisoire sous vide.
+2. **Réanimation** : température, acidose, coagulation.
+3. **Reprise à 24 à 48 heures** : anastomose ou stomie, toilette.
+4. **Fermer le plus tôt possible.** Un treillis de traction entre les reprises aide à rapprocher l'aponévrose [7].
+
+**Pourquoi rester prudent** : un essai de 40 patients arrêté tôt trouvait plus de décès avec l'abdomen ouvert (risque relatif 1,84). Échec de fermeture : fistule dans environ 12 % des cas, éventration dans environ 50 % [8].
 
 ## Suites postopératoires
 - Surveiller température, conscience, diurèse, lactates, défaillances, transit, plaie, drains.
@@ -140,8 +182,12 @@ Désescalade avec les prélèvements.
 2. STOP-IT, 2015. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC4469182)
 3. WSES 2025, appendicite aiguë. [Résumé](https://boa.unimib.it/handle/10281/616542)
 4. Index de Mannheim, critères et validation. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC10578822)
+5. Harvitkar et al., péritonites par perforation opérées par cœlioscopie, Cureus, 2021. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC8640191)
+6. Thèse de médecine, péritonites postopératoires au CHU de Rabat, série 2015 à 2020, chapitre chirurgical. [PDF](https://toubkal.imist.ma/bitstreams/751c13ca-1837-488f-a99a-ac4eea886e49/download)
+7. Daskalopoulou et al., lavages programmés, World J Surg, 2020. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC7266858)
+8. Slade, abdomen ouvert et péritonite, éditorial, British Journal of Surgery, 2024. [Texte intégral](https://academic.oup.com/bjs/article/111/2/znae013/7595489)
 
-Les choix d'antibiotiques, objectifs de réanimation et détails opératoires relèvent de l'enseignement classique et du protocole local.
+**Sans source ouverte à ce jour** : l'ordre d'exploration, l'orientation selon le liquide, les critères de stomie, les exemples d'antibiotiques et les objectifs de réanimation viennent de l'enseignement classique et du protocole local.
 
 ## Questions d'oral
 ? Citez les trois piliers du traitement d'une péritonite.

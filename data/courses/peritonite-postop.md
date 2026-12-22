@@ -27,7 +27,7 @@
 - Une présentation d'infectiologie française de 2024 retient **8 jours** si source contrôlée et antibiothérapie efficace [3].
 
 ## Classifications et scores
-### Fuite anastomotique, principe ISGRC
+### Fuite anastomotique, principe ISGRC [5]
 | Grade | Conséquence |
 |---|---|
 | **A** | Pas de changement actif du traitement |
@@ -58,6 +58,9 @@ SOFA pour suivre les défaillances ; Mannheim pour décrire la gravité. Aucun s
 7. **Éliminer en parallèle** : pneumopathie, embolie, infarctus, cathéter, infection urinaire, pancréatite.
 
 **Choc, péritonite ou liquide digestif : reprise même sans scanner.**
+
+### Ce que montre une série marocaine [6]
+46 patients en réanimation : délai diagnostique moyen de 7,3 jours, **lâchage d'anastomose dans 57 % des cas**. Signes extra-digestifs très fréquents : fièvre 74 %, signes hémodynamiques 70 %, respiratoires 58 %. Mortalité de 60 %, liée au nombre de défaillances : 40 % avec une, 67 % avec deux, 100 % à partir de trois.
 
 ## Stratégie thérapeutique
 ### Réanimation
@@ -96,23 +99,56 @@ Patient stable, collection localisée et accessible, sans péritonite diffuse ni
 **En général contre-indiquée** : choc, vasopresseurs importants, péritonite avancée, œdème, ischémie ou dénutrition grave. Préférer une stomie.
 
 ## Principes opératoires
-1. **Chirurgien senior**. Réouvrir la médiane ; exploration complète mais prudente.
-2. Prélever, aspirer et chercher toutes les fuites.
-3. Limiter les dissections dans un abdomen adhérentiel, surtout après 7 à 10 jours.
-4. Traiter selon le siège :
+### Règles
+- **Réopérer tôt.** Série citée : mortalité de 35 % en cas de reprise précoce contre 65 % en cas de reprise tardive [6]. **Une laparotomie blanche est moins grave qu'une reprise trop tardive.**
+- **Chirurgien senior**, aide expérimentée, réanimateur présent.
+- **Pas de suture ni d'anastomose en plein sepsis** : elle lâchera [7].
+- But : supprimer la fuite, nettoyer, et repartir avec un patient vivant.
+
+### Relaparotomie, étape par étape [7]
+1. Relire le compte rendu : anastomoses, sutures, vaisseaux liés.
+2. **Reprendre la médiane.** Entrer par un bout de cicatrice non opéré, pour éviter une plaie du grêle. Elle convient même après une première voie élective.
+3. **Prélever** le liquide : bactéries et levures. Aspirer.
+4. Libérer les anses **au doigt, avec douceur**. Après J7 à J10, l'abdomen se fige : ne pas s'acharner.
+5. **Explorer tout** : Douglas, arrière-cavité, coupoles, gouttières. **Voir chaque suture et chaque anastomose.**
+6. Fuite non visible : **test à l'air** pour une anastomose basse, **test au bleu** pour une anastomose haute.
+7. Traiter la fuite selon le siège.
+8. **Toilette** abondante au sérum tiède, 6 à 15 litres selon la gravité, sans antiseptique. Ne pas arracher les fausses membranes adhérentes.
+9. **Drainer** les zones de fuite possible avec de gros drains. Sac de Mikulicz si le Douglas est très souillé ou saigne. Les petits drains aspiratifs conviennent mal [7].
+10. **Jéjunostomie d'alimentation** si le geste est sûr et la nutrition prévisible longue.
+11. **Fermer l'aponévrose** si possible, dans environ deux tiers des cas [7]. Sinon peau seule ou pansement sous vide.
+12. **Pièces en anatomopathologie.**
+
+### Selon le siège
 
 | Siège | Geste principal |
 |---|---|
-| **Grêle** | Extérioriser les deux extrémités ; double stomie si possible |
-| **Côlon** | Démontage, colostomie terminale et moignon fermé ou extériorisé |
-| **Rectum bas** | Conserver l'anastomose si vascularisée, drainage et stomie d'amont ; sinon démontage |
-| **Estomac ou duodénum** | Suture si précoce, drainage au contact, dérivation ou décompression, jéjunostomie |
-| **Anastomose biliaire ou pancréatique** | Drainage précis, geste limité, équipe spécialisée |
+| **Grêle** | **Sortir la fuite à la peau** : stomie à deux orifices rapprochés |
+| **Côlon droit** | Démonter : iléostomie et colostomie |
+| **Côlon gauche** | Démonter : **colostomie terminale**, moignon fermé ou à la peau |
+| **Rectum bas** | Fuite limitée et côlon bien vascularisé : garder, laver, drainer, **stomie d'amont**. Désunion large ou nécrose : démonter |
+| **Moignon duodénal, duodénum** | **Intuber l'orifice**, drainage aspiratif au contact, jéjunostomie |
+| **Estomac** | Suture si précoce avec épiploon, drainage, décompression |
+| **Œsojéjunale** | Drainage, endoscopie avec prothèse ou vide, nutrition ; reprise si nécrose |
+| **Pancréas** | Drainage large. Totalisation en dernier recours |
+| **Voie biliaire** | Drainage, drain biliaire, réparation différée |
 
-5. Toilette, retrait des débris libres. Pas de lavage agressif.
-6. Drainage des zones à fuite probable. Jéjunostomie si besoin de nutrition.
-7. **Fermeture si possible**. Laparostomie pour compartiment, second look ou source incontrôlée.
-8. **Pièces réséquées en anatomopathologie ; liquides en microbiologie.**
+**Stomie impossible car mésentère trop court** : intuber la fuite par un gros drain pour diriger la fistule, ou l'exclure avec une stomie d'amont [7].
+
+### Stomie sur le grêle en péritonite, étape par étape
+1. Reséquer le segment abîmé jusqu'en zone saine.
+2. Choisir un orifice à travers le muscle droit, loin de la plaie. Paroi œdématiée : orifice plus large.
+3. Sortir le bout d'amont et le bout d'aval **dans le même orifice** si possible : le rétablissement sera local.
+4. Ourler le bout d'amont pour qu'il dépasse, appareiller.
+5. **Noter la longueur de grêle d'amont** : elle annonce les pertes.
+6. Stomie haute : compenser les pertes, réinstiller le liquide dans l'aval si l'équipe sait le faire.
+
+### Cœlioscopie
+**Possible seulement si** la première opération était cœlioscopique, le patient stable, la reprise précoce et l'équipe entraînée [7].
+1. Reprendre les orifices, premier trocart en ouvert.
+2. Pression basse, aspirer, prélever, explorer comme en ouvert.
+3. Fuite basse limitée : laver, drainer, **stomie d'amont** par un orifice de trocart.
+4. **Convertir** si distension, adhérences, fuite non vue ou patient instable.
 
 ### Relaparotomie à la demande
 Dans l'essai RELAP, 232 patients : mortalité de 29 % à la demande contre 36 % en programme systématique, différence non significative. La stratégie à la demande évite des réopérations [4]. Le second look reste utile en cas d'ischémie ou de packing.
@@ -150,8 +186,10 @@ Dans l'essai RELAP, 232 patients : mortalité de 29 % à la demande contre 36 % 
 3. Gauzit, péritonites postopératoires, 2024, avec résultats de DURAPOP. [Présentation](https://infectiologie.com/UserFiles/File/formation/2024/2024-j-infectiologie-pf-ppo-gauzit.pdf)
 4. Traitement chirurgical des péritonites secondaires, revue avec RELAP. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC5233781/)
 5. Fuite anastomotique colorectale, revue 2024. [Frontiers in Surgery](https://www.frontiersin.org/journals/surgery/articles/10.3389/fsurg.2024.1371567/pdf)
+6. Péritonites postopératoires en réanimation, 46 cas à Fès, Pan African Medical Journal, 2022. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC9883798), [DOI](https://doi.org/10.11604/pamj.2022.43.125.14331)
+7. Thèse de médecine, péritonites postopératoires au CHU de Rabat, série 2015 à 2020, chapitre chirurgical. [PDF](https://toubkal.imist.ma/bitstreams/751c13ca-1837-488f-a99a-ac4eea886e49/download)
 
-Les gestes par siège et les délais de rétablissement relèvent de l'enseignement chirurgical classique.
+**Sans source ouverte à ce jour** : l'entrée par un bout de cicatrice, les temps de la stomie sur le grêle, ceux de la reprise cœlioscopique, la conduite devant une fuite œsojéjunale, pancréatique ou biliaire et les délais de rétablissement viennent de l'enseignement classique.
 
 ## Questions d'oral
 ? Quel est le premier signe possible d'une péritonite postopératoire ?
