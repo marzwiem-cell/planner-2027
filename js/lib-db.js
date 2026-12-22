@@ -4,7 +4,7 @@ import { toast } from './ui.js';
 const NAME = 'planner2027-library', LISTS = ['books', 'sessions', 'notes', 'shelves'], KV = ['meta', 'files', 'covers', 'cache'];
 export const SUGGESTED = ['Literature', 'Personal Development', 'Psychology', 'History', 'Philosophy', 'Spirituality', 'Medicine', 'Science', 'Biography', 'Other'];
 const GOALS = { dayMin: 0, dayPages: 0, week: 0, weekUnit: 'min', year: 0, streak: false, remind: false, at: '21:00' };
-const PREFS = { theme: 'paper', size: 100, zoom: 1, font: 'literata', lead: 'calm', side: 'calm', turn: 'paper', look: 'ribbon', tint: 'honey', view: 'covers', sort: 'added', google: true };
+const PREFS = { theme: 'paper', size: 100, zoom: 1, font: 'literata', lead: 'calm', side: 'calm', turn: 'paper', look: 'ribbon', tint: 'honey', rate: 1, voices: {}, view: 'covers', sort: 'added', google: true };
 // Everything except files, kept in memory so pages can be drawn at once.
 export const L = { ready: false, ok: true, books: [], sessions: [], notes: [], shelves: [], goals: { ...GOALS }, prefs: { ...PREFS }, key: '' };
 export const coverUrls = new Map();
