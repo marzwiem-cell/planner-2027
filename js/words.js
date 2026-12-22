@@ -27,6 +27,7 @@ const DONE = {
   recall: ['Remembering is where learning becomes yours. Well done.', 'Each return makes it stronger. Bravo.', 'You came back to it, and that is what makes it last.', 'Good. Even what you hesitated on is firmer now.'],
   hard: ['Writing under the clock is hard, and you did it.', 'That was exam practice, the real thing. Bravo.', 'You trained the hardest part today. Well done.'],
   studyday: ['Everything planned for today is done. Close the books with a light heart.', 'Your study day is complete. The evening is all yours.', 'All of today is finished. What a lovely thing to say.'],
+  own: ['Done, just as you wanted.', 'A small promise to yourself, kept.', 'Lovely. That one is for you.', 'Little by little, it becomes part of you.'],
   top3: ['Done. One thing less to carry.', 'That mattered, and you did it.', 'Lovely, one priority behind you.', 'Well done. Enjoy the space it leaves.'],
   top3all: ['All your priorities are done. The rest of the day is a bonus.', 'Everything that mattered most today is done. Bravo.'],
   prayers: ['All five prayers. May Allah accept them.', 'Your five prayers are complete. May they bring you peace.'],

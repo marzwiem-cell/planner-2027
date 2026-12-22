@@ -1,5 +1,6 @@
 import { today, isDate } from './util.js';
 import { inPeriod } from './cycle.js';
+import { habitDefaults, fixHabits, isOff, ownOn } from './habits.js';
 import { visionDefaults, fixVision } from './vision-fix.js';
 import { wishDefaults, grocDefaults, fixWish, fixGroc } from './shop-fix.js';
 const KEY = 'planner2027';
@@ -17,10 +18,10 @@ export const defaults = () => ({
     am: [['cleanser', 'Cleanser'], ['serum', 'Serum'], ['moisturizer', 'Moisturizer'], ['sunscreen', 'Sunscreen']],
     pm: [['cleanser', 'Cleanser'], ['serum', 'Serum'], ['moisturizer', 'Moisturizer']],
     weekly: [['exfoliant', 'Gentle exfoliation', 6]],
-    weights: { study: 3, prayers: 2, quran: 1, adhkar: 1, water: 1, walk: 1, beauty: 1, top3: 1, meals: 1 },
+    weights: { study: 3, prayers: 2, quran: 1, adhkar: 1, water: 1, walk: 1, beauty: 1, top3: 1, meals: 1, own: 1 },
     showWellbeing: false, evening: 'auto', city: 'tunis', motion: 'full', sound: { kind: 'auto', vol: .5, mins: 0 }, garden: true, reflect: true, kind: true, homeList: false, library: { on: true, nav: 'more', home: true }, cinema: { on: true, home: true },
   },
-  days: {}, courses: {}, tasks: [], planV: 0, read: { page: 1, size: 28, text: 18 }, mesbaha: { cur: 'istighfar', n: {}, goal: {} }, cycle: { periods: [], log: {}, len: 28, days: 5, pauseQuran: false, showDay: false }, focus: null, unplaced: [], events: [], weeks: {}, mocks: [], train: { prep: null, every: 7, snooze: '', cards: {}, newPerDay: 15, day: { d: '', n: 0, r: 0 }, papers: {}, run: null, oral: [] }, quarters: { wins: [], letters: {}, aims: {}, came: {}, keep: {}, seen: '' }, vision: visionDefaults(), wish: wishDefaults(), groc: grocDefaults(), lastBackup: '', bday7: true,
+  days: {}, courses: {}, tasks: [], planV: 0, read: { page: 1, size: 28, text: 18 }, mesbaha: { cur: 'istighfar', n: {}, goal: {} }, cycle: { periods: [], log: {}, len: 28, days: 5, pauseQuran: false, showDay: false }, focus: null, unplaced: [], events: [], weeks: {}, mocks: [], train: { prep: null, every: 7, snooze: '', cards: {}, newPerDay: 15, day: { d: '', n: 0, r: 0 }, papers: {}, run: null, oral: [] }, quarters: { wins: [], letters: {}, aims: {}, came: {}, keep: {}, seen: '' }, vision: visionDefaults(), wish: wishDefaults(), groc: grocDefaults(), habits: habitDefaults(), lastBackup: '', bday7: true,
   fin: { on: false, currency: 'TND', fx: {}, tx: [], cats: ['Housing', 'Food', 'Transport', 'Healthcare', 'Beauty and personal care', 'Shopping', 'Family support', 'Gifts', 'Travel', 'Education', 'Other'], income: ['Monthly salary', 'Additional income', 'Other sources'], goals: [['emergency', 'Emergency fund', 0], ['family', 'Family support', 0], ['car', 'Car savings', 0], ['travel', 'Travel fund', 0], ['long', 'Long-term savings', 0]].map(([id, name, target]) => ({ id, name, target })) },
 });
 const obj = x => x && typeof x === 'object' && !Array.isArray(x);
@@ -43,7 +44,7 @@ export function repair(raw, base = defaults()) {
   // Birthdays are announced from seven days before. Those saved with a shorter notice are changed once; a later choice is kept.
   if (!raw.bday7) { s.events.forEach(e => { if (e.cat === 'birthday' && !(+e.remind >= 7)) e.remind = '7'; }); s.bday7 = true; }
   s.tasks = s.tasks.filter(t => obj(t) && isDate(t.date));
-  fixVision(s.vision); fixWish(s.wish); fixGroc(s.groc);
+  fixVision(s.vision); fixWish(s.wish); fixGroc(s.groc); fixHabits(s.habits);
   s.fin.tx = s.fin.tx.filter(t => obj(t) && isDate(t.date) && isFinite(t.amount));
   for (const k in s.days) if (!isDate(k) || !obj(s.days[k])) delete s.days[k];
   return s;
@@ -84,17 +85,20 @@ function snapshot() {
 export async function snapshots() {
   try { const db = await idb(); return await new Promise(ok => { const st = db.transaction('snap').objectStore('snap'), out = []; const c = st.openCursor(); c.onsuccess = () => { const r = c.result; if (r) { out.push([r.key, r.value]); r.continue(); } else { db.close(); ok(out.reverse()); } }; c.onerror = () => ok([]); }); } catch { return []; }
 }
-export const blankDay = () => ({ min: false, prayers: {}, quran: {}, adhkar: {}, dhikr: {}, tasbih: {}, focus: {}, water: [], walks: [], walkRest: false, am: {}, pm: {}, weekly: {}, top3: [], notes: '', reflect: '', meals: {}, sleep: '', energy: 0, well: '' });
+export const blankDay = () => ({ min: false, prayers: {}, quran: {}, adhkar: {}, dhikr: {}, tasbih: {}, focus: {}, water: [], walks: [], walkRest: false, am: {}, pm: {}, weekly: {}, top3: [], notes: '', reflect: '', meals: {}, sleep: '', energy: 0, well: '', own: {} });
 export const day = d => ({ ...blankDay(), ...(S.days[d] || {}) });
 export const editDay = (d, fn) => { const x = structuredClone(day(d)); fn(x); S.days[d] = x; save(); };
 
 // During a period, prayers are neither missed nor counted. Quran pages rest too only if that was chosen.
 export const onPeriod = d => inPeriod(S.cycle, d, today());
+// The user's own habits that belong to a day, and whether a built-in one was removed from it.
+export const ownOf = d => ownOn(S.habits, d, day(d));
+export const removed = (k, d) => isOff(S.habits, k, d);
 export const quranRests = d => S.cycle.pauseQuran && onPeriod(d);
 // Daily completion. Each part counts by its weight; parts with nothing scheduled are left out entirely.
 export function score(d) {
   const D = day(d), s = S.settings, m = D.min, parts = [];
-  const add = (k, label, done, total, unit) => { if (total > 0 && (s.weights[k] ?? 1) > 0) parts.push({ k, label, done, total, unit, w: +(s.weights[k] ?? 1), r: Math.min(1, done / total) }); };
+  const add = (k, label, done, total, unit) => { if (total > 0 && !removed(k, d) && (s.weights[k] ?? 1) > 0) parts.push({ k, label, done, total, unit, w: +(s.weights[k] ?? 1), r: Math.min(1, done / total) }); };
   const st = studyOf(d);
   add('study', 'Study', st.done, st.planned, 'min');
   if (!onPeriod(d)) add('prayers', 'Prayers', PRAYERS.filter(([p]) => D.prayers[p]).length, 5);
@@ -105,6 +109,7 @@ export function score(d) {
   const b = beautyOf(d), bi = [...b.am.map(i => D.am[i[0]]), ...b.pm.map(i => D.pm[i[0]]), ...b.weekly.map(i => D.weekly[i[0]])];
   add('beauty', 'Care routine', bi.filter(Boolean).length, bi.length);
   if (m) add('meals', 'Regular meals', ['b', 'l', 'd'].filter(k => D.meals[k]).length, 3);
+  for (const { h, goal, n } of ownOf(d)) { const w = +(s.weights.own ?? 1); if (w > 0) parts.push({ k: 'own:' + h.id, label: h.name, done: n, total: goal, unit: h.unit, w, r: Math.min(1, n / goal) }); }
   const t3 = D.top3.filter(t => t.t);
   add('top3', 'Three priorities', t3.filter(t => t.done).length, t3.length);
   const w = parts.reduce((a, p) => a + p.w, 0);
@@ -125,5 +130,5 @@ export function beautyOf(d) {
   const s = S.settings, m = day(d).min, wd = new Date(d + 'T00:00:00Z').getUTCDay();
   return { am: m ? s.am.filter(i => s.min.am.includes(i[0])) : s.am, pm: m ? s.pm.filter(i => s.min.pm.includes(i[0])) : s.pm, weekly: m ? [] : s.weekly.filter(i => +i[2] === wd) };
 }
-export const hasData = d => { const D = S.days[d]; return !!D && (D.water?.length || D.walks?.length || ['prayers', 'quran', 'adhkar', 'am', 'pm', 'weekly'].some(k => Object.values(D[k] || {}).some(Boolean)) || D.notes || D.reflect) || S.tasks.some(t => t.date === d && t.status === 'done'); };
+export const hasData = d => { const D = S.days[d]; return !!D && (D.water?.length || D.walks?.length || ['prayers', 'quran', 'adhkar', 'am', 'pm', 'weekly', 'own'].some(k => Object.values(D[k] || {}).some(Boolean)) || D.notes || D.reflect) || S.tasks.some(t => t.date === d && t.status === 'done'); };
 export const course = id => ({ status: 'new', mastery: 0, notes: '', flag: false, studied: '', tier: 0, ...(S.courses[id] || {}) });

@@ -1,6 +1,7 @@
 // What every part of the vision board shares: lookups, how a card looks, and real progress of what it is linked to.
 import * as U from './util.js';
-import { S, score } from './store.js';
+import { S, score, ownOf } from './store.js';
+import { isOff } from './habits.js';
 import { bar } from './ui.js';
 import { icon } from './icons.js';
 import { COURSES } from './courses.js';
@@ -72,14 +73,14 @@ export function neat(list) {
 const HABITS = [['prayers', 'The five prayers', 'spiritual'], ['quran', 'Quran pages', 'spiritual'], ['adhkar', 'Adhkar', 'spiritual'], ['water', 'Water', 'care'], ['walk', 'Walking', 'care'], ['beauty', 'Care routine', 'care'], ['study', 'Study plan', 'study']];
 const dayMonth = d => U.fmt(d, { day: 'numeric', month: 'long', year: 'numeric' });
 export function targets() {
-  return [['Examinations', S.settings.exams.map(e => ['exam:' + e.id, e.name])], ['Savings goals', S.fin.goals.map(g => ['save:' + g.id, g.name])], ['Habits', HABITS.map(([k, l]) => ['habit:' + k, l])],
+  return [['Examinations', S.settings.exams.map(e => ['exam:' + e.id, e.name])], ['Savings goals', S.fin.goals.map(g => ['save:' + g.id, g.name])], ['Habits', [...HABITS.map(([k, l]) => [k, l]), ...S.habits.own.map(h => ['own:' + h.id, h.name])].filter(([k]) => !isOff(S.habits, k.replace(/^own:/, ''), U.today())).map(([k, l]) => ['habit:' + k, l])],
     ['Dates in the calendar', S.events.filter(e => !e.repeat || e.repeat === 'none').filter(e => (e.end || e.date) >= U.today()).sort((a, b) => a.date < b.date ? -1 : 1).map(e => ['event:' + e.id, e.title])], ['Intentions', Object.entries(S.quarters.aims).flatMap(([q, l]) => (l || []).map((t, i) => t?.trim() ? [`aim:${q},${i}`, t.trim()] : null).filter(Boolean))], ['Reading', L.goals.year > 0 ? [['read:year', 'Books this year']] : []]].filter(g => g[1].length);
 }
 export function linkOf(v) {
   const [k, id] = [v.slice(0, v.indexOf(':')), v.slice(v.indexOf(':') + 1)], t = U.today(), out = (name, href, text, r = null) => ({ name, href, text, r });
   if (k === 'exam') { const e = S.settings.exams.find(x => x.id === id); if (!e) return null; const n = progress(id).done.length; return out(e.name, '#study', `${n} of ${COURSES.length} courses studied. ${dayMonth(e.date)}`, n / COURSES.length); }
   if (k === 'save') { const g = S.fin.goals.find(x => x.id === id); if (!g) return null; const s = savedFor(g), m = n => U.money(n, S.fin.currency).replace(/\.0+(?= )/, ''); return out(g.name, '#finances', g.target > 0 ? `${m(s)} saved of ${m(g.target)}` : `${m(s)} saved, no target set`, g.target > 0 ? s / g.target : null); }
-  if (k === 'habit') { const h = HABITS.find(x => x[0] === id); if (!h) return null; const n = Array.from({ length: 7 }, (_, i) => score(U.addDays(t, -i)).parts.find(p => p.k === id)).filter(p => p && p.r >= 1).length; return out(h[1], '#' + h[2], n ? `Complete on ${n} of the last 7 days` : 'Nothing complete in the last 7 days yet, and that is fine'); }
+  if (k === 'habit') { const own = S.habits.own.find(x => 'own:' + x.id === id), h = own ? [id, own.name, 'habits'] : HABITS.find(x => x[0] === id); if (!h) return null; const n = Array.from({ length: 7 }, (_, i) => (own ? ownOf(U.addDays(t, -i)).find(x => x.h === own) : score(U.addDays(t, -i)).parts.find(p => p.k === id))).filter(p => p && p.r >= 1).length; return out(h[1], '#' + h[2], n ? `Complete on ${n} of the last 7 days` : 'Nothing complete in the last 7 days yet, and that is fine'); }
   if (k === 'event') { const e = S.events.find(x => x.id === id); return e ? out(e.title, '#calendar', dayMonth(e.date)) : null; }
   if (k === 'aim') { const [q, i] = id.split(','), x = S.quarters.aims[q]?.[i]?.trim(); return x ? out(x, '#quarter', S.quarters.came[q]?.[i] ? 'It came true' : 'An intention you wrote') : null; }
   if (k === 'read' && L.goals.year > 0) { const n = L.books.filter(b => b.status === 'finished' && b.finished?.startsWith(t.slice(0, 4))).length; return out('Books this year', '#library', `${n} of ${L.goals.year} finished`, n / L.goals.year); }
