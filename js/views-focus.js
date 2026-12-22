@@ -60,7 +60,7 @@ setInterval(() => {
 }, 1000);
 
 /* Evening colours */
-export const eveNow = () => isEvening(+U.nowTime().slice(0, 2), S.settings.evening);
+export const eveNow = () => isEvening(S.settings.evening);
 on('eve', () => { S.settings.evening = eveNow() ? 'off' : 'on'; save(); });
 on('eve-set', k => { S.settings.evening = k; save(); });
 

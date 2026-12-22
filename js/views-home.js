@@ -3,6 +3,7 @@ import { S, save, day, editDay, score, PRAYERS, quranPages, quranPer, onPeriod, 
 import { vase, waterLine } from './vase.js';
 import { icon, stem, cat } from './icons.js';
 import { empty } from './motifs.js';
+import { still } from './alive.js';
 import { A, tick, bar, head, sheet, on, toast, field, opts } from './ui.js';
 import { TYPES, restReason, inRamadan } from './plan.js';
 import { byId } from './courses.js';
@@ -14,6 +15,7 @@ import { openPaper } from './train-mock.js';
 import { backupNote, libraryFiles } from './train-backup.js';
 import { wordOf, cheer, reached } from './words.js';
 import { quarterNote } from './views-quarter.js';
+import { sunDown } from './sun.js';
 import { homeLibrary } from './lib-views.js';
 import { homeVision } from './vision.js';
 const { esc } = U;
@@ -57,7 +59,7 @@ function reminders(d) {
 }
 export function home() {
   const d = U.today(), D = day(d), s = S.settings, sc = score(d), st = studyOf(d), h = +U.nowTime().slice(0, 2);
-  const greet = h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+  const greet = h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 18 && !sunDown() ? 'Good afternoon' : 'Good evening';
   const rest = restReason(s, S.events, d), tk = tasksOn(d), miss = missed(), up = upcoming(d, 120), ev = eventsOn(d), rem = reminders(d);
   // Status lines are labels: no full stop, and a date never breaks across lines.
   const line = D.min ? 'A gentle day, these few things are enough' : rest ? `${esc(rest)}, no study planned` : d < s.studyStart ? `Your study plan opens <span class="nw">${U.short(s.studyStart)}</span>` : st.planned ? `${U.hm(st.planned)} of study planned${st.done ? `, ${U.hm(st.done)} completed` : ''}` : 'No study planned today';
@@ -72,7 +74,7 @@ export function home() {
   const reading = homeLibrary(d);
   const notes = `<section class="card"><div class="ch"><h2>Journal</h2><button class="lk" ${A('win-new')}>${icon('plus')}Add a victory</button></div>${s.reflect ? field(promptOf(d), `<textarea id="reflect" data-i="reflect" data-p="${d}" style="min-height:76px">${esc(D.reflect)}</textarea>`) + '<div style="height:14px"></div>' : ''}${field('Notes', `<textarea id="notes" data-i="notes" data-p="${d}" placeholder="A thought, a detail, something to remember">${esc(D.notes)}</textarea>`)}</section>`;
   const over = strip(d) + glance(d, sc);
-  return `<section class="hero"><p class="date">${U.fmt(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p><h1>${greet}${s.name ? ',<br>' + esc(s.name) : ''}</h1><i class="bouquet" aria-hidden="true"></i>
+  return `<section class="hero"><i class="sky" aria-hidden="true"><i class="orb"></i></i><p class="date">${U.fmt(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p><h1>${greet}${s.name ? ',<br>' + esc(s.name) : ''}</h1><i class="bouquet" aria-hidden="true"></i>
   <div class="hb ${D.min ? 'min' : ''}"><button class="pct" ${A('score', d)} aria-label="Today ${sc.pct}%. See how it is calculated"><span class="num">${sc.pct}%</span><small>of today</small></button>${minToggle(d)}${stem(sc.pct)}<p>${line}</p></div></section>
   ${!s.welcomed ? `<div class="note"><p><b>Welcome.</b> Import your starter file to add your name and important dates, or begin with an empty planner.</p><span class="row wrap"><button class="btn s" ${A('import')}>Import a file</button><button class="btn o s" ${A('welcome')}>Set up by hand</button></span></div>` : ''}
   <div class="over">${over}</div>
@@ -89,7 +91,7 @@ export const strip = d => { const l = S.settings.exams.filter(e => e.date >= d).
 const GL = [['prayers', 'Prayers', 'spiritual', 'h-prayer', 12, 11.5, .9], ['quran', 'Quran', 'quran', 'h-prayer', 12, 12.4, .92], ['water', 'Water', 'glass', 'h-water', 12, 12.2, 1.02], ['walk', 'Walk', 'walk', 'h-walk', 12.2, 11.9, .98], ['beauty', 'Care', 'care', 'h-care', 12, 12.2, .97]];
 const even = (ic, x, y, k) => icon(ic).replace(/(<svg[^>]*>)(.*)(<\/svg>)/, `$1<g transform="translate(12 12) scale(${k}) translate(${-x} ${-y})">$2</g>$3`);
 const glance = (d, sc) => `<div class="glance" role="group" aria-label="Habits at a glance">${GL.map(([k, l, ic, id, ...fit]) => { const p = sc.parts.find(x => x.k === k), r = p ? p.r : 0, off = k === 'prayers' && onPeriod(d) || k === 'quran' && quranRests(d) || k === 'walk' && day(d).walkRest, full = !off && r >= 1; return `<button ${A('glance', id)} ${off ? 'class="off"' : full ? 'class="full"' : ''} aria-label="${l}, ${off ? 'resting' : Math.round(r * 100) + '%'}"><span><svg viewBox="0 0 50 50" width="50" height="50" aria-hidden="true"><circle cx="25" cy="25" r="22"/>${r && !full ? `<circle cx="25" cy="25" r="22" stroke-dasharray="${(138.2 * r).toFixed(1)} 139"/>` : ''}</svg>${even(ic, ...fit)}</span>${l}</button>`; }).join('')}</div>`;
-on('glance', id => { document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return false; });
+on('glance', id => { document.getElementById(id)?.scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'start' }); return false; });
 // Only the session to do now. The next one appears when it is done.
 function oneSession(d, tk, min) {
   const ses = inRamadan(S.settings, d) ? S.settings.ramadan.sessions : S.settings.sessions, by = {}; tk.forEach(t => (by[t.slot] ??= []).push(t));

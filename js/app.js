@@ -2,8 +2,10 @@ import * as U from './util.js';
 import { S, load, storageOk, onOtherTab } from './store.js';
 import { icon } from './icons.js';
 import { actions, on, toast, A } from './ui.js';
-import { applyLight } from './scene.js';
+import { applyLight, isEvening } from './scene.js';
 import { season } from './motifs.js';
+import { lightNow, sunDown } from './sun.js';
+import * as Al from './alive.js';
 import * as H from './views-home.js';
 import * as St from './views-study.js';
 import * as C from './views-calendar.js';
@@ -31,11 +33,11 @@ function draw() {
   const [v, id] = route(), lib = v === 'library'; if (lib && Lib.holds(id)) return;   // an open book is never redrawn
   const key = v + (id || ''), same = key === last, y = scrollY, f = document.activeElement, fid = same && f?.id, selr = fid && f.selectionStart !== undefined ? (() => { try { return [f.selectionStart, f.selectionEnd]; } catch { return null; } })() : null;
   const fa = same && f?.dataset?.a ? [f.dataset.a, f.dataset.p] : null;
-  applyLight(+U.nowTime().slice(0, 2), S.settings.evening, season(U.today()));
+  applyLight(S.settings.evening, season(U.today()));
   const tr = !lib && id?.startsWith('train-') ? id.slice(6) : ''; if (tr !== 'cards') Tr.leaveCards();
   document.body.classList.toggle('full', id === 'focus' || !!id?.startsWith('read-') || lib && Lib.isReader(id) || !!Tr.full(tr));
   if (!same) { K.resetDay(); Q.leaveAdhkar(); }
-  const m = $('main'); bars = same ? [...m.querySelectorAll('.bar i')].map(x => x.style.width) : []; if (!same) opened2.clear(); m.classList.toggle('enter', !same);
+  const m = $('main'), al = Al.before(m, same), act = pressed; bars = same ? [...m.querySelectorAll('.bar i')].map(x => x.style.width) : []; if (!same) opened2.clear(); m.classList.toggle('enter', !same);
   m.innerHTML = (updated ? `<div class="note"><p><b>New course pages and improvements are ready.</b></p><button class="btn s" ${A('update')}>Update now</button></div>` : '') + (storageOk ? '' : '<div class="note"><p><b>This browser is not saving your data.</b> Private browsing or full storage can cause this. Save a backup in Settings before closing.</p></div>') + (lib ? Lib.page(id) : READ[id] ? READ[id][1]() : id === 'focus' ? Fo.focusPage() : id?.startsWith('read-') ? Fo.readPage(id.slice(5)) : tr ? Tr.page(tr) : v === 'review' && id ? Qu.quarterPage(id.slice(8)) : v === 'vision' && id ? Vi.visionPage(id) : id ? St.coursePage(id) : VIEWS[v][2]());
   document.title = (!lib && READ[id]?.[0] || tr && Tr.title(tr) || v === 'review' && id && Qu.title(id.slice(8)) || v === 'vision' && id && Vi.title(id) || VIEWS[v][0]) + ' · Planner 2027';
   $('side').innerHTML = `<div class="brand">Planner<i>2027</i></div>` + Object.entries(VIEWS).filter(([k]) => k !== 'library' || Lib.isOn() && S.settings.library.nav !== 'off').map(([k, x]) => `<a href="#${k}" ${k === v ? 'aria-current="page"' : ''}>${icon(x[1])}${x[0]}</a>`).join('');
@@ -49,9 +51,10 @@ function draw() {
   const nb = [...m.querySelectorAll('.bar i')]; if (nb.length === bars.length) nb.forEach((x, i) => { const to = x.style.width; if (to !== bars[i]) { x.style.width = bars[i]; x.getBoundingClientRect(); x.style.width = to; } });
   m.querySelectorAll('details.day').forEach(x => { if (opened2.has(x.dataset.k)) x.open = true; x.addEventListener('toggle', () => opened2[x.open ? 'add' : 'delete'](x.dataset.k)); });
   // A small answer to the thing just ticked, once.
-  if (pressed) { const e = [...m.querySelectorAll('[aria-pressed=true]')].find(x => x.dataset.a + ' ' + x.dataset.p === pressed); if (e?.matches('.tick,.sy')) e.classList.add('pop'); pressed = ''; }
+  if (pressed) { const e = [...m.querySelectorAll('[aria-pressed=true]')].find(x => x.dataset.a + ' ' + x.dataset.p === pressed); if (e?.matches('.tick,.sy,.chip,.cupb,.en button,.feel button') && !e.closest('.seg')) e.classList.add('pop'); pressed = ''; }
   if (same) { scrollTo(0, y); const e = fid ? $(fid) : fa ? [...m.querySelectorAll(`[data-a="${fa[0]}"]`)].find(x => x.dataset.p === fa[1]) : null; if (e) { e.focus({ preventScroll: true }); if (selr) try { e.setSelectionRange(...selr); } catch { /* not a text field */ } } } else scrollTo(0, 0);
   last = key; St.afterDraw(); Q.strandDraw(); Fo.afterDraw(); Lib.afterDraw(id, lib); Tr.afterDraw(); if (v === 'vision') Vi.afterDraw(id);
+  Al.after(m, al, { same, v, id, pressed: act, reading: document.body.classList.contains('full') || v === 'study' && !!id && !tr || v === 'vision' && !!id || ['quran', 'adhkar-sabah', 'adhkar-masaa'].includes(id), pct: +m.querySelector('.day-stem')?.dataset.pct || 0 });
 }
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-a]'); if (!b || b.disabled) { if (e.target.closest('dialog a[href^="#"]')) $('dlg').close(); return; }
@@ -66,10 +69,14 @@ document.addEventListener('input', e => { if (LIVE.includes(e.target.dataset?.i)
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input.bare')) e.target.blur(); });
 $('dlg').addEventListener('close', () => setTimeout(draw));
 on('go', h => { location.hash = h; }); 
-on('more', () => { const d = $('dlg'); d.innerHTML = `<h2>More</h2><div class="sym" style="--n:3;margin-top:16px">${['habits', 'care', 'cycle', 'finances', 'review', ...(Lib.shows('more') ? ['library'] : []), 'vision', 'settings'].map(k => `<a class="sy" style="color:inherit;text-decoration:none" href="#${k}">${icon(VIEWS[k][1])}${VIEWS[k][0]}</a>`).join('')}</div><h3 style="margin:20px 0 9px">Evening colours</h3><div class="chips">${[['auto', 'From 19:00'], ['on', 'Always'], ['off', 'Never']].map(([k, l]) => `<button class="chip" aria-pressed="${S.settings.evening === k}" ${A('eve-set', k)}>${l}</button>`).join('')}</div>`; d.onclick = e => { if (e.target === d) d.close(); }; d.showModal(); return false; });
+on('more', () => { const d = $('dlg'); d.innerHTML = `<h2>More</h2><div class="sym" style="--n:3;margin-top:16px">${['habits', 'care', 'cycle', 'finances', 'review', ...(Lib.shows('more') ? ['library'] : []), 'vision', 'settings'].map(k => `<a class="sy" style="color:inherit;text-decoration:none" href="#${k}">${icon(VIEWS[k][1])}${VIEWS[k][0]}</a>`).join('')}</div><h3 style="margin:20px 0 9px">Evening colours</h3><div class="chips">${[['auto', 'After sunset'], ['on', 'Always'], ['off', 'Never']].map(([k, l]) => `<button class="chip" aria-pressed="${S.settings.evening === k}" ${A('eve-set', k)}>${l}</button>`).join('')}</div>`; d.onclick = e => { if (e.target === d) d.close(); }; d.showModal(); return false; });
 addEventListener('hashchange', draw); addEventListener('planner:draw', draw); onOtherTab(draw);
-let seen = U.today() + U.nowTime().slice(0, 2);
-const fresh = () => { const n = U.today() + U.nowTime().slice(0, 2); if (n !== seen && !$('dlg').open && !document.activeElement?.matches('input,textarea,select')) { seen = n; draw(); } };
+const nowKey = () => U.today() + U.nowTime().slice(0, 2) + lightNow() + sunDown();
+let seen = nowKey();
+// The sky moves on every minute without touching the page; the page is drawn again when the hour or the light changes.
+const fresh = () => { const n = nowKey(), dusk = n !== seen && isEvening(S.settings.evening) !== document.documentElement.hasAttribute('data-eve') && !Al.still() && document.visibilityState === 'visible';
+  if (dusk && document.startViewTransition) { document.startViewTransition(() => turn(n)); return; } turn(n); };
+const turn = n => { applyLight(S.settings.evening, season(U.today())); if (n !== seen && !$('dlg').open && !document.activeElement?.matches('input,textarea,select')) { seen = n; draw(); } };
 document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && fresh()); setInterval(fresh, 60000);
 matchMedia('(min-width:861px)').addEventListener('change', draw);
 on('l-on', Lib.turnOn);

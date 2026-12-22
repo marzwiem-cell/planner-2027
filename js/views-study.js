@@ -1,4 +1,5 @@
 import * as U from './util.js';
+import { still } from './alive.js';
 import { S, save, course, tasksOn, day } from './store.js';
 import { icon } from './icons.js';
 import { A, tick, bar, head, sheet, on, toast, field, opts, md, ask } from './ui.js';
@@ -113,7 +114,7 @@ export function coursePage(id) {
 }
 const setC = (id, o) => { S.courses[id] = { ...course(id), ...o }; save(); };
 const find = id => S.tasks.find(t => t.id === id);
-on('jump', id => { const e = document.getElementById(id); e?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return false; });
+on('jump', id => { const e = document.getElementById(id); e?.scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'start' }); return false; });
 on('stab', k => { tab = k; }); on('sfilt', k => { filt = k; }); on('sweek', n => { week = U.addDays(week, +n); });
 on('redistribute', redistribute);
 // Marks one task and brings its course up to date.

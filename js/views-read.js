@@ -1,4 +1,5 @@
 import * as U from './util.js';
+import { still } from './alive.js';
 import { S, save, day, editDay, PRAYERS, quranPages, quranPer } from './store.js';
 import { icon } from './icons.js';
 import { A, on, head, opts, toast } from './ui.js';
@@ -47,7 +48,7 @@ export function adhkarPage(k) {
 }
 const put = (a, f) => { const [k, id] = a.split(','), i = list(k).find(x => x.id === +id), d = U.today(); let full = false;
   editDay(d, D => { const was = said(D, k, i); D.dhikr = { ...D.dhikr, [k]: { ...D.dhikr[k], [id]: f(was, i.n) } }; full = said(D, k, i) >= i.n && was < i.n; if (full && !D.adhkar[k] && five(k, d).every(x => said(D, k, x) >= x.n)) { D.adhkar = { ...D.adhkar, [k]: true }; toast(`${WHEN[k][0]} done`); } });
-  if (full) { const n = list(k)[list(k).indexOf(i) + 1]; if (n) setTimeout(() => document.getElementById('z' + n.id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center' }), 60); } };
+  if (full) { const n = list(k)[list(k).indexOf(i) + 1]; if (n) setTimeout(() => document.getElementById('z' + n.id)?.scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'center' }), 60); } };
 on('say', a => put(a, (c, n) => Math.min(n, c + 1))); on('say-all', a => put(a, (c, n) => n)); on('say-undo', a => put(a, () => 0));
 
 on('adhkar-all', () => { every = !every; setTimeout(() => scrollTo(0, 0)); });

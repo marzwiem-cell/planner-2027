@@ -1,4 +1,5 @@
 // The library's pages.
+import { sunDown } from './sun.js';
 import * as U from './util.js';
 import { S } from './store.js';
 import { icon } from './icons.js';
@@ -31,7 +32,7 @@ export const resume = (b, c = 'btn s') => b.files.length ? `<a class="${c}" href
 const nowCard = b => `<article class="card now"><a href="#library-book-${b.id}" aria-label="${esc(b.title)}">${cover(b)}</a><div><a class="t" href="#library-book-${b.id}" dir="auto">${esc(b.title)}</a><p class="soft sm" dir="auto">${by(b)}</p>${prog(b)}${aimLine(b) ? `<p class="soft sm">${aimLine(b)}</p>` : ''}<div class="row wrap gap8">${resume(b)}${b.files.length ? '' : `<button class="btn o s" ${A('l-session', b.id)}>Record a session</button>`}</div></div></article>`;
 
 function dash() {
-  const s = K.stats(), h = +U.nowTime().slice(0, 2), greet = h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening', recent = l => K.sorted(l, 'added');
+  const s = K.stats(), h = +U.nowTime().slice(0, 2), greet = h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 18 && !sunDown() ? 'Good afternoon' : 'Good evening', recent = l => K.sorted(l, 'added');
   const now = L.books.filter(b => b.status === 'reading').sort((a, b) => (b.touched || b.addedAt) - (a.touched || a.addedAt)), want = recent(L.books.filter(b => b.status === 'want')), fin = K.sorted(L.books.filter(b => b.status === 'finished'), 'finished');
   const fig = [[s.books, 'in my collection'], [s.now, 'being read'], [s.year, L.goals.year ? `of ${L.goals.year} this year` : 'finished this year'], [s.pages.toLocaleString('en-GB'), 'pages read'], ...(s.min >= 1 ? [[U.hm(Math.floor(s.min)), 'of reading']] : [])];
   const quotes = L.notes.filter(n => n.kind === 'quote'), q = quotes[Math.round(Date.parse(U.today()) / 864e5) % quotes.length], goals = goalRows();

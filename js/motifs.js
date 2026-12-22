@@ -13,14 +13,16 @@ const M = {
   library: '<path d="M46 30c-8-6-20-8-34-7v36c14-1 26 1 34 7 8-6 20-8 34-7V23c-14-1-26 1-34 7zM46 30v36"/><path class="f" d="M52 32c7-4 15-5 24-5v28c-9 0-17 1-24 5z"/><path d="M18 32c8 0 15 1 21 4M18 40c8 0 15 1 21 4M18 48c8 0 15 1 21 4"/><path class="g" d="M46 30c0-10 4-18 12-24M50 17c-6 0-9-3-10-8 6 0 9 3 10 8zM54 11c5 1 9-1 11-5-5-2-9-1-11 5z"/>',
   settings: '<path d="M14 24h64M14 40h64M14 56h64"/><circle cx="58" cy="24" r="5" class="f"/><circle cx="58" cy="24" r="5"/><circle cx="30" cy="40" r="5"/><circle cx="46" cy="56" r="5"/>',
 };
-export const motif = k => M[k] ? `<svg class="motif" viewBox="0 0 92 78" aria-hidden="true">${M[k]}</svg>` : '';
+// Every line gets the same length on paper, so the drawing can trace itself when a page opens.
+const pen = s => s.replace(/<(path|circle)(?! class="f")/g, '<$1 pathLength="1"');
+export const motif = k => M[k] ? `<svg class="motif" viewBox="0 0 92 78" aria-hidden="true">${pen(M[k])}</svg>` : '';
 const EMPTY = {
   leaf: '<path class="f" d="M10 36C10 20 20 10 36 10c0 16-10 26-26 26z"/><path d="M10 36C10 20 20 10 36 10c0 16-10 26-26 26zM6 40l18-18"/>',
   page: '<path d="M11 6h17l8 8v26H11zM28 6v8h8M17 22h13M17 28h13M17 34h7"/>',
   cup: '<path class="f" d="M9 22h22v6c0 6-4 10-11 10S9 34 9 28z"/><path d="M9 18h22v10c0 6-4 10-11 10S9 34 9 28zM31 21h3a5 5 0 0 1 0 10h-3.5M15 13c0-3 3-3 3-6M23 13c0-3 3-3 3-6M6 42h28"/>',
 };
 // A blank place, said kindly.
-export const empty = (text, k = 'leaf') => `<div class="empty"><svg viewBox="0 0 46 46" aria-hidden="true">${EMPTY[k]}</svg><p>${text}</p></div>`;
+export const empty = (text, k = 'leaf') => `<div class="empty"><svg viewBox="0 0 46 46" aria-hidden="true">${pen(EMPTY[k])}</svg><p>${text}</p></div>`;
 const rnd = n => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
 
 // One book for each course. It takes its place on the shelf in colour once studied.

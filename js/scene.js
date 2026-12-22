@@ -1,5 +1,6 @@
 // Original artwork for the home screen: lilies, small roses and baby's breath in a glass vase, their shadow in window light.
-// The light follows the hour in Tunis. Drawn from a fixed seed, so it is always the same bouquet.
+// The light follows the real sun. Drawn from a fixed seed, so it is always the same bouquet.
+import { lightNow, paintSky } from './sun.js';
 function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const f1 = n => n.toFixed(1), VX = 372, VY = 246;   // mouth of the vase
 function sprigs(k = 1) {   // k below 1 gathers the sprays closer together
@@ -33,7 +34,6 @@ const LIGHT = {
   golden: { wall: ['#E6CBA8', '#C49A74'], pane: '#FFE7B8', sh: '#7E573A', bud: '#FFF6E6', stem: '#6F6C44', leaf: '#8A8F62', desk: '#D2AA84', po: .92 },
   night: { wall: ['#332A22', '#241E19'], pane: '#6A4C33', sh: '#120C08', bud: '#F3E3C6', stem: '#87865F', leaf: '#6C7455', desk: '#2B1F17', po: .5 },
 };
-export const hourLight = h => h >= 5 && h < 9 ? 'dawn' : h >= 9 && h < 16 ? 'day' : h >= 16 && h < 19 ? 'golden' : 'night';
 export function scene(k) {
   B ??= sprigs(); const L = LIGHT[k], night = k === 'night', warm = night || k === 'golden';
   const blossom = ([x, y, q, a]) => q < 2.1 ? `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(q)}"/>` : `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)}) scale(${f1(q / 2.2)})">${[0, 72, 144, 216, 288].map(d => `<ellipse cx="2" rx="1.9" ry="1.4" transform="rotate(${d})"/>`).join('')}</g>`;
@@ -69,10 +69,10 @@ export function bouquet(s, night) {
   <path d="M350 212Q360 230 370 247M393 205Q382 228 375 247M330 232Q348 238 367 248M417 226Q396 236 377 248" stroke="${stem}" stroke-width="1.2" fill="none"/>${flowers}<path d="${vase}" fill="#fff" fill-opacity="${night ? .08 : .3}" stroke="${night ? '#B9A67E' : '#C9BC9F'}" stroke-width="1"/><path d="M346.500 288C356 291 388 291 397.500 288" stroke="${night ? '#B9A67E' : '#CFC4AA'}" stroke-width=".8" fill="none"/><path d="M356 246.300Q372 250 388 246.300" stroke="#C2A66B" stroke-width="1.3" fill="none"/></svg>`;
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }
-// Evening colours: always, never, or from 19:00 to 05:00.
-export const isEvening = (h, mode) => mode === 'on' || (mode !== 'off' && hourLight(h) === 'night');
-export function applyLight(h, mode, s = 'winter') {
-  const eve = isEvening(h, mode), k = eve ? 'night' : hourLight(h) === 'night' ? 'golden' : hourLight(h), r = document.documentElement;
+// Evening colours: always, never, or with the sun, from dusk to dawn.
+export const isEvening = mode => mode === 'on' || (mode !== 'off' && lightNow() === 'night');
+export function applyLight(mode, s = 'winter') {
+  const eve = isEvening(mode), now = lightNow(), k = eve ? 'night' : now === 'night' ? 'golden' : now, r = document.documentElement; paintSky(eve);
   if (r.dataset.light === k && r.dataset.season === s) return;
   r.dataset.light = k; r.dataset.season = s; r.style.setProperty('--bouquet', bouquet(s, eve)); r.toggleAttribute('data-eve', eve); r.style.setProperty('--scene', scene(k)); r.style.setProperty('--wall', LIGHT[k].wall[0]);
   document.querySelector('meta[name=theme-color]')?.setAttribute('content', eve ? '#241E19' : '#F7F2E8');
