@@ -31,7 +31,7 @@ Côlon gauche occlus et maladie curable : **prothèse ou dérivation, puis colec
 ## Classifications et scores
 - **Complète ou incomplète** : arrêt total ou non des matières et des gaz.
 - **Valvule iléocæcale compétente** : occlusion à anse fermée, risque de **perforation diastatique du cæcum**.
-- **Seuil d'alerte cæcal** : 10 à 12 cm, surtout si la distension est rapide.
+- **Seuil d'alerte cæcal** : 9 à 12 cm, surtout si la distension est rapide [6]. La valvule laisse passer l'air chez 25 à 40 % des patients : l'occlusion est alors moins urgente.
 - **CROSS** : évalue l'alimentation et l'obstruction avant et après prothèse (0 à 4).
 - **TNM** : comme pour toute tumeur colique. L'occlusion est un facteur de mauvais pronostic.
 
@@ -77,17 +77,72 @@ Colostomie latérale, bilan IRM, puis traitement de cancer du rectum.
 - **Contre** : choc, péritonite stercorale, vasopresseurs, immunodépression majeure.
 
 ## Principes opératoires
-1. Installation double abord. Laparotomie médiane dans la majorité des urgences ; cœlioscopie réservée aux équipes expertes et aux patients peu distendus.
-2. Exploration : viabilité du cæcum, tumeur, foie, péritoine. **Décompression prudente**.
-3. **Résection carcinologique** : ligature à l'origine, au moins 12 ganglions, tumeur manipulée le moins possible.
-4. **Un temps à gauche** : vidange manuelle ou lavage peropératoire, équivalents selon la WSES. Anastomose sans tension.
-5. **Hartmann** : fermeture du moignon, repérage, colostomie terminale.
-6. **Colectomie subtotale** : si cæcum déchiré ou ischémique. Prévenir de la diarrhée.
-7. **Colostomie de décompression** : anse transverse ou sigmoïdienne, placée pour ne pas gêner la chirurgie suivante.
-8. **Pièce en anatomopathologie**, avec statut MMR.
+### Temps communs, par laparotomie
+1. Double abord, sonde gastrique, antibioprophylaxie. **Site de stomie marqué avant**, à gauche et à droite.
+2. **Médiane.** Explorer : cæcum, tumeur, foie, péritoine, ovaires, tumeur synchrone.
+3. **Côlon très tendu : le vider d'abord**, à l'aiguille reliée à l'aspiration, pour travailler sans le déchirer.
+4. Choisir : résection et anastomose, Hartmann, colectomie subtotale ou stomie seule.
 
-### Pose de prothèse
-Prothèse métallique non couverte, sous endoscopie et radioscopie, sans dilatation. Contrôle clinique et radiologique à 24 à 48 heures.
+### Côlon gauche : résection et anastomose en un temps, par laparotomie
+1. Ouvrir la gouttière gauche, décoller le mésocôlon. **Repérer l'uretère gauche** et les vaisseaux génitaux.
+2. **Ligature à l'origine** : artère mésentérique inférieure ou colique gauche selon le siège, veine mésentérique inférieure au bord du pancréas.
+3. Abaisser l'angle gauche en ménageant la **rate**.
+4. Couper le côlon en amont et en aval avec marges. **Au moins 12 ganglions.**
+5. **Préparer le côlon d'amont**, l'un ou l'autre :
+    - **vidange manuelle** : pousser les matières vers le bout ouvert ; plus rapide ;
+    - **lavage sur table** : clamper le côlon, raccorder un tuyau d'évacuation par une bourse, passer une sonde jusqu'au cæcum, laver au sérum jusqu'à un liquide clair. Environ 18 minutes dans une série [7].
+6. **Anastomose sans tension**, bien vascularisée. Test d'étanchéité.
+7. Stomie de protection selon le risque.
+8. **Pièce en anatomopathologie, avec statut MMR.**
+
+**Résultats** : dans une série de 171 occlusions opérées ainsi, 5,3 % de fistules, comme sans occlusion, mais 4,1 % de décès contre 0,9 % [7]. Lavage et vidange manuelle : pas de différence nette [6].
+
+### Intervention de Hartmann
+1. Même résection, **avec les mêmes règles carcinologiques**.
+2. Fermer le rectum à l'agrafeuse ou à la main. Repérer le moignon.
+3. **Colostomie terminale** [8] : disque cutané dans la fosse iliaque gauche, à distance des plis et de l'ombilic. Traverser le **muscle droit**. Orifice de deux doigts. Bout bien coloré, sans tension.
+4. Fermer l'abdomen, **puis** ouvrir et suturer la colostomie à la peau au fil résorbable, légèrement saillante.
+- Prévenir le patient : beaucoup de stomies ne sont jamais fermées.
+
+### Colectomie subtotale
+**Pour** : cæcum déchiré ou ischémique, tumeur synchrone.
+1. Libérer tout le côlon, de droite à gauche, avec les deux angles.
+2. Lier les vaisseaux coliques.
+3. **Anastomose iléosigmoïdienne ou iléorectale.** Instable : iléostomie et fermeture du moignon.
+- L'essai SCOTIA n'a pas montré de différence de mortalité avec la résection segmentaire après lavage, mais plus de troubles du transit [6].
+
+### Côlon droit occlus, par laparotomie
+1. Décoller le côlon droit. **Repérer duodénum et uretère droit.**
+2. Lier les vaisseaux iléocoliques et coliques droits à leur origine.
+3. Couper l'iléon à 10 cm de la valvule et le transverse en zone saine.
+4. **Anastomose iléotransverse** latéro-latérale. Iléostomie si choc ou péritonite.
+- Une iléostomie latérale seule ne lève pas l'occlusion quand la valvule est compétente [6].
+
+### Colostomie latérale de décompression
+1. Courte incision sur le site marqué : **sigmoïde gauche** pour le rectum, transverse droit si nécessaire.
+2. Traverser le muscle droit, sortir l'anse en amont de la tumeur, **sans tension ni torsion**.
+3. **Baguette** sous l'anse, gardée 5 à 7 jours [8].
+4. Fermer la paroi autour, puis ouvrir l'anse et la suturer à la peau.
+5. Ne pas gêner la future résection.
+- **Par cœlioscopie** : choisir l'anse sous contrôle de la vue, un trocart passant par le site marqué [9]. La trépine sans exploration expose à une erreur de segment.
+
+### Colectomie gauche cœlioscopique, étape par étape [10]
+**Pas la voie habituelle en urgence** : ventre distendu, côlon fragile. **Elle se conçoit surtout après prothèse ou stomie, côlon vidé.**
+1. Double abord, Trendelenburg, côté droit en bas.
+2. Quatre trocarts : 10 mm fosse iliaque droite, 5 mm hypocondre droit, 5 mm flanc gauche, optique au-dessus de l'ombilic.
+3. Ouvrir la racine du mésocôlon gauche. Couper la **veine mésentérique inférieure** au bord du pancréas.
+4. Décoller **de dedans en dehors**, uretère gauche en arrière.
+5. Couper l'artère colique gauche à son origine ; la mésentérique inférieure pour une tumeur du sigmoïde.
+6. Libérer l'**angle gauche** devant le pancréas, puis la gouttière.
+7. Incision d'environ 6 cm, protecteur, extraire.
+8. Anastomose, vérifier la vascularisation, fermer.
+
+### Prothèse colique
+1. Endoscopie et radioscopie. Opacifier la sténose.
+2. Passer un guide, **sans dilater** [2].
+3. Déployer une prothèse métallique non couverte, à cheval sur la tumeur.
+4. Contrôle clinique et radiographie. Résection à environ 2 semaines [2].
+- Situation favorable : sténose de moins de 4 cm, incomplète, peu angulée [6].
 
 ## Suites postopératoires
 - Correction ionique, surveillance de la reprise du transit, réhabilitation adaptée.
@@ -120,8 +175,13 @@ Prothèse métallique non couverte, sous endoscopie et radioscopie, sans dilatat
 3. ASCRS, cancer du côlon, 2022. [Synthèse](https://guidelinecentral.com/guideline/1329585)
 4. CROSCO-1, 2026. [Surgical Endoscopy](https://iris.unica.it/retrieve/e8dd2745-fb89-4cf0-b161-6b6ffde60b84/s00464-026-12929-9.pdf)
 5. Bajul et al., stomie puis FOLFOX puis colectomie, 2026. [Résumé](https://www.em-consulte.com/article/1795148)
+6. Muldoon, occlusion colique maligne, Clin Colon Rectal Surg, 2021. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC8292007)
+7. Jung et Kim, lavage sur table et anastomose, Ann Coloproctol, 2014. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC4286771)
+8. Stomies intestinales, revue. [PDF](https://am.1spbgmu.ru/images/home/universitet/Struktura/Kafedry/Gospitalnoy_hirurgii_2/literatura_eng/Intestinal_stomas.pdf)
+9. Hellinger et Al Haddad, stomies mini-invasives, 2008. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC2780188)
+10. Oner et al., colectomie gauche cœlioscopique, ALES, 2023. [Texte intégral](https://ales.amegroups.org/article/view/9084/html)
 
-Les seuils de diamètre cæcal, la technique et les consignes après prothèse relèvent de l'enseignement classique.
+**Sans source ouverte à ce jour** : l'ordre des temps par laparotomie, la vidange à l'aiguille, les étapes de la colectomie subtotale, la fermeture du moignon et les consignes après prothèse viennent de l'enseignement classique.
 
 ## Questions d'oral
 ? CAT devant une occlusion sur tumeur du sigmoïde chez un patient stable.

@@ -13,6 +13,7 @@ import { cardsLink } from './train-cards.js';
 import { openPaper } from './train-mock.js';
 import { backupNote, libraryFiles } from './train-backup.js';
 import { wordOf, cheer, reached } from './words.js';
+import { quarterNote } from './views-quarter.js';
 import { homeLibrary } from './lib-views.js';
 const { esc } = U;
 export const eventsOn = d => S.events.filter(e => U.occursOn(e, d)).sort((a, b) => (a.time || '') < (b.time || '') ? -1 : 1);
@@ -68,7 +69,7 @@ export function home() {
   const care = `<section class="card anchor" id="h-care"><div class="ch"><h2>${D.min ? 'Basic care' : 'Care ritual'}</h2><a href="#care">Open</a></div>${beautyCard(d)}</section>`;
   const water = `<section class="card anchor" id="h-water">${waterCard(d)}</section>`, walk = `<section class="card anchor" id="h-walk">${walkCard(d)}</section>`, meals = D.min ? `<section class="card"><div class="ch"><h2>Regular meals</h2></div>${mealsRow(d)}</section>` : '';
   const reading = homeLibrary(d);
-  const notes = `<section class="card"><div class="ch"><h2>Journal</h2></div>${s.reflect ? field(promptOf(d), `<textarea id="reflect" data-i="reflect" data-p="${d}" style="min-height:76px">${esc(D.reflect)}</textarea>`) + '<div style="height:14px"></div>' : ''}${field('Notes', `<textarea id="notes" data-i="notes" data-p="${d}" placeholder="A thought, a detail, something to remember">${esc(D.notes)}</textarea>`)}</section>`;
+  const notes = `<section class="card"><div class="ch"><h2>Journal</h2><button class="lk" ${A('win-new')}>${icon('plus')}Add a victory</button></div>${s.reflect ? field(promptOf(d), `<textarea id="reflect" data-i="reflect" data-p="${d}" style="min-height:76px">${esc(D.reflect)}</textarea>`) + '<div style="height:14px"></div>' : ''}${field('Notes', `<textarea id="notes" data-i="notes" data-p="${d}" placeholder="A thought, a detail, something to remember">${esc(D.notes)}</textarea>`)}</section>`;
   const over = strip(d) + glance(d, sc);
   return `<section class="hero"><p class="date">${U.fmt(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p><h1>${greet}${s.name ? ',<br>' + esc(s.name) : ''}</h1><i class="bouquet" aria-hidden="true"></i>
   <div class="hb ${D.min ? 'min' : ''}"><button class="pct" ${A('score', d)} aria-label="Today ${sc.pct}%. See how it is calculated"><span class="num">${sc.pct}%</span><small>of today</small></button>${minToggle(d)}${stem(sc.pct)}<p>${line}</p></div></section>
@@ -77,7 +78,7 @@ export function home() {
   ${s.kind || homeWord(d) ? `<div class="word"><p>${esc(homeWord(d) || wordOf(d, !!rest))}</p>${homeLink(d)}</div>` : ''}
   ${rem.map(([e, o]) => `<div class="note"><p>${icon('bell')} <b>${esc(e.title)}</b> is ${inDays(U.diff(d, o)).toLowerCase()}, ${U.short(o)}.</p></div>`).join('')}
   ${miss.length ? `<div class="note"><p><b>${U.hm(U.sum(miss.map(t => t.mins)))} of earlier study is still open.</b> The planner can spread it over the coming days, keeping each day at its normal length.</p><span class="row wrap"><button class="btn s" ${A('redistribute')}>Spread it out</button><button class="btn o s" ${A('go', 'train-behind')}>See it first</button></span></div>` : ''}
-  ${openPaper()}${backupNote(d, libraryFiles())}${stillGoing(d)}${wide ? `<div class="g g2"><div class="stack">${study + prayer + care}</div><div class="stack">${top3 + coming + reading + water + walk + meals + notes}</div></div>` : `<div class="stack">${top3 + study + coming + reading + prayer + water + walk + meals + care + notes}</div>`}`;
+  ${openPaper()}${quarterNote(d)}${backupNote(d, libraryFiles())}${stillGoing(d)}${wide ? `<div class="g g2"><div class="stack">${study + prayer + care}</div><div class="stack">${top3 + coming + reading + water + walk + meals + notes}</div></div>` : `<div class="stack">${top3 + study + coming + reading + prayer + water + walk + meals + care + notes}</div>`}`;
 }
 const PROMPTS = ['What went well today?', 'What did I learn?', 'What would I like to improve tomorrow?'];
 export const promptOf = d => PROMPTS[Math.round(Date.parse(d + 'T00:00:00Z') / 864e5) % 3];
