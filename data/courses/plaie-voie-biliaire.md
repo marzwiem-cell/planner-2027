@@ -26,7 +26,7 @@
 - **SAGES** : une revue préparatoire, avec preuves faibles, favorise la réparation tardive, après 6 semaines, pour les plaies majeures. La recommandation définitive était encore annoncée [4].
 
 ## Classifications et scores
-### Strasberg
+### Strasberg [10]
 | Type | Lésion |
 |---|---|
 | **A** | Fuite du moignon cystique ou d'un petit canal du lit vésiculaire |
@@ -35,7 +35,7 @@
 | **D** | Plaie latérale de la voie biliaire principale |
 | **E** | Interruption ou sténose de la voie principale |
 
-### Type E, d'après Bismuth
+### Type E, d'après Bismuth [10]
 | Type | Niveau |
 |---|---|
 | E1 | Plus de 2 cm sous la convergence |
@@ -95,20 +95,54 @@ Bile inattendue, second canal, artère anormalement grosse, canal large qui trav
 3. Appeler un centre expert. Rédiger un schéma et transmettre les images.
 4. Informer honnêtement le patient et la famille.
 
-### Hépaticojéjunostomie en Y
-1. Laparotomie sous-costale droite, libération prudente, repérage de l'artère.
-2. **Abaissement de la plaque hilaire**, exposition du canal gauche (Hepp-Couinaud).
-3. Recoupe jusqu'à une **muqueuse saine et vascularisée**.
-4. Anse jéjunale en Y de 60 à 70 cm environ, transmésocolique.
-5. Anastomose latéro-latérale large, sans tension, muqueuse contre muqueuse, au fil fin résorbable.
-6. Vérifier que **tous les secteurs sont drainés**. Drain au contact ; drain transanastomotique selon habitude.
-7. **Vésicule et tissu cicatriciel adressés en anatomopathologie.**
+### Plaie latérale limitée : réparation sur drain de Kehr
+**Moins de la moitié de la circonférence, bords sains, sans brûlure** [6].
+1. Exposer la plaie sans dénuder la voie biliaire. Cholangiographie.
+2. Introduire un drain de Kehr et suturer au fil fin résorbable, sans tension.
+3. Drain sous-hépatique au contact.
+
+**La moitié de la circonférence ou plus : hépaticojéjunostomie en Y** [6].
+
+### Hépaticojéjunostomie en Y par voie ouverte, pas à pas
+1. **Incision** en J ou bi-sous-costale [7]. Libération prudente des adhérences, évacuation des collections.
+2. **Repérer l'artère hépatique** et ses variantes. Clips et fils de l'intervention initiale servent de guides.
+3. **Abaisser la plaque hilaire** pour exposer la convergence et le canal gauche [7].
+4. **Recouper jusqu'à un canal sain** : la tranche doit saigner. Si elle saigne mal, remonter [5].
+5. **Chercher les petits canaux** : compter les orifices, comparer à la bili-IRM et à la cholangiographie [8]. Réunir deux orifices voisins par 1 ou 2 points 5-0 ou 6-0 [5].
+6. **Agrandir la bouche** : ouvrir le canal hépatique gauche en respectant la paroi postérieure de la convergence, selon **Hepp-Couinaud** [5].
+7. **Fils repères** en avant, à 3 h et à 9 h [5].
+8. **Préparer l'anse** : section du jéjunum à 20 à 30 cm de l'angle de Treitz, montée transmésocolique à droite des vaisseaux coliques moyens, sans tension [5].
+9. **Orifice jéjunal** sur le bord antimésentérique, nettement plus petit que le canal, car il s'élargit [5, 8].
+10. **Plan postérieur**, un seul plan, points séparés de fil résorbable 4-0 à 6-0, prises de 4 à 5 mm espacées de 4 à 5 mm [5].
+11. **Drain transanastomotique** : utilisé par plusieurs équipes, surtout si le canal est fin [5, 8].
+12. **Plan antérieur**, puis test d'étanchéité [5].
+13. **Pied d'anse** à distance de l'anastomose. Longueur variable selon les équipes : 40 à 60 cm ou plus. Fermer les brèches.
+14. Vérifier que **tous les secteurs sont drainés**. Drain au contact.
+15. **Vésicule, tissu cicatriciel et segment biliaire réséqué adressés en anatomopathologie.**
+
+**Résultats de l'équipe d'Athènes**, 412 hépaticojéjunostomies dont environ un quart pour plaie biliaire : fuite 2,1 %, sténose 3,1 % [5].
+
+### Voie cœlioscopique ou robotique
+**Ce n'est pas la voie de référence.** Les séries sont petites, non randomisées, avec un recul court [9]. Elle se discute en centre expert, chez un patient **sans sepsis, sans lésion artérielle, sans adhérences majeures**.
+
+Technique robotique publiée en 2026 [9] :
+1. Drain biliaire percutané posé avant, puis attente d'au moins 6 semaines.
+2. Quatre trocarts sus-ombilicaux alignés, proclive marqué.
+3. Aspiration des collections, libération des adhérences, exposition du canal hépatique commun.
+4. Repérage de l'artère hépatique et de la veine porte ; cholangiographie au vert d'indocyanine.
+5. Ouverture longitudinale du canal, passage du drain percutané pour laver le hile et les deux canaux.
+6. Recoupe en tissu sain.
+7. Anse en Y préparée à environ 40 cm de l'angle de Treitz, montée transmésocolique.
+8. Hépaticojéjunostomie au surjet 4-0 résorbable ; le drain percutané traverse l'anastomose.
+9. Test d'étanchéité, drain.
+
+En cœlioscopie, les principes sont les mêmes. Je n'ai pas trouvé de description complète, étape par étape, propre à la plaie biliaire ; l'anastomose cœlioscopique est décrite dans le cours Dilatation kystique du cholédoque.
 
 ## Suites postopératoires
 - Surveillance : température, douleur, drain, bilirubine, CRP.
 - Alimentation précoce si suites simples, HBPM, antibiotiques selon contamination.
 - Sortie avec consignes : fièvre, ictère, frissons, selles décolorées.
-- Consultation à 1 mois, puis bilan hépatique régulier. **Suivi prolongé, au moins 5 à 10 ans**, car les sténoses peuvent être tardives.
+- Consultation à 1 mois, puis **bilan de cholestase tous les 6 mois pendant 3 à 5 ans** [10]. La sténose apparaît en médiane entre 11 et 30 mois [10]. Au-delà, consulter à la moindre fièvre ou cholestase : des sténoses plus tardives existent.
 - Soutien psychologique et traçabilité médico-légale.
 
 ## Complications
@@ -133,8 +167,14 @@ Bile inattendue, second canal, artère anormalement grosse, canal large qui trav
 2. Calu et al., méta-analyse, 2025. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC12734171/)
 3. Moment optimal de la réparation, méta-analyse. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC10911473/)
 4. SAGES, revue des plaies majeures. [SAGES](https://www.sages.org/publications/guidelines/sr-and-ma-of-surgical-management-of-major-bdi-following-cholecystectomy/)
+5. Moris et al., technique de l'hépaticojéjunostomie, 412 patients, 2016. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC4846744)
+6. The Operative Review of Surgery, plaies biliaires. [Texte](https://operativereview.com/biliary-injury/)
+7. Zhang et al., réparation par hépaticojéjunostomie, 2019. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC6873689)
+8. Hirano et al., technique de l'hépaticojéjunostomie, 2012. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC3311849)
+9. Imtiaz et Sheikh, réparation robotique, revue, 2026. [Ann Laparosc Endosc Surg](https://ales.amegroups.org/article/view/11166/html)
+10. Schreuder et al., conséquences à long terme des plaies biliaires, 2019. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC7026941)
 
-Les classifications, la technique et le rythme de suivi relèvent de l'enseignement classique.
+Restent sans source ouverte : la conduite selon le type B, C ou D dans le tableau, et l'attitude devant l'atrophie du foie droit.
 
 ## Questions d'oral
 ? Vous découvrez une section complète de la voie biliaire pendant une cholécystectomie. Que faites-vous ?

@@ -130,7 +130,7 @@ Vacuité obtenue par cette seule voie : jusqu'à 71 % des cas [6]. Échec habitu
 - **Cholédocoduodénostomie latéro-latérale** : cholédochotomie transversale, duodénotomie au bord supérieur de D1, deux hémi-surjets ou points séparés 4-0 résorbables [8].
 - **Cholédocoduodénostomie termino-latérale** : section complète de la VBP, fermeture du bout distal, anastomose du bout proximal à la duodénotomie [8].
 - **Cholédocojéjunostomie termino-latérale sur anse en Y** : fermeture du bout distal, anse montée à travers le mésocôlon, pied d'anse à 40 à 60 cm de l'anastomose [8].
-- La cœlioscopie est possible pour ces anastomoses, mais réservée aux équipes qui suturent couramment par cette voie : je n'ai pas trouvé de recommandation qui l'impose.
+- Par cœlioscopie : possible, avec la même anse en Y (technique dans le cours Dilatation kystique du cholédoque). Aucune recommandation trouvée ne l'impose.
 
 **Résultats tunisiens, 137 empierrements à ciel ouvert** : morbidité immédiate 5 % après anastomose et 17 % après Kehr ; calcul résiduel 1,2 % et 18,5 % ; mortalité 8,4 % et 3,7 %, différence non significative [8].
 
