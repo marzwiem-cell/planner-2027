@@ -35,9 +35,10 @@
 | Iléo-sigmoïdien | Double anse fermée, évolution rapide | Chirurgie urgente |
 
 ### Formes cæcales
-- **Axiale** : rotation autour de l'axe du côlon.
-- **En boucle** : cæcum et iléon tournés, souvent déplacés vers le quadrant supérieur gauche.
-- **Bascule** : cæcum replié vers l'avant, avec moins de torsion du méso.
+- **Type 1, axial** : rotation autour de l'axe du côlon, cæcum resté à droite.
+- **Type 2, en boucle** : cæcum et iléon tournés, souvent dans le quadrant supérieur gauche.
+- **Type 3, bascule** : cæcum replié vers le haut, sans torsion du méso.
+- Types 1 et 2 : environ 80 %. Bascule : environ 20 % [3].
 
 ### Gravité
 Séparer **volvulus viable**, **ischémie**, **perforation** et **choc**. Âge supérieur à 60 ans, choc à l'arrivée et antécédent de volvulus sont associés à la mortalité dans les données citées par la WSES.
@@ -84,31 +85,79 @@ Différentiels : cancer occlusif, pseudo-obstruction, mégacôlon toxique, occlu
 - **À éviter** : choc, vasopresseurs, péritonite stercorale, dénutrition grave, immunosuppression majeure.
 
 ### Pexie ou cæcostomie
-Seulement si résection impossible. Risque de récidive, fuite et nécrose méconnue.
+Seulement si résection impossible. Efficacité plus variable que la résection [4].
 
 ## Principes opératoires
-### Détorsion endoscopique
-1. Coloscope souple, insufflation minimale, CO₂ de préférence.
-2. Passer doucement le point de torsion, souvent vers 15 à 25 cm de la marge anale.
-3. Aspirer et vérifier toute la muqueuse atteinte.
-4. Laisser un **tube rectal** au-delà du point de torsion, souvent 24 à 72 heures.
-5. Radiographie et réexamen.
+### Détorsion endoscopique du sigmoïde
+1. Patient stable, sans signe de nécrose. Coloscope souple, peu d'insufflation, CO₂ de préférence.
+2. Franchir doucement la torsion, aspirer.
+3. **Vérifier la muqueuse de la zone tordue et de toute l'anse.** Noire : arrêt et bloc.
+4. Laisser un **tube rectal 1 à 3 jours** [4].
+5. Réexamen, radiographie. Chirurgie pendant le même séjour.
+- **Jamais de tube à l'aveugle** : il ne montre pas la nécrose et peut perforer [5].
 
-### Sigmoïdectomie
-1. Médiane ou cœlioscopie si stable et distension limitée.
-2. Inspecter tout le côlon et l'iléon.
-3. **Côlon nécrosé : ne pas détordre avant contrôle du méso**, pour limiter la libération de toxines.
-4. Résection large de l'anse redondante jusqu'au tissu bien vascularisé.
-5. Marge distale au haut rectum quand la boucle le nécessite.
-6. **Anastomose colorectale** ou **Hartmann** selon l'état du patient.
-7. Colectomie subtotale si mégacôlon associé.
+### Sigmoïdectomie par laparotomie, étape par étape
+1. Décubitus dorsal ou double abord. **Médiane** en urgence.
+2. Explorer : couleur du sigmoïde, perforation, grêle, reste du côlon. Mégacôlon : colectomie subtotale.
+3. **Anse viable** : ponction ou tube rectal pour la vider, puis détordre.
+4. **Anse nécrosée : ne pas détordre**, la manipuler le moins possible [4]. Lier d'abord le pied du méso.
+5. Couper le méso **à 3 ou 4 cm du côlon**. On garde l'arcade marginale et on évite l'**uretère gauche** et le pédicule génital. Ni curage ni ligature à l'origine [5].
+6. Retirer **toute la boucle en excès et son pied**. Nécrose : 5 à 10 cm de côlon sain de chaque côté [6].
+7. Vérifier que le côlon descend **sans traction**. Décrocher l'angle gauche est rarement utile [5].
+8. **Choisir la fin de l'opération.**
 
-### Colectomie droite
-1. Détorsion si l'intestin est viable et contrôle vasculaire.
-2. Résection de l'iléon terminal au côlon ascendant ou transverse selon viabilité.
-3. Anastomose iléocolique, ou iléostomie avec fistule muqueuse si mauvaises conditions.
+| Conditions | Geste |
+|---|---|
+| Stable, bouts vascularisés, pas de souillure, pas de tension | **Anastomose colorectale**, manuelle ou mécanique |
+| Choc, péritonite, bouts douteux | **Hartmann** |
+| Alternative au Hartmann | **Bouilly-Volkmann** : les deux bouts en canon de fusil dans la fosse iliaque gauche, rétablissement par voie locale [5] |
 
-**Pièce en anatomopathologie**, surtout pour exclure une tumeur associée.
+9. **Hartmann** : fermer le moignon rectal à l'agrafeuse ou en deux plans, le repérer. **Colostomie terminale** à travers le muscle droit, orifice de deux doigts, bout vascularisé et sans tension, suturée à la peau [7].
+10. Lavage si souillure, fermeture. **Pièce en anatomopathologie.**
+
+**Pronostic** : décès d'environ 25 % si côlon nécrosé ou perforé, 1 à 9 % s'il est sain [5]. Sur sigmoïde nécrosé, une méta-analyse de 724 patients ne montre pas de différence de mortalité entre anastomose et Hartmann, dans des études surtout non randomisées [6].
+
+### Mini-incision iliaque gauche, après détorsion réussie [8]
+**Volvulus non compliqué seulement.** Anesthésie péridurale souvent suffisante.
+1. Incision oblique de **5 à 7 cm** entre l'épine iliaque et l'ombilic.
+2. Ouvrir la paroi, **extérioriser toute la boucle**.
+3. Couper le méso en travers de la boucle.
+4. Anastomose **latéro-latérale à l'agrafeuse**, fermer l'orifice par une seconde agrafe, renforcer.
+5. Réintégrer, fermer.
+
+**Résultats à Dakar** : 53 patients, aucun décès, une fistule, une sténose, aucune récidive en 31 mois.
+
+### Sigmoïdectomie cœlioscopique, étape par étape [9]
+**En programmé, après détorsion.** Le côlon distendu gêne la vue en urgence.
+1. Double abord, Trendelenburg, pression de 12 mmHg.
+2. Optique sous l'ombilic, trocarts dans les quatre quadrants.
+3. Dissection **de dedans en dehors**, repérer l'uretère gauche.
+4. Lier les vaisseaux du sigmoïde.
+5. **Couper le haut rectum à l'agrafeuse.**
+6. Extraire le sigmoïde par l'ombilic ou le flanc gauche agrandi, le réséquer, placer l'enclume.
+7. **Anastomose circulaire** par voie anale. Tester l'étanchéité.
+
+**Résultats** : 19 cœlioscopies contre 55 laparotomies, 10,5 contre 32,7 % de complications, différence non significative.
+
+### Volvulus du cæcum : colectomie droite
+**Par laparotomie**
+1. Médiane. Vider le cæcum tendu à l'aiguille. Nécrose : ne pas détordre.
+2. Couper le péritoine le long du bord droit du côlon. **Repérer duodénum et uretère droit.**
+3. Lier les vaisseaux iléocoliques et coliques droits, loin des vaisseaux mésentériques supérieurs.
+4. Couper l'iléon à environ 10 cm de la valvule, puis le transverse droit, bien vascularisé.
+5. **Anastomose iléocolique latéro-latérale.** Choc ou péritonite : iléostomie.
+6. Fermeture. **Pièce en anatomopathologie.**
+
+**Par cœlioscopie** [10, 11]
+1. Optique en ouvert au-dessus ou au niveau de l'ombilic, deux à quatre trocarts de 5 mm.
+2. Cæcum très tendu : **le ponctionner à l'aiguille fine reliée à l'aspiration**, puis détordre s'il est viable.
+3. Soulever le pédicule iléocolique, ouvrir le péritoine dessous. Décoller le mésocôlon devant le duodénum.
+4. Libérer l'angle droit puis la gouttière.
+5. Agrandir l'incision ombilicale à environ 8 cm, sortir le côlon, réséquer et anastomoser au dehors.
+6. Réintégrer sans torsion, fermer.
+
+### Cæcopexie
+**Option faible** : intestin viable et patient fragile [4]. Fixer la bandelette latérale du cæcum à la gouttière droite par **2 ou 3 points**. Technique décrite par cœlioscopie pour le cæcum mobile, à trois trocarts, avec appendicectomie [12].
 
 ## Suites postopératoires
 - Hémodynamique, ionogramme, douleur, transit, stomie et plaie.
@@ -139,8 +188,18 @@ Seulement si résection impossible. Risque de récidive, fuite et nécrose méco
 ## Références
 1. WSES 2023, volvulus du sigmoïde. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC10186802)
 2. Volvulus du cæcum, série de 36 cas et rappel de l'ASCRS, 2022. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC8744366)
+3. Volvulus du cæcum, StatPearls. [Page](https://www.statpearls.com/point-of-care/19088)
+4. ASCRS 2021, volvulus du côlon et pseudo-obstruction. [Texte intégral](https://sites.duke.edu/gifellowship/files/2021/07/Clinical-Practice-Guidelines-for-Colon-Volvulus-and-Acute-Colonic-Pseudo-Obstruction.pdf)
+5. Volvulus du sigmoïde en milieu tropical, Médecine Tropicale, 2009. [PDF](https://www.jle.com/fr/MedSanteTrop/2009/69.1/051-055%20Prise%20en%20charge%20actuelle%20du%20volvilus%20du%20sigmo%C3%AFde%20en%20milieu%20tropical%20%28Schwartz%29.pdf)
+6. Awedew et al., anastomose ou Hartmann sur sigmoïde nécrosé, méta-analyse, 2023. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC11111268)
+7. Stomies intestinales, revue. [PDF](https://am.1spbgmu.ru/images/home/universitet/Struktura/Kafedry/Gospitalnoy_hirurgii_2/literatura_eng/Intestinal_stomas.pdf)
+8. Dieme et al., voie iliaque gauche à Dakar, Pan Afr Med J, 2024. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC11795124/)
+9. Lee et al., étude multicentrique, Ann Coloproctol, 2020. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC7837394)
+10. Laparoscopic Right Colectomy, Open Manual of Surgery, Vanderbilt. [PDF](https://www.vumc.org/global-surgical-atlas/sites/default/files/public_files/PDF/Laparoscopic-Right-Colectomy.pdf)
+11. Kelly et al., volvulus du cæcum par cœlioscopie, World J Emerg Surg, 2008. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC2244600/)
+12. Gomes et al., cæcum mobile, JSLS, 2016. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC5080399)
 
-Les types cæcaux, la durée du tube et les étapes techniques relèvent de l'enseignement classique.
+**Sans source ouverte à ce jour** : la ligature première du méso nécrosé, la fermeture et le repérage du moignon rectal, l'abord ouvert du volvulus du cæcum, adapté ici de la version cœlioscopique, et une partie des complications viennent de l'enseignement classique.
 
 ## Questions d'oral
 ? Traitement d'un volvulus du sigmoïde sans gravité ?

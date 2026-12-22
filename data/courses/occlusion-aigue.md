@@ -75,7 +75,7 @@ Aucune édition plus récente de ces recommandations n'a été trouvée au 22 d�
 | Carcinose | Décision multidisciplinaire : médicaments, endoscopie, chirurgie sélective |
 
 ### Contraste hydrosoluble en pratique
-Après vidange de l'estomac, environ 100 ml par la sonde, clampage, puis cliché. Risque d'inhalation et de déshydratation : corriger avant, surveiller.
+Au moins 2 heures d'aspiration gastrique, puis **100 ml non dilués** par la sonde, clampage. Clichés à 8 et 24 heures. Produit dans le côlon : résolution attendue dans 98 % des cas selon un protocole universitaire [5]. Risque d'inhalation et de déshydratation : corriger avant, surveiller.
 
 ## Indications et contre-indications
 ### Traitement non opératoire
@@ -87,19 +87,55 @@ Contre-indiqué si péritonite, choc, ischémie, anse fermée, hernie étranglé
 - Conversion précoce si visibilité insuffisante ou plaie.
 
 ## Principes opératoires
-1. Induction en séquence rapide, estomac vidé. Antibioprophylaxie ou traitement.
-2. **Médiane**, ouverture à distance d'une ancienne cicatrice si possible.
-3. Repérer la jonction grêle plat-grêle dilaté. **Partir du grêle plat** quand c'est plus sûr.
-4. Section de la bride ou levée de l'obstacle. Éviter une adhésiolyse complète inutile.
-5. Détordre le volvulus si l'intestin est viable. S'il est nécrosé, réséquer en limitant la reperfusion.
-6. **Viabilité** : couleur, péristaltisme, pouls mésentériques, saignement. Sérum chaud, oxygène, attendre 10 à 15 minutes ; indocyanine si disponible.
-7. Résection en zone saine. **Anastomose** si stable et bien vascularisé ; sinon stomie ou agrafage temporaire et second look.
-8. Dérouler tout le grêle, rechercher une seconde lésion et une plaie.
-9. Hernie : ouvrir le sac et contrôler son contenu avant réintégration.
-10. Fermeture soignée. Laparostomie si fermeture impossible ou second look.
-11. **Toute résection ou lésion suspecte part en anatomopathologie.**
+**Pour les deux voies** : estomac vidé, induction en séquence rapide, antibioprophylaxie, sonde urinaire. Lever l'obstacle, juger l'intestin, réséquer s'il le faut, tout vérifier.
 
-Des produits antiadhérentiels ont réduit certaines récidives : pour l'icodextrine, 2,19 % contre 11,11 % après laparotomie dans un essai [1].
+### Par laparotomie, étape par étape
+**Voie de référence** si strangulation, péritonite ou échec médical chez un patient peu favorable à la cœlioscopie [6].
+1. **Médiane.** Entrer sous contrôle de la vue, **au-dessus ou au-dessous de l'ancienne cicatrice**.
+2. Décoller les anses de la paroi aux **ciseaux**, peu de bistouri électrique, pour éviter une brûlure du grêle [7].
+3. Aspirer et prélever le liquide. Trouble, noir ou fécaloïde : chercher la nécrose.
+4. Trouver le cæcum, puis **remonter le grêle plat jusqu'à la jonction** avec le grêle dilaté.
+5. **Couper la bride.** Libérer les adhérences qui bloquent, pas toutes [6].
+6. Volvulus : détordre si l'anse est viable. **Hernie étranglée** : contrôler l'anse avant de la réintégrer, puis réparer.
+7. **Juger la viabilité** : couleur, péristaltisme, pouls du méso, saignement. Compresses chaudes et attente de quelques minutes.
+8. **Vert d'indocyanine** si disponible : dans une série de 93 opérations pour ischémie, il a changé la conduite dans 29 % des cas [8].
+9. **Dérouler tout le grêle, du Treitz à la valvule**, à la recherche d'une autre bride ou d'une plaie.
+10. Plaie nette de moins de la moitié de la circonférence : suture. Sinon : résection courte [7].
+11. Vider le grêle vers l'estomac si besoin pour fermer.
+12. Fermeture. Abdomen ouvert et **second look à 24 ou 48 heures** si viabilité douteuse ou patient instable.
+
+### Résection du grêle et anastomose [9, 10]
+1. Extérioriser l'anse, protéger le champ.
+2. Couper **en zone saine**. Cause bénigne : résection courte, au ras de l'intestin. Tumeur : marge de 5 à 10 cm et méso en coin.
+3. Lier le méso, clamps doux, section.
+4. **Anastomose manuelle**, en un ou deux plans :
+    - fils repères au bord mésentérique et au bord libre, sans torsion ;
+    - plan postérieur, puis antérieur, au fil résorbable ;
+    - points séromusculaires tous les 3 à 5 mm.
+5. **Anastomose mécanique** : latéro-latérale, agrafeuse de 60 mm, fermeture de l'orifice, renfort des angles.
+6. Intestin épais et œdématié : la suture manuelle peut être préférée.
+7. **Fermer la brèche du méso.**
+8. **Choc, péritonite, vasopresseurs** : pas d'anastomose. Stomie, ou agrafage et second look.
+9. **Pièce en anatomopathologie.**
+
+### Par cœlioscopie, étape par étape [6, 11, 12]
+**Pour qui** : stable, sans péritonite, **bride unique probable** au scanner, zone de transition nette. Grêle de plus de 4 cm : plus de conversions, 55 contre 32 % [6].
+1. Décubitus dorsal, bras le long du corps, patient bien fixé, sonde gastrique et urinaire.
+2. **Premier trocart à distance des cicatrices** : flanc gauche en ouvert, ou point de Palmer sous contrôle de la vue. **Pas d'aiguille à l'aveugle près d'une cicatrice.**
+3. Pas assez de place pour voir : **convertir tout de suite**.
+4. Deux trocarts de 5 mm à gauche, en triangle vers la fosse iliaque droite.
+5. Trendelenburg, côté droit relevé.
+6. **Repérer le cæcum et la valvule.** Remonter le grêle plat vers l'obstacle.
+7. **Saisir le méso, pas la paroi du grêle.** Pinces atraumatiques.
+8. Isoler la bride, la couper aux **ciseaux froids**, sans énergie au contact.
+9. Libérer seulement ce qui mène à l'obstacle.
+10. Vérifier l'anse, puis le grêle jusqu'au jéjunum : couleur, plaie, hémostase.
+11. **Convertir** : plaie transfixiante, adhérences denses, nécrose, cause non trouvée. Une résection peut se faire par une courte incision.
+
+**Résultats** : dans une série de 83 patients, 4,8 % de plaies transfixiantes, le plus souvent converties [12].
+
+### Prévention des adhérences
+Gestes doux, gants sans amidon. Pour l'icodextrine, récidive de 2,19 % contre 11,11 % après laparotomie dans un essai [1].
 
 ## Suites postopératoires
 - Surveillance de la douleur, diurèse, ionogramme, aspiration et reprise du transit.
@@ -132,8 +168,16 @@ Des produits antiadhérentiels ont réduit certaines récidives : pour l'icodext
 2. Cohorte internationale, British Journal of Surgery, 2025. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC12005947/)
 3. LASSO, résultats à 5 ans. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC12917750/)
 4. Occlusion sur adhérences, revue 2020. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC7642618)
+5. Protocole de l'Université du Texas, Houston. [Page](https://med.uth.edu/surgery/small-bowel-obstruction/)
+6. WSES, Bologne 2013, détails techniques. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC4124851)
+7. Davies et al., adhésiolyse cœlioscopique ou ouverte, Am Surg, 2014. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC4699180)
+8. Joosten et al., fluorescence et viabilité, Surg Endosc, 2022. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC9485089)
+9. Résection du grêle, StatPearls. [Page](https://www.statpearls.com/point-of-care/29151)
+10. Intestinal Anastomosis, Open Manual of Surgery, Vanderbilt. [PDF](https://www.vumc.org/global-surgical-atlas/sites/default/files/public_files/PDF/Intestinal%20anastomosis.pdf)
+11. Adhésiolyse cœlioscopique ou ouverte, J Minim Access Surg, 2023. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC10695316/)
+12. Cœlioscopie dans l'occlusion, pas pour tous, Updates in Surgery, 2018. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC6244716)
 
-La comparaison grêle-côlon, la dose pratique de contraste et les étapes opératoires relèvent de l'enseignement classique.
+**Sans source ouverte à ce jour** : la comparaison clinique grêle-côlon, les signes cliniques de viabilité et les compresses chaudes, la vidange rétrograde, le délai du second look et la conduite devant la hernie viennent de l'enseignement classique.
 
 ## Questions d'oral
 ? Quels signes imposent une chirurgie immédiate ?
