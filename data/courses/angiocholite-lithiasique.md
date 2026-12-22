@@ -18,6 +18,7 @@
 | Légère | Programmé |
 
 - **Durée antibiotique selon TG18** : 4 à 7 jours après drainage efficace [3].
+- **Durée selon la SPILF, rappel de décembre 2025** : **3 jours après le drainage** [10].
 - **Cholécystectomie dans les 2 semaines après la CPRE** [2].
 
 ### Ce qui est nouveau
@@ -45,7 +46,7 @@
 | **I, légère** | Aucun critère de grade II ou III |
 
 ### Signes historiques
-- **Triade de Charcot** : douleur, fièvre, ictère, classiquement dans cet ordre. Spécifique mais peu sensible.
+- **Triade de Charcot** : douleur, fièvre, ictère, classiquement dans cet ordre. Très spécifique mais peu sensible : spécificité 99 %, sensibilité 46 % dans une cohorte de 2021 [8]. **Son absence n'élimine rien.**
 - **Pentade de Reynolds** : triade, choc et confusion.
 
 ## Stratégie diagnostique
@@ -65,8 +66,8 @@ Différentiels : cholécystite, abcès du foie, pancréatite, hépatite aiguë, 
 
 ### Antibiothérapie
 - Cibles : *E. coli*, *Klebsiella*, autres entérobactéries ; entérocoque et anaérobies selon le terrain.
-- **Forme communautaire non grave** : céphalosporine de 3e génération, avec métronidazole si anastomose bilio-digestive ou choix du service ; ou amoxicilline-acide clavulanique selon la résistance locale.
-- **Forme grave ou liée aux soins** : pipéracilline-tazobactam ou carbapénème selon le risque de bactérie résistante, avec couverture de l'entérocoque si nécessaire.
+- **Forme communautaire non grave** : céfotaxime ou ceftriaxone avec métronidazole, ou amoxicilline-acide clavulanique avec gentamicine. Schémas des RFE françaises sur les infections intra-abdominales, qui excluent les infections biliaires de leur champ : ils sont donc **transposés**, à valider avec le protocole local [9]. Pour TG18, la couverture des anaérobies vise surtout les patients porteurs d'une anastomose bilio-digestive [3].
+- **Forme grave ou liée aux soins** : spectre large couvrant *Pseudomonas* et entérocoque, puis désescalade sur l'antibiogramme [3]. Exemple français : pipéracilline-tazobactam, avec ou sans gentamicine ; carbapénèmes déconseillés en première intention [9].
 - Réévaluer à 48 à 72 heures avec les cultures. Adapter à la fonction rénale.
 - **Durée usuelle : 4 à 7 jours après drainage.** Plus longue si drainage incomplet, abcès, bactériémie à cocci à Gram positif ou immunodépression.
 
@@ -91,20 +92,46 @@ Différentiels : cholécystite, abcès du foie, pancréatite, hépatite aiguë, 
 - **À éviter en phase septique** : exploration chirurgicale longue de la VBP.
 
 ## Principes opératoires
+**Dans l'angiocholite, l'urgence est le drainage, pas la chirurgie.** Dans la forme grave, le drainage est endoscopique ou transhépatique percutané en urgence [13]. La chirurgie du cholédoque s'adresse aux échecs de ces voies et, à froid ou dans les formes non graves, au traitement du calcul.
+
 ### CPRE
-1. Patient réanimé, voies aériennes protégées si besoin. Cathétérisme, **aspiration de bile** avant opacification.
+1. Patient réanimé, voies aériennes protégées si besoin. Cathétérisme de la papille, **aspiration de bile** avant opacification.
 2. Injection limitée de contraste, pour éviter l'hyperpression et la bactériémie.
-3. Drainage par prothèse ou sphinctérotomie avec extraction selon l'état.
-4. Bile en bactériologie.
+3. Drainage par prothèse, ou sphinctérotomie avec extraction, selon l'état du patient [2].
+4. Bile en bactériologie [1].
 
-### Chirurgie de sauvetage
-1. Laparotomie sous-costale droite ou médiane, geste rapide.
-2. **Cholédochotomie longitudinale supraduodénale**, évacuation du pus et des calculs accessibles.
-3. **Drain de Kehr**, drain sous-hépatique. Ne pas s'acharner sur la vacuité.
-4. Cholécystectomie si simple ; sinon cholécystostomie ou geste différé.
+### Exploration de la voie biliaire principale par voie ouverte
+**Quand ?** Échec ou absence d'accès endoscopique et percutané, calcul découvert pendant une laparotomie, échec de la voie cœlioscopique [11].
 
-### Second temps
-Cholécystectomie cœlioscopique avec cholangiographie. **Vésicule adressée en anatomopathologie.**
+1. **Laparotomie** sous-costale droite ou médiane. Évaluer foie, vésicule et pédicule [12].
+2. **Cholécystectomie** si la vésicule est en place, puis **cholangiographie transcystique** [12]. Patient instable : aller droit au drainage du cholédoque.
+3. **Décollement duodéno-pancréatique (manœuvre de Kocher)** : il aide à mobiliser les calculs [12].
+4. Repérer la face antérieure du cholédoque supraduodénal. En cas de doute, ponction à l'aiguille de 25 G : elle ramène de la bile [14].
+5. **Deux fils de traction** de part et d'autre de l'incision prévue [11].
+6. **Cholédochotomie longitudinale**, au-dessus du duodénum, à la mesure du plus gros calcul. Ne pas disséquer les bords : la vascularisation court à 3 h et 9 h [14]. **Prélèvement de bile.**
+7. **Extraction** : expression manuelle d'abord, puis lavage, pince de Desjardins, sonde à ballonnet (Fogarty), panier sous cholédochoscope [11]. **Compter les calculs** [12].
+8. **Vérifier la vacuité** par cholédochoscopie [12] et cholangiographie. Patient en choc : drainer et s'arrêter, le calcul résiduel sera traité plus tard.
+9. **Drain de Kehr de 12 à 18 Fr**, suture du cholédoque autour du drain, points séparés résorbables 4-0 [12].
+10. Extérioriser le Kehr sans tension et le relier à un sac [12]. Drain sous-hépatique.
+
+### Exploration cœlioscopique
+**Pas dans le choc.** Les séries favorables n'ont inclus que des angiocholites **non graves** [13, 15].
+
+1. Quatre trocarts, comme pour une cholécystectomie [15].
+2. Cholangiographie, puis cholédochotomie longitudinale de 10 à 15 mm [15].
+3. Extraction sous cholédochoscope, contrôle de la vacuité [15].
+4. **Fermeture primaire** au fil résorbable 4-0 seulement si les cinq critères sont réunis : pas de calcul intrahépatique, voie biliaire de plus de 8 mm, pas d'œdème pariétal sévère, papille normale sans calcul résiduel, pas d'hémobilie. **Sinon, drain de Kehr** [15].
+5. Cholécystectomie, drain sous-hépatique.
+
+Résultats de cette série de 255 patients : fuite biliaire 2,6 % après fermeture primaire et 4,8 % avec Kehr, sans décès [15].
+
+### Gestion du drain de Kehr
+- Drain **ouvert** au début. Cholangiographie par le drain : à J7 dans la série tunisienne [12], entre 24 et 48 heures puis à J10 à J14 pour d'autres [11, 14].
+- Image normale : clampage, puis ablation. Le délai varie beaucoup : avant la sortie si le contrôle de J7 est normal [12], J10 à J14 [14], ou environ 6 semaines après cœlioscopie [15]. **Suivre le protocole du service.**
+- Calcul résiduel : laisser ouvert, CPRE ou extraction par le trajet du drain [11, 14].
+
+### Second temps après CPRE
+Cholécystectomie cœlioscopique avec cholangiographie (technique pas à pas dans le cours Cholécystite aiguë). **Vésicule adressée en anatomopathologie.**
 
 ## Suites postopératoires
 - Surveiller température, conscience, diurèse, lactates, bilirubine, hémostase et débit du drain.
@@ -138,8 +165,15 @@ Cholécystectomie cœlioscopique avec cholangiographie. **Vésicule adressée en
 5. Support de cours OHSU, septembre 2026, critères TG18 et essai de Jagtap. [Diapositives](https://www.ohsu.edu/sites/default/files/2026-09/hm26-fri-9-jonica.pdf)
 6. Revue JAMA Surgery, novembre 2026 (résumé lu). [JAMA Surgery](https://jamanetwork.com/journals/jamasurgery/fullarticle/2856094)
 7. Cholécystectomie précoce ou différée après CPRE. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC10521812)
+8. Sperna Weiland et al., 2021, performance de la triade de Charcot. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC9306734)
+9. RFE Sfar, SRLF, SPILF, AFC, SFCD, infections intra-abdominales. [Texte](https://www.sfmu.org/upload/consensus/rfesfar2014-infectionsintra-abdominales.pdf)
+10. SPILF, Info-antibio n° 107, décembre 2025, durées de traitement. [Lettre](https://www.infectiologie.com/UserFiles/File/spilf/atb/info-antibio/info-antibio-dureeatb.pdf)
+11. D. R. Velez, Common Bile Duct Exploration, The Operative Review of Surgery, 2023. [Texte](https://operativereview.com/common-bile-duct-exploration/)
+12. S. Daldoul et al., empierrement cholédocien opéré à ciel ouvert, 137 patients. La Tunisie Médicale, 2016. [PDF](https://latunisiemedicale.org/index.php/tunismed/en/article/download/3134/2128/29504)
+13. Zhu et al., exploration cœlioscopique dans l'angiocholite non grave, 2015. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC4485235)
+14. SAGES, exploration cœlioscopique de la voie biliaire principale. [Texte](https://sages.org/publications/guidelines/clinical-spotlight-review-laparoscopic-common-bile-duct-exploration)
+15. Wang et al., fermeture primaire dans l'angiocholite, 255 patients. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC9160116)
 
-Les exemples d'antibiotiques et la technique chirurgicale relèvent de l'enseignement classique : suivre l'écologie et le protocole du service.
 
 ## Questions d'oral
 ? Définissez l'angiocholite grave.

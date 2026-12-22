@@ -64,16 +64,47 @@ Facteurs péjoratifs du grade III : dysfonction neurologique, dysfonction respir
 - **Ne sont pas des contre-indications en soi** : âge > 80 ans, grossesse, cirrhose Child A ou B (WSES 2020, faible) [1]. Child C : éviter, discuter au cas par cas.
 
 ## Principes opératoires
-1. Décubitus dorsal, opérateur entre les jambes (installation française) ou à gauche. Optique ombilicale et trois trocarts. Pneumopéritoine à 12 mmHg.
-2. Exploration, prélèvement bactériologique. **Ponction de décompression** si la vésicule est tendue.
-3. Traction du fundus vers le haut et de l'infundibulum vers le bas et la droite, pour ouvrir le triangle de Calot.
-4. Dissection **au ras de la vésicule**, au-dessus du sillon de Rouvière.
-5. **Vue critique de sécurité (CVS)** avant toute section : triangle hépatocystique libéré de sa graisse et de sa fibrose, tiers inférieur de la vésicule séparé du lit hépatique, **deux structures et deux seulement** pénétrant dans la vésicule.
-6. Cholangiographie peropératoire : large en contexte aigu (conditionnelle), **fortement recommandée** si l'anatomie est incertaine ou si une plaie est suspectée [7].
-7. Section du canal et de l'artère cystiques entre clips, cholécystectomie, extraction dans un sac, lavage. Drain non systématique.
-8. **Pièce adressée en anatomopathologie.**
+### Avant l'incision
+- Antibiotique IV dans les 30 minutes qui précèdent l'incision. Champ large, de la partie haute de l'abdomen au pubis, pour pouvoir convertir sans délai [8].
+- Prévenir le patient des trois issues possibles : cœlioscopie, conversion, cholécystectomie subtotale.
+- Table compatible avec la cholangiographie. Matériel de laparotomie prêt en salle [8].
 
-**Si la CVS est impossible** : s'arrêter, demander un avis senior, cholangiographie. Puis **cholécystectomie subtotale** (fenestrée ou reconstituante), préférée à la voie fundique complète [7], ou conversion. La conversion ne corrige pas à elle seule une anatomie illisible.
+### Voie cœlioscopique, pas à pas
+1. **Installation.** Position française : patient jambes écartées, opérateur entre les jambes, colonne vidéo à droite du patient [10]. Position américaine : patient à plat, opérateur à gauche [9]. Proclive et roulis gauche : le grêle et le côlon descendent.
+2. **Accès.** Ombilic, à l'aiguille de Veress ou par voie ouverte (Hasson) [10]. Voie ouverte ou site à distance si cicatrice ombilicale : hypochondre gauche (point de Palmer) ou épigastre [9]. Pression de 10 à 15 mmHg selon les équipes [8, 11].
+3. **Trocarts.** Optique de 10 mm à l'ombilic ; trocart opérateur de 10 à 12 mm en épigastre ou dans l'hypochondre gauche ; un ou deux trocarts de 5 mm sous-costaux droits, sur la ligne médioclaviculaire et en latéral [9, 11].
+4. **Exploration et exposition.** Libérer les adhérences au contact de la vésicule, énergie à distance du duodénum. **Ponction-aspiration si la vésicule est tendue** [9].
+5. **Traction.** Fundus vers le haut, vers l'épaule droite ; infundibulum vers le bas et en dehors. Le triangle de Calot s'ouvre [8, 9].
+6. **Ouverture du péritoine** des deux côtés du col vésiculaire, poursuivie en arrière le long du foie. Rester au contact de la vésicule et au-dessus du sillon de Rouvière [9, 12].
+7. **Vue critique de sécurité, trois critères** : triangle hépatocystique débarrassé de la graisse et de la fibrose ; tiers inférieur de la vésicule séparé du foie, plaque cystique visible ; **deux structures et deux seulement** entrent dans la vésicule. La vérifier en avant et en arrière, et marquer un temps d'arrêt avec l'aide avant toute section [9, 12]. Repérer la voie biliaire principale **sans la disséquer** [9].
+8. **Artère cystique.** Deux clips du côté qui reste, un du côté de la pièce, section aux ciseaux. Ne pas la confondre avec l'artère hépatique droite [9].
+9. **Cholangiographie.** Clip à la jonction infundibulum-cystique, incision partielle du cystique, cathéter de 4 Fr, purge au sérum, puis contraste sous scopie. Image normale : canaux droit et gauche opacifiés, passage duodénal libre [9]. Elle est conditionnelle en contexte aigu et **fortement recommandée** si l'anatomie est incertaine ou si une plaie est suspectée [7].
+10. **Canal cystique.** Deux clips du côté qui reste, un sur la pièce, puis section. Canal large, épaissi ou lithiasique : ligature par lacet préformé plutôt que clip [9].
+11. **Décollement de la vésicule**, de l'infundibulum vers le fond, au crochet, dans le plan entre vésicule et foie. Garder la dernière attache pour contrôler le lit [9].
+12. **Contrôle.** Baisser la pression vers 8 mmHg pendant 2 minutes pour démasquer un saignement veineux [8]. Lavage, récupération des calculs tombés.
+13. **Extraction dans un sac**, puis fermeture de l'aponévrose des orifices de 10 mm ou plus [8]. Drain non systématique : réservé à une dissection difficile ou à un doute sur le moignon [10].
+14. **Pièce ouverte, examinée et adressée en anatomopathologie.**
+
+### Voie ouverte, pas à pas
+**Quand ?** Le plus souvent une conversion : 2 à 10 % des cœlioscopies. D'emblée : cancer de la vésicule, adhérences majeures, pneumopéritoine contre-indiqué ou non toléré [13].
+
+1. **Incision sous-costale droite (Kocher)**, environ 15 cm, à 2 cm sous le rebord costal. Médiane sus-ombilicale en alternative [12].
+2. **Exposition.** Écarteur autostatique, champs. Une valve malléable relève le foie, l'aide abaisse le duodénum [10]. Attention à la plaie du foie par écarteur [13].
+3. **Ponction** d'une vésicule tendue, puis pince sur le fond [13].
+4. **Voie antérograde, du fond vers le col** : la plus employée. Traction sur le fond, séparation progressive de la plaque cystique. L'artère puis le canal cystique sont exposés en dernier, au contact de la vésicule, puis liés ou clippés et sectionnés [12].
+5. **Voie rétrograde, du col vers le fond** : possible si le triangle de Calot est souple. Même vue critique de sécurité, ligature et section, puis décollement du lit [12].
+6. **Cholangiographie ou exploration de la voie biliaire principale** selon la bilirubine, une voie biliaire de plus de 8 mm ou un calcul palpé [13].
+7. **Hémostase du lit** : compression de 5 à 10 minutes, puis agent hémostatique ou suture [12]. Chercher une fuite d'un canal de Luschka [13].
+8. **Drain** selon l'appréciation du chirurgien [13].
+9. **Fermeture en deux plans** au fil lentement résorbable : péritoine et fascia transversalis, puis aponévrose antérieure. Peau [12].
+10. **Pièce adressée en anatomopathologie.**
+
+### Vésicule difficile : la conduite de sauvetage
+1. Vue critique impossible : **s'arrêter**, demander un avis senior, cholangiographie. La recommandation multisociétés préfère la **cholécystectomie subtotale** à la voie fundique complète en cœlioscopie [7].
+2. **Subtotale fenestrée** : ouvrir la vésicule au fond, aspirer bile et calculs. Ne pas disséquer le cystique ni l'artère. Rester au-dessus de la ligne sillon de Rouvière, base du segment IVb. Enlever la paroi antérieure, laisser la paroi postérieure sur le foie et détruire sa muqueuse. Laisser un drain : le risque de fuite est environ triplé [12].
+3. **Subtotale reconstituante** : mêmes étapes, mais le moignon est suturé ou agrafé. Le reliquat fermé expose à une récidive lithiasique [12].
+4. **Conversion** : décision de sécurité, pas un échec [8]. Elle ne rend pas à elle seule lisible une anatomie remaniée.
+5. Patient inapte à la chirurgie : drainage vésiculaire (voir stratégie thérapeutique).
 
 ## Suites postopératoires
 - Simples : reprise alimentaire et lever précoces, sortie habituellement à J1 ou J2 en l'absence de fièvre, d'ictère et de douleur anormale.
@@ -105,6 +136,12 @@ Complications de la maladie : gangrène, perforation, abcès, péritonite biliai
 5. EAES, ESAIC, ESR, 2026, revue systématique et GRADE. [Surg Endosc](https://doi.org/10.1007/s00464-026-13531-9). La recommandation complète est sur [MAGICapp](https://files.magicapp.org/guideline/a4cff6d1-acea-4d24-9653-c52d850a4d7d/published_guideline_10352-1_2.pdf), non consultée ici.
 6. EAST 2026, patients à haut risque. [Trauma Surg Acute Care Open](https://doi.org/10.1136/tsaco-2025-002191)
 7. Prévention des plaies biliaires, recommandation multisociétés 2020. [Surg Endosc](https://doi.org/10.1007/s00464-020-07568-7)
+8. Cholécystectomie cœlioscopique, StatPearls. [NCBI](https://www.ncbi.nlm.nih.gov/books/NBK448145/)
+9. « How do I do it » : cholécystectomie cœlioscopique. [Ann Laparosc Endosc Surg, texte intégral](https://ales.amegroups.org/article/view/5766/html)
+10. Y. Halime, cholécystectomie laparoscopique, 217 cas, thèse, Fès, 2014. [Texte intégral](https://toubkal.imist.ma/bitstreams/9bf51b0d-8ac3-426d-9e00-94917e9e676c/download)
+11. S. Moulim, cholécystectomie ambulatoire, thèse n° 245, Marrakech, 2025. [Texte intégral](https://wd.fmpm.uca.ma/biblio/theses/annee-htm/FT/2025/these245-25.pdf)
+12. D. R. Velez, Cholecystectomy, The Operative Review of Surgery, 2023 (voies cœlioscopique, ouverte et subtotale). [PDF](https://operativereview.com/wp-content/uploads/2023/05/10-Cholecystectomy.pdf)
+13. Cholécystectomie ouverte, StatPearls. [NCBI](https://www.ncbi.nlm.nih.gov/sites/books/NBK448176/)
 
 ## Questions d'oral
 ? Quels sont les critères de gravité de Tokyo 2018 ?

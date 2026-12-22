@@ -77,26 +77,69 @@ Vider la VBP et supprimer la source vésiculaire.
 
 ### Cholédochotomie
 - Échec transcystique, calculs gros, multiples ou situés dans le canal hépatique.
-- **VBP d'au moins 8 à 10 mm** : sur une VBP fine, risque de sténose.
+- **Diamètre de la VBP** : au moins 7 mm pour la SAGES [6], 8 à 10 mm pour d'autres équipes [7]. Sur une VBP fine, préférer le transcystique ou la CPRE.
 
 ### Anastomose bilio-digestive
-- VBP très dilatée, empierrement, sténose basse, calculs primitifs récidivants. Hépaticojéjunostomie en Y de préférence ; cholédocoduodénostomie chez le sujet âgé.
+- VBP de plus de 15 mm, empierrement (cinq calculs ou plus), sténose basse, diverticule périampullaire, âge de plus de 65 ans : arguments de l'équipe tunisienne de Daldoul pour l'anastomose plutôt que le Kehr [8]. Chez le sujet plus jeune à VBP plus fine, elle garde le Kehr.
 
 ### Limites de la chirurgie en un temps
 - Choc, angiocholite grave non drainée, troubles de l'hémostase non corrigés, VBP fine si cholédochotomie, manque d'équipement.
 
 ## Principes opératoires
-1. Installation compatible avec la radioscopie. Quatre trocarts, plus un accès sous-costal droit pour le cholédochoscope.
-2. **Vision critique de sécurité**. Clip du cystique côté vésicule. **Cholangiographie** par le cystique.
-3. **Voie transcystique** : dilatation prudente du cystique, extraction à la sonde de Dormia sous radioscopie ou cholédochoscope. Contrôle, puis clip ou ligature du cystique.
-4. **Cholédochotomie** : exposition de la face antérieure de la VBP supraduodénale. Incision **longitudinale** de 1 à 2 cm. Éviter la dissection latérale, qui dévascularise.
-5. Extraction par lavage, ballonnet, Dormia ; lithotritie si calcul enclavé.
-6. **Vérification de la vacuité vers le bas et vers le haut** par cholédochoscopie et cholangiographie.
-7. **Fermeture** : suture primaire au fil fin résorbable si VBP vide, papille libre, bonne paroi. **Drain de Kehr** si doute sur la vacuité, œdème papillaire ou infection.
-8. Cholécystectomie, drain sous-hépatique selon le geste. **Vésicule adressée en anatomopathologie**, bile en bactériologie si infection.
+### Temps communs
+1. Installation compatible avec la scopie. Colonne de cholédochoscopie prête.
+2. **Vue critique de sécurité**, clip du cystique côté vésicule, incision partielle du cystique, **cholangiographie** : nombre, taille et siège des calculs, longueur et trajet du cystique.
+3. **Petit calcul non obstructif** : essayer d'abord un lavage après glucagon IV, 1 à 2 mg, attente de 2 minutes [6].
 
-### Drain de Kehr
-Écoulement libre au début. Cholangiographie de contrôle vers J7 à J10, clampage progressif, ablation vers la 3e à 4e semaine après formation du trajet, selon le protocole du service.
+### Voie transcystique cœlioscopique, pas à pas
+Première intention quand elle est possible [7, 9].
+
+1. **Trocarts** : optique de 10 mm sus-ombilicale ; 10 mm en épigastre à gauche de la ligne médiane ; 5 mm sur la ligne axillaire antérieure droite pour lever la vésicule ; 5 mm dans l'hypochondre droit, à l'aplomb de la jonction infundibulum-cystique, pour le cholédochoscope. Pression 12 à 13 mmHg [7].
+2. **Dilater le cystique** au ballonnet sur guide, en général à 5 à 8 mm, **sans dépasser le diamètre de la VBP** [6].
+3. Introduire le cholédochoscope souple sous irrigation continue, jusqu'à la papille [7].
+4. Passer le **panier** au-delà du calcul, l'ouvrir, retirer l'ensemble. Récupérer le calcul dans l'abdomen [7].
+5. **Contrôler la vacuité** par cholédochoscopie et cholangiographie [7].
+6. **Fermer le cystique** par un lacet ou une suture plutôt que par un simple clip : le canal dilaté expose à la fuite [6, 9].
+7. Cholécystectomie, extraction en sac.
+
+Vacuité obtenue par cette seule voie : jusqu'à 71 % des cas [6]. Échec habituel : valvules ou cystique infranchissable.
+
+### Cholédochotomie cœlioscopique, pas à pas
+1. Mêmes trocarts. Dégager le péritoine devant la VBP supraduodénale sur environ 20 mm [6].
+2. Vérifier par ponction à l'aiguille de 25 G [6]. Fils de traction [9].
+3. **Incision** : longitudinale, longue comme le plus gros calcul, en évitant les artères situées à 3 h et 9 h [6]. Certaines équipes préfèrent une incision transversale courte, pour épargner les artérioles et éviter la sténose [7].
+4. Extraction : lavage, ballonnet, panier sous cholédochoscope. **Calcul enclavé** : lithotritie électrohydraulique, glucagon [7].
+5. **Contrôler vers le bas jusqu'à la papille et vers le haut dans les canaux hépatiques** [7].
+6. **Fermeture primaire** : fil résorbable 4-0 ou 5-0, surjet ou points séparés [6].
+7. **Kehr** : seulement si débris, œdème papillaire ou calcul laissé en place [7]. Une méta-analyse citée par la SAGES trouve moins de complications sans Kehr [6].
+8. Cholécystectomie. Drain aspiratif si une fuite est redoutée [6].
+
+### Cholédochotomie par voie ouverte, pas à pas
+**Quand ?** Calcul découvert au cours d'une laparotomie, échec cœlioscopique, absence d'endoscopie ou de cœlioscopie [9].
+
+1. **Incision** sous-costale droite ou médiane. Bilan du foie, de la vésicule, du pédicule [8].
+2. **Cholécystectomie et cholangiographie transcystique** [8].
+3. **Décollement duodéno-pancréatique (Kocher)** [8].
+4. Fils de traction, **cholédochotomie longitudinale** juste au-dessus du duodénum [8, 9].
+5. **Extraction** : expression manuelle, pinces de Desjardins, sonde de Fogarty, panier sous cholédochoscope [9]. Compter les calculs [8].
+6. **Cholédochoscopie de contrôle** [8].
+7. **Fermeture** : suture primaire résorbable, ou **Kehr de 12 à 18 Fr** avec points séparés 4-0 autour du drain [8, 9].
+8. Extériorisation du Kehr, drain sous-hépatique, fermeture pariétale.
+
+### Anastomose bilio-digestive par voie ouverte
+- **Cholédocoduodénostomie latéro-latérale** : cholédochotomie transversale, duodénotomie au bord supérieur de D1, deux hémi-surjets ou points séparés 4-0 résorbables [8].
+- **Cholédocoduodénostomie termino-latérale** : section complète de la VBP, fermeture du bout distal, anastomose du bout proximal à la duodénotomie [8].
+- **Cholédocojéjunostomie termino-latérale sur anse en Y** : fermeture du bout distal, anse montée à travers le mésocôlon, pied d'anse à 40 à 60 cm de l'anastomose [8].
+- La cœlioscopie est possible pour ces anastomoses, mais réservée aux équipes qui suturent couramment par cette voie : je n'ai pas trouvé de recommandation qui l'impose.
+
+**Résultats tunisiens, 137 empierrements à ciel ouvert** : morbidité immédiate 5 % après anastomose et 17 % après Kehr ; calcul résiduel 1,2 % et 18,5 % ; mortalité 8,4 % et 3,7 %, différence non significative [8].
+
+**Vésicule adressée en anatomopathologie.** Bile en bactériologie si infection.
+
+### Drain de Kehr : après l'intervention
+- Drain ouvert, volume noté chaque jour.
+- Cholangiographie à J7 pour Daldoul, avec ablation avant la sortie si elle est normale [8] ; à 24 à 48 heures, puis ablation entre J10 et J14 pour la SAGES [6]. **Les délais varient : suivre le protocole du service.**
+- Calcul résiduel : laisser ouvert, puis CPRE ou extraction radiologique par le trajet [6, 9].
 
 ## Suites postopératoires
 - Voie transcystique : suites proches d'une cholécystectomie, sortie rapide.
@@ -129,8 +172,11 @@ Vider la VBP et supprimer la source vésiculaire.
 3. ASGE 2019, critères de probabilité, repris en [tableau](https://pmc.ncbi.nlm.nih.gov/articles/PMC8594622/table/T17)
 4. Méta-analyse transcystique contre transcholédocienne. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC6551404)
 5. Revue sur la fermeture de la cholédochotomie. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC4872066)
+6. SAGES, exploration cœlioscopique de la voie biliaire principale. [Texte](https://sages.org/publications/guidelines/clinical-spotlight-review-laparoscopic-common-bile-duct-exploration)
+7. « How I do it » : traitement cœlioscopique des calculs de la VBP. [Ann Laparosc Endosc Surg, texte intégral](https://ales.amegroups.org/article/view/5249/html)
+8. S. Daldoul et al., empierrement cholédocien, deux techniques à ciel ouvert. La Tunisie Médicale, 2016. [PDF](https://latunisiemedicale.org/index.php/tunismed/en/article/download/3134/2128/29504)
+9. D. R. Velez, Common Bile Duct Exploration, The Operative Review of Surgery, 2023. [Texte](https://operativereview.com/common-bile-duct-exploration/)
 
-Les seuils de diamètre, la technique et la gestion du drain de Kehr relèvent de l'enseignement chirurgical classique et varient selon les équipes.
 
 ## Questions d'oral
 ? Comment confirmer une LVBP de probabilité intermédiaire ?
