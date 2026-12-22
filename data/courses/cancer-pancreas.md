@@ -75,22 +75,84 @@ Différentiels : ampullome, cholangiocarcinome distal, cancer duodénal, tumeur 
 - **Résection artérielle** : exceptionnelle, avec mortalité environ trois fois plus élevée [3].
 
 ## Principes opératoires
-### Duodénopancréatectomie céphalique
-1. Exploration du foie, du péritoine, des ganglions à distance. Biopsie extemporanée si doute.
-2. **Manœuvre de Kocher** élargie. Abord premier de l'artère mésentérique supérieure si nécessaire.
-3. Dissection du pédicule hépatique, cholécystectomie, **test de clampage de l'artère gastroduodénale** avant de la lier.
-4. Section biliaire, gastrique ou duodénale, puis première anse jéjunale.
-5. Tunnel rétro-isthmique, section du pancréas. Extemporané de la tranche pancréatique et biliaire.
-6. **Dissection de la lame rétroportale au ras du bord droit de l'AMS** : marge la plus souvent envahie. Résection veineuse si besoin.
-7. Curage standard, au moins 12 à 15 ganglions examinés.
-8. **Reconstruction** : anastomose pancréatico-jéjunale ou pancréatico-gastrique, hépaticojéjunale, puis gastro ou duodénojéjunale.
-9. Drainage selon le risque de fistule. **Pièce orientée et marges encrées en anatomopathologie.**
+### DPC par laparotomie, étape par étape
+C'est la question du Board 2024. Quatre temps : **explorer, exposer, réséquer, reconstruire** [7, 8].
+
+**A. Explorer**
+1. Décubitus dorsal, sonde gastrique et urinaire, antibioprophylaxie. Cœlioscopie première possible, sinon **médiane sus-ombilicale**, au besoin prolongée.
+2. Chercher métastases du foie, carcinose, ganglions à distance. Échographie peropératoire. **Lésion suspecte : extemporané. Métastase confirmée : on arrête la résection.**
+3. Chercher une **artère hépatique droite venant de l'AMS** : la respecter.
+
+**B. Exposer et juger la résécabilité**
+4. Abaisser l'angle colique droit. **Kocher élargi** : décoller D2 et la tête de la VCI et de l'aorte, jusqu'aux veines rénales, puis libérer l'angle de Treitz par la droite.
+5. **Ouvrir l'arrière-cavité** par le ligament gastrocolique. Suivre la veine gastroépiploïque droite jusqu'au tronc gastrocolique, puis à la **veine mésentérique supérieure** au bord inférieur du pancréas. Lier la veine gastroépiploïque droite, garder la veine colique moyenne si possible.
+6. **Pédicule hépatique** : enlever le ganglion du groupe 8, qui découvre l'artère hépatique commune. La veine porte est juste derrière.
+7. **Artère gastroduodénale** : **la clamper d'abord**, vérifier que l'artère hépatique propre bat toujours. Si le pouls disparaît, penser à une sténose du tronc cœliaque : ne pas couper. Sinon la lier au ras de l'artère hépatique, avec un moignon solide.
+8. **Cholécystectomie**, puis section du canal hépatique commun au-dessus du cystique. Extemporané de la tranche biliaire.
+9. **Tunnel rétro-isthmique** : passer devant l'axe mésentérico-porte, en arrière du col du pancréas. Lacs autour du col.
+
+**C. Réséquer**
+10. **Section gastrique** environ 2 cm avant le pylore, à l'agrafeuse. *Variante avec conservation du pylore : section de D1 à 3 ou 4 cm en aval du pylore, interdite si D1, le pylore ou l'antre sont atteints.*
+11. **Section du jéjunum** 15 à 20 cm après l'angle de Treitz. Couper le mésentère au ras de l'anse, puis passer l'anse vers la droite derrière les vaisseaux mésentériques.
+12. **Section du col du pancréas** au bistouri, sur le tunnel. Hémostase des artérioles marginales, au bistouri ou au fil en X. Repérer le **canal de Wirsung**. Extemporané de la tranche pancréatique.
+13. **Dissection de la lame rétroportale**, temps carcinologique majeur. Récliner la veine, attirer la pièce vers la droite, **suivre le bord droit de l'AMS** de haut en bas. Lier les **artères pancréaticoduodénales inférieures** à leur origine. Pas d'agrafeuse ici : elle compromet la marge [7].
+14. **Envahissement veineux limité** : résection latérale ou segmentaire de l'axe mésentérico-porte, puis suture ou anastomose sans tension.
+15. **Curage** : pédicule hépatique, artère hépatique commune, veine porte, arcades pancréaticoduodénales. Au moins 12 ganglions [8].
+16. **Orienter la pièce, encrer les marges** : biliaire, pancréatique, rétroportale, veineuse.
+
+**D. Reconstruire, sur une seule anse, dans l'ordre pancréas, bile, estomac**
+17. Monter l'anse par le mésocôlon transverse ou derrière les vaisseaux.
+18. **Anastomose pancréatico-jéjunale**, termino-latérale, canal sur muqueuse :
+    - plan postérieur : points transfixiants du pancréas prenant la séreuse jéjunale (technique de Blumgart) ;
+    - petite entérotomie face au Wirsung ;
+    - points canal-muqueuse au monofilament **5-0**, postérieurs puis antérieurs, sur un petit stent [7, 9] ;
+    - plan antérieur : la séreuse jéjunale recouvre la tranche.
+    - Alternatives : invagination, ou **anastomose pancréatico-gastrique**. Aucune n'est démontrée supérieure [8].
+19. **Anastomose hépatico-jéjunale**, termino-latérale, **5 à 10 cm en aval**. Un plan, monofilament résorbable 5-0, surjet ou points séparés si le canal est fin.
+20. **Anastomose gastro-jéjunale**, 30 à 60 cm en aval [8], le plus souvent précolique.
+21. Protéger le moignon de la gastroduodénale par le ligament rond.
+22. **Un ou deux drains aspiratifs** près des anastomoses pancréatique et biliaire. On peut s'en passer seulement si le risque est faible.
+23. Fermeture. **Pièce orientée en anatomopathologie.**
+
+### Abord premier de l'artère mésentérique supérieure [10]
+- **But** : savoir tôt si l'artère est envahie, avant de couper le pancréas, et contrôler tôt le saignement.
+- **Voies** : postérieure (par le Kocher), uncinée, infracolique, gauche, supérieure.
+- **Preuves** : une méta-analyse est favorable, mais un essai randomisé multicentrique n'a pas amélioré le taux de R0.
+
+### DPC cœlioscopique ou robotique, étape par étape
+**Réservée aux équipes entraînées, à fort volume.** Conversion de 6 à 16 % selon les séries [11].
+1. Décubitus dorsal. **Cinq trocarts** : optique ombilicale de 10 mm, deux de 12 mm sur les lignes médioclaviculaires, deux de 5 mm sous-costaux [12]. Position déclive variable selon le temps.
+2. Explorer le foie et le péritoine, échographie.
+3. Ouvrir l'arrière-cavité, abaisser l'angle droit, Kocher élargi.
+4. Pédicule : artère hépatique, clampage puis section de la gastroduodénale, cholécystectomie, voie biliaire.
+5. Section duodénale ou gastrique, puis de la première anse jéjunale, à l'agrafeuse.
+6. Tunnel, section du col, repérage du Wirsung.
+7. **Processus unciné séparé de la VMS et de l'AMS de bas en haut** [13]. Une équipe commence par l'artère, abordée par la gauche au niveau de la première anse [12].
+8. Pièce dans un sac, extraction par une courte incision.
+9. **Trois anastomoses** : pancréatique, hépatico-jéjunale, puis gastro ou duodéno-jéjunale précolique.
+10. Deux drains, un près de chaque anastomose à risque [13].
+11. **Convertir** si saignement, vaisseaux atteints, anatomie incertaine ou absence de progression.
 
 ### Pancréatectomie gauche
-Splénopancréatectomie en bloc pour adénocarcinome, curage et marge rétropéritonéale. Vaccination post-splénectomie.
+**Par laparotomie** [14, 15]
+1. Médiane ou sous-costale gauche. Exploration.
+2. Ouvrir l'arrière-cavité, couper les vaisseaux courts, exposer la face antérieure du pancréas.
+3. Lier **l'artère splénique** près de son origine, après avoir vérifié l'artère hépatique.
+4. Décoller le col de l'axe mésentérico-porte.
+5. Couper le pancréas à droite de la tumeur, à l'agrafeuse ou au bistouri. Lier le canal électivement.
+6. Lier la **veine splénique** en respectant l'abouchement de la VMI.
+7. Emporter **en bloc** corps, queue, rate et ganglions, de droite à gauche. Extemporané de la tranche.
+8. Drain. **Pièce orientée en anatomopathologie. Vaccins post-splénectomie.**
 
-### Exploration non résécable
-Biopsie, puis dérivation biliaire et digestive seulement si elle apporte un bénéfice réel par rapport aux prothèses.
+**Par cœlioscopie** [14] : décubitus dorsal incliné, au moins quatre trocarts, échographie pour situer la lésion. Mêmes temps, vaisseaux spléniques et pancréas coupés à l'agrafeuse, extraction en sac.
+
+*Conserver la rate n'a pas de place dans l'adénocarcinome : le curage du hile est nécessaire.*
+
+### Découverte non résécable au bloc
+1. **Biopsie** de la tumeur ou de la métastase.
+2. **Double dérivation** si l'espérance de vie dépasse environ 6 mois : hépaticojéjunostomie en Y et gastrojéjunostomie [16].
+3. Sinon, fermer et poser une **prothèse** biliaire, duodénale au besoin.
+4. Discuter la neurolyse cœliaque.
 
 ## Suites postopératoires
 - Surveillance clinique, glycémie, **amylase des drains à J1 et J3**, CRP.
@@ -131,8 +193,18 @@ Biopsie, puis dérivation biliaire et digestive seulement si elle apporte un bé
 4. Traitement périopératoire en 2025. [Gland Surgery](https://gs.amegroups.org/article/view/156097/html)
 5. Périopératoire ou chirurgie première, revue 2026. [Cancers](https://www.mdpi.com/2072-6694/18/22/3616)
 6. Mise à jour ISGPS 2016 de la fistule. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC5763010)
+7. Logarajah et al., DPC illustrée, Surgery Open Science, 2021. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC8749264)
+8. Velez, Pancreaticoduodenectomy, The Operative Review of Surgery, 2023. [PDF](https://operativereview.com/wp-content/uploads/2023/03/Pancreaticoduodenectomy.pdf)
+9. Qian et al., anastomose de Blumgart pas à pas, J Clin Med, 2025. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC12249653)
+10. Kang et Kim, abord premier de l'AMS, 2020. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC7691194)
+11. Underwood et al., pièges de la DPC mini-invasive, 2019. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC7017591/)
+12. Khiem et al., DPC cœlioscopique pas à pas, World J Surg Oncol, 2022. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC9419321/)
+13. Giulianotti et al., DPC robotique en 17 étapes, Surg Endosc, 2018. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC6132886)
+14. Bencini et Minuzzo, pancréatectomie distale, 2023. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC10315131)
+15. Distal Pancreatectomy, The Operative Review of Surgery. [Page](https://operativereview.com/distal-pancreatectomy/)
+16. Scott et al., dérivation ou prothèse, HPB, 2009. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC2697879)
 
-La recommandation ESMO sur le pancréas n'a pas été lue pour cette fiche. La technique et le rythme de surveillance relèvent de l'enseignement classique.
+**Sans source ouverte à ce jour** : la technique de résection et de suture veineuse, le rythme exact de surveillance et la recommandation ESMO sur le pancréas, qui n'a pas été lue.
 
 ## Questions d'oral
 ? Quels signes rendent une tumeur de la tête non résécable d'emblée ?

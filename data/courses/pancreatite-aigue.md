@@ -47,7 +47,7 @@ Total sur 10. Le scanner est plus fiable pour la nécrose **après 72 heures**.
 
 ### Autres repères
 - **SIRS persistant à 48 heures**, urée ou hématocrite élevés, obésité, comorbidités : risque de gravité.
-- **BISAP** : urée, conscience, SIRS, âge > 60 ans, épanchement pleural. Risque accru à partir de 3.
+- **BISAP**, un point par item : urée sanguine élevée (BUN > 25 mg/dl), trouble de conscience, SIRS, âge > 60 ans, épanchement pleural. **Seuil de 3.** Dans une série de 119 patients, aucun décès jusqu'à 3, et 12 décès sur 23 à 4 ou 5 [5].
 - Ranson et CRP > 150 mg/l à 48 heures : utiles, mais tardifs. Aucun score ne remplace la réévaluation clinique.
 
 ## Stratégie diagnostique
@@ -108,14 +108,47 @@ Sevrage alcoolique et accompagnement dès l'hospitalisation. Triglycérides : in
 - Cholécystectomie au milieu de collections inflammatoires.
 
 ## Principes opératoires
-### Cholécystectomie après pancréatite légère
-1. Vérifier la baisse de la douleur et de l'inflammation, et l'état de la VBP.
-2. Cœlioscopie à quatre trocarts, **vision critique de sécurité**.
-3. Cholangiographie, surtout si le bilan est resté perturbé.
-4. Extraction en sac. **Vésicule adressée en anatomopathologie.**
+**À retenir** : on n'opère presque jamais une pancréatite aiguë en phase précoce. Deux gestes à connaître : la cholécystectomie et la décompression.
 
-### Laparotomie de décompression
-Médiane, sans ouvrir ni explorer inutilement la loge pancréatique, puis fermeture temporaire et reprise programmée.
+### Cholécystectomie après pancréatite biliaire légère
+**Quand** : avant la sortie [1]. **Voie** : cœlioscopie.
+1. Vérifier : douleur calmée, reprise alimentaire, inflammation en baisse, bilan hépatique normalisé.
+2. **État de la VBP** : bili-IRM ou écho-endoscopie si le bilan reste perturbé.
+3. Quatre trocarts, dissection du triangle de Calot, **vision critique de sécurité** avant toute section.
+4. **Cholangiographie peropératoire** si doute. Calcul : extraction dans le même temps, ou CPRE.
+5. Extraction en sac. **Vésicule en anatomopathologie.**
+
+Chaque étape, en cœlioscopie et en laparotomie, est détaillée dans la fiche **cholécystite aiguë**. L'extraction des calculs est dans la fiche **lithiase de la voie biliaire principale**.
+
+**Forme nécrosante** : ne pas opérer au milieu des collections. Attendre leur régression ou opérer en même temps qu'un geste de drainage.
+
+### Décompression du compartiment abdominal, par laparotomie
+**Définition** : pression > 20 mmHg avec nouvelle défaillance d'organe [6].
+
+**Avant d'ouvrir, dans l'ordre** [7]
+1. Sonde gastrique, sédation, arrêt des apports liquidiens en excès, bilan nul ou négatif.
+2. Réduire l'alimentation entérale, évacuer le côlon, diurétiques si l'état le permet.
+3. Curarisation, ventilation, **ponction guidée de l'ascite**, hémofiltration. WSACS suggère le drainage percutané du liquide avant la chirurgie [6].
+
+**Indication** : pression qui continue de monter, ou défaillance qui persiste malgré tout cela.
+
+**Technique**
+1. Prévenir l'anesthésiste : la décompression peut faire chuter la pression artérielle.
+2. **Médiane** au-dessus et au-dessous de l'ombilic.
+3. Évacuer l'ascite, prélever. **Contrôler le côlon et le grêle** : ischémie ou perforation.
+4. **Ne pas ouvrir la loge pancréatique** et ne pas faire de nécrosectomie : on infecterait une nécrose stérile.
+5. **Fermeture temporaire sous vide** : film sur les anses, mousse, aspiration. Technique dans la fiche contusion abdominale.
+6. Mesurer de nouveau la pression. Reprise ou changement tous les 2 à 3 jours.
+7. Fermer l'aponévrose dès que possible : 9 à 14 jours dans une série [7].
+
+**Résultats** : mortalité globale de 27 %, et 39 % dans les pancréatites nécrosantes infectées. Décomprimer dans les 24 heures paraissait protecteur, sans preuve statistique solide [7].
+
+### Cœlioscopie
+- **Cholécystectomie** : voie de référence.
+- **Compartiment abdominal, choc, ischémie** : pas de place, le pneumopéritoine aggrave la pression.
+
+### Nécrose infectée
+Voir la fiche **infection des collections** : drainage d'abord, nécrosectomie ensuite.
 
 ## Suites postopératoires
 - **Forme légère** : reprise alimentaire, cholécystectomie, sortie quand douleur et biologie s'améliorent.
@@ -145,8 +178,11 @@ Médiane, sans ouvrir ni explorer inutilement la loge pancréatique, puis fermet
 2. IAP et sociétés partenaires, 2025. [Pancreatology](https://doi.org/10.1016/j.pan.2025.04.020), à lire en complément
 3. WATERFALL, analyse de l'ACG. [Résumé critique](https://gi.org/journals-publications/ebgi/kumar_gardner_october2022/)
 4. Classification d'Atlanta révisée et scores. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC4760067)
+5. Yadav et al., score BISAP, Gastroenterology Report, 2015. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC4976677)
+6. WSACS 2013, compartiment abdominal. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC3680657)
+7. Muresan et al., laparotomie de décompression, Medicine, 2017. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC5293461)
 
-Les débits de perfusion du protocole, le score BISAP, le délai de cholécystectomie après nécrose et la technique relèvent de l'enseignement classique.
+**Sans source ouverte à ce jour** : les débits exacts de perfusion, le délai de cholécystectomie après nécrose, le risque de chute de pression à l'ouverture et la consigne de ne pas ouvrir la loge pancréatique viennent de l'enseignement classique.
 
 ## Questions d'oral
 ? Quels critères définissent une pancréatite grave ?

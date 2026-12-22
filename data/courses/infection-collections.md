@@ -76,20 +76,68 @@ Différentiels d'un « pseudokyste » : tumeur kystique du pancréas, surtout sa
 - **À éviter** : nécrosectomie ouverte précoce ; drainage d'une collection aiguë stérile, qui peut l'infecter.
 
 ## Principes opératoires
-### Drainage endoscopique
-1. Anesthésie avec intubation si gros volume, CO2 et non air.
-2. Ponction sous écho-endoscopie, contrôle Doppler, prélèvements.
-3. Prothèses plastiques double queue ou LAMS. Contrôle, lavage.
+**Règle** : drainer d'abord, retirer la nécrose ensuite et seulement si nécessaire. Seule la nécrose **détachée** s'enlève : tirer sur un tissu adhérent déchire les vaisseaux.
 
-### Drainage percutané puis VARD
-1. **Drain par la gauche, en rétropéritonéal**, entre rate, rein et côlon. Calibre progressivement augmenté, lavages.
-2. Sans amélioration en 72 heures environ : repositionner, ajouter ou élargir.
-3. **VARD** : incision sous-costale gauche de 4 à 5 cm, suivre le drain, évacuer la nécrose **détachable** sans tirer. Drains larges pour lavage continu.
+### Choisir la voie selon le siège [8]
+| Siège de la collection | Première voie |
+|---|---|
+| **Derrière l'estomac** | Endoscopique transgastrique |
+| **Gouttières, le long du côlon** | Drain percutané, puis VARD |
+| **Les deux** | Double drainage |
+| **Derrière les vaisseaux mésentériques, ou hors du rétropéritoine** | Chirurgie à discuter d'emblée |
 
-### Nécrosectomie ouverte
-Bi-sous-costale ou médiane, ouverture du ligament gastrocolique, digitoclasie douce, pas de résection anatomique, drainage large. Discuter jéjunostomie et cholécystectomie selon la stabilité.
+### 1. Drainage endoscopique
+1. Anesthésie générale avec intubation, insufflation au CO2.
+2. Repérer la collection en écho-endoscopie, Doppler pour éviter les vaisseaux. Prélever.
+3. Ponctionner à travers la paroi gastrique ou duodénale, dilater l'orifice.
+4. Poser des prothèses plastiques en double queue ou une LAMS.
+5. Pas d'amélioration : entrer dans la cavité et retirer la nécrose à la pince ou au panier. En moyenne un peu plus de trois séances dans une revue [9].
 
-**Prélèvements en bactériologie ; tissu nécrotique ou paroi en anatomopathologie**, surtout s'il existe un doute tumoral.
+### 2. Drain percutané, puis VARD, étape par étape [10]
+1. **Drain de 12 à 14 Fr par la gauche, en rétropéritonéal**, entre rate, rein et côlon. Lavages, élargir si besoin. Ce drain sera le guide.
+2. Pas d'amélioration : chirurgie, si possible **au moins 4 semaines** après le début.
+3. Décubitus dorsal, **flanc gauche surélevé de 30 à 40 degrés**.
+4. **Incision sous-costale gauche d'environ 5 cm**, ligne axillaire moyenne, près du drain.
+5. Suivre le drain jusqu'à la cavité, sans ouvrir le péritoine. Aspirer le pus, prélever.
+6. Retirer la nécrose libre à la **longue pince**, sous lavage et aspiration, à vue.
+7. Quand on ne voit plus : introduire un trocart long et une **optique à 0 degré**. Insuffler du CO2 par le drain et continuer à la pince de cœlioscopie.
+8. **Saignement** : tamponner la cavité. Si cela tient, laisser les compresses ; sinon embolisation ou laparotomie.
+9. Laver jusqu'à ce que le liquide soit clair.
+10. **Deux gros drains**, dont un au point le plus profond. Fermer.
+11. **Lavage continu, environ 10 litres par 24 heures**, jusqu'à ce que le liquide soit clair. Scanner à une semaine.
+
+### 3. Nécrosectomie transgastrique, cœlioscopique ou par laparotomie
+**Pour qui** : nécrose encapsulée derrière l'estomac, patient stable, surtout si la **cholécystectomie** est à faire. Source : un cas robotique publié, donc niveau faible [11].
+1. Décubitus dorsal, trocarts de cœlioscopie sus-mésocolique, ou médiane courte.
+2. **Gastrotomie antérieure** en face de la collection, guidée par l'échographie.
+3. Repérer la collection à travers la **paroi postérieure** : échographie, ponction.
+4. Ouvrir la paroi postérieure, prélever.
+5. **Large anastomose entre l'estomac et la coque** à l'agrafeuse.
+6. Retirer la nécrose libre par cet orifice, laver.
+7. Vérifier l'hémostase, fermer la gastrotomie antérieure.
+8. **Cholécystectomie** dans le même temps si cause biliaire.
+
+### 4. Nécrosectomie cœlioscopique transpéritonéale [9]
+1. Trois à cinq trocarts, parfois avec une main introduite.
+2. Accès par le **ligament gastrocolique**, estomac relevé, ou par le mésocôlon sous le transverse.
+3. Débridement doux, lavage.
+4. Quatre à six drains pour lavage.
+- **Limite** : elle ouvre le péritoine à l'infection. À discuter en centre expert.
+
+### 5. Nécrosectomie ouverte, dernier recours [12]
+1. **Médiane**, ou bi-sous-costale. Explorer toute la cavité, côlon compris.
+2. **Couper les ligaments gastrocolique et duodénocolique** pour découvrir la loge.
+3. **Digitoclasie douce** : retirer ce qui vient seul. Jamais de résection réglée.
+4. Ouvrir chaque coulée : gouttières, racine du mésentère.
+5. Laver avec plusieurs litres de sérum. Prélever.
+6. **Fermer sur gros drains avec lavage continu** de l'arrière-cavité : moins de fistules et de reprises que l'abdomen ouvert ou les relaparotomies programmées. Le packing fermé donne des résultats proches.
+7. Jéjunostomie d'alimentation à discuter. **Iléostomie de dérivation** si la nécrose s'étend derrière le côlon.
+- **Mortalité** : très variable selon les séries, d'environ 6 à 47 %.
+
+### Pseudokyste sans nécrose
+**Endoscopie en première intention.** En cas d'échec ou d'accès impossible : dérivation kysto-gastrique (technique 3) ou **kysto-jéjunale sur anse en Y** au point déclive. **Biopsier la paroi** : un kyste sans pancréatite est une tumeur kystique jusqu'à preuve du contraire.
+
+**Prélèvements en bactériologie ; tissu nécrotique et paroi en anatomopathologie.**
 
 ## Suites postopératoires
 - Surveillance du sepsis, débit et amylase des drains, lavages, glycémie, nutrition.
@@ -124,8 +172,13 @@ Bi-sous-costale ou médiane, ouverture du ligament gastrocolique, digitoclasie d
 5. Recommandation polonaise, 2025. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC12951413/)
 6. IAP 2025. [Pancreatology](https://doi.org/10.1016/j.pan.2025.04.020), à lire en complément
 7. Classification d'Atlanta révisée. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC4760067)
+8. Clark et al., voie selon le siège, Surgery Open Science, 2024. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC10831243)
+9. Voies mini-invasives, revue systématique jusqu'en 2010. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC3520172)
+10. van Santvoort et al., technique du VARD, HPB, 2007. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC2020795)
+11. Morelli et al., nécrosectomie transgastrique robotique, 2019. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC6656665)
+12. Vasiliadis et al., nécrosectomie ouverte, revue, 2013. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC3569915)
 
-Les exemples d'antibiotiques, la technique de VARD et la nécrosectomie ouverte relèvent de l'enseignement classique.
+**Sans source ouverte à ce jour** : les exemples d'antibiotiques, la dérivation kysto-jéjunale et la règle de biopsie de la paroi viennent de l'enseignement classique.
 
 ## Questions d'oral
 ? Différence entre pseudokyste et nécrose encapsulée ?
