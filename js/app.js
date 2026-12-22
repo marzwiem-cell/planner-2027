@@ -15,13 +15,14 @@ import * as Q from './views-read.js';
 import * as Cy from './views-cycle.js';
 import * as Se from './views-settings.js';
 import * as Lib from './lib.js';
+import * as Tr from './train.js';
 const VIEWS = { home: ['Home', 'home', H.home], study: ['Study', 'study', St.study], calendar: ['Calendar', 'calendar', C.calendar], habits: ['Habits', 'habits', K.habits], spiritual: ['Spiritual', 'spiritual', K.spiritual], care: ['Health and beauty', 'health', K.care], cycle: ['My cycle', 'cycle', Cy.cycle], finances: ['Finances', 'finance', F.finance], review: ['Weekly review', 'review', R.review], library: ['Library', 'library', Lib.page], settings: ['Settings', 'settings', Se.settings] };
 // Reading pages that belong to the Spiritual view.
 const READ = { mesbaha: ['Mesbaha', Q.mesbahaPage], quran: ['Quran', Q.quranPage], 'adhkar-sabah': ['Adhkar Sabah', () => Q.adhkarPage('sabah')], 'adhkar-masaa': ['Adhkar Masaa', () => Q.adhkarPage('masaa')] };
-const INPUTS = { ...H.inputs, ...St.inputs, ...K.inputs, ...F.inputs, ...R.inputs, ...Q.inputs, ...Cy.inputs, ...Se.inputs, ...Lib.inputs };
+const INPUTS = { ...H.inputs, ...St.inputs, ...K.inputs, ...F.inputs, ...R.inputs, ...Q.inputs, ...Cy.inputs, ...Se.inputs, ...Lib.inputs, ...Tr.inputs };
 const LIVE = ['cq', 'notes', 'cnotes', 'well', 'rev', 'reflect', ...Lib.live];   // saved while typing, without redrawing the page
 const $ = id => document.getElementById(id);
-const route = () => { const h = location.hash.slice(1) || 'home'; return h.startsWith('library-') ? ['library', h.slice(8)] : h.startsWith('course-') ? ['study', h.slice(7)] : h === 'focus' || h.startsWith('read-') ? ['study', h] : READ[h] ? ['spiritual', h] : [VIEWS[h] ? h : 'home']; };
+const route = () => { const h = location.hash.slice(1) || 'home'; return h.startsWith('library-') ? ['library', h.slice(8)] : h.startsWith('course-') ? ['study', h.slice(7)] : h === 'focus' || h.startsWith('read-') || h.startsWith('train-') ? ['study', h] : READ[h] ? ['spiritual', h] : [VIEWS[h] ? h : 'home']; };
 let last = '', levels = {}, updated = false, bars = [], pressed = '';
 const opened2 = new Set();   // folded days the user has opened on this page
 function draw() {
@@ -29,25 +30,26 @@ function draw() {
   const key = v + (id || ''), same = key === last, y = scrollY, f = document.activeElement, fid = same && f?.id, selr = fid && f.selectionStart !== undefined ? (() => { try { return [f.selectionStart, f.selectionEnd]; } catch { return null; } })() : null;
   const fa = same && f?.dataset?.a ? [f.dataset.a, f.dataset.p] : null;
   applyLight(+U.nowTime().slice(0, 2), S.settings.evening, season(U.today()));
-  document.body.classList.toggle('full', id === 'focus' || !!id?.startsWith('read-') || lib && Lib.isReader(id));
+  const tr = !lib && id?.startsWith('train-') ? id.slice(6) : ''; if (tr !== 'cards') Tr.leaveCards();
+  document.body.classList.toggle('full', id === 'focus' || !!id?.startsWith('read-') || lib && Lib.isReader(id) || !!Tr.full(tr));
   if (!same) { K.resetDay(); Q.leaveAdhkar(); }
   const m = $('main'); bars = same ? [...m.querySelectorAll('.bar i')].map(x => x.style.width) : []; if (!same) opened2.clear(); m.classList.toggle('enter', !same);
-  m.innerHTML = (updated ? `<div class="note"><p><b>New course pages and improvements are ready.</b></p><button class="btn s" ${A('update')}>Update now</button></div>` : '') + (storageOk ? '' : '<div class="note"><p><b>This browser is not saving your data.</b> Private browsing or full storage can cause this. Save a backup in Settings before closing.</p></div>') + (lib ? Lib.page(id) : READ[id] ? READ[id][1]() : id === 'focus' ? Fo.focusPage() : id?.startsWith('read-') ? Fo.readPage(id.slice(5)) : id ? St.coursePage(id) : VIEWS[v][2]());
-  document.title = (!lib && READ[id]?.[0] || VIEWS[v][0]) + ' · Planner 2027';
+  m.innerHTML = (updated ? `<div class="note"><p><b>New course pages and improvements are ready.</b></p><button class="btn s" ${A('update')}>Update now</button></div>` : '') + (storageOk ? '' : '<div class="note"><p><b>This browser is not saving your data.</b> Private browsing or full storage can cause this. Save a backup in Settings before closing.</p></div>') + (lib ? Lib.page(id) : READ[id] ? READ[id][1]() : id === 'focus' ? Fo.focusPage() : id?.startsWith('read-') ? Fo.readPage(id.slice(5)) : tr ? Tr.page(tr) : id ? St.coursePage(id) : VIEWS[v][2]());
+  document.title = (!lib && READ[id]?.[0] || tr && Tr.title(tr) || VIEWS[v][0]) + ' · Planner 2027';
   $('side').innerHTML = `<div class="brand">Planner<i>2027</i></div>` + Object.entries(VIEWS).filter(([k]) => k !== 'library' || Lib.isOn() && S.settings.library.nav !== 'off').map(([k, x]) => `<a href="#${k}" ${k === v ? 'aria-current="page"' : ''}>${icon(x[1])}${x[0]}</a>`).join('');
   const main4 = ['home', 'study', 'calendar', 'spiritual', ...(Lib.shows('bar') ? ['library'] : [])]; $('tab').classList.toggle('six', main4.length > 4);
   $('tab').innerHTML = main4.map(k => `<a href="#${k}" ${k === v ? 'aria-current="page"' : ''}>${icon(VIEWS[k][1])}${VIEWS[k][0]}</a>`).join('') + `<button ${A('more')} ${main4.includes(v) ? '' : 'aria-current="page"'}>${icon('more')}More</button>`;
-  // Water and wreath move from where they were to where they are now.
-  const lv = m.querySelector('.lvl'), wr = m.querySelector('.wreath');
+  // Water and the day's stem move from where they were to where they are now.
+  const lv = m.querySelector('.lvl'), wr = m.querySelector('.day-stem');
   if (lv) { const to = lv.style.transform; if (levels.w && levels.w !== to) { lv.style.transform = levels.w; lv.getBoundingClientRect(); lv.style.transform = to; } levels.w = to; }
   const vs = m.querySelector('.vase'); if (vs) { const [was, open] = levels.v?.k === `${id}` ? levels.v.n : [Infinity, Infinity], ml = +vs.dataset.ml, now = +vs.dataset.open; if (ml > was) { vs.classList.add('pour'); [...vs.querySelectorAll('.fl')].slice(open).forEach(x => x.classList.add('opens')); } levels.v = { k: `${id}`, n: [ml, now] }; }
-  if (wr && id !== 'focus') { const lf = [...wr.querySelectorAll('.lf')], arc = wr.querySelector('.arc'), to = arc.getAttribute('stroke-dasharray'), n = lf.filter(x => x.classList.contains('on')).length, [was, from] = levels.r ?? [0, '0 500']; if (from !== to) { lf.forEach((x, i) => x.classList.toggle('on', i < was)); arc.setAttribute('stroke-dasharray', from); wr.getBoundingClientRect(); arc.setAttribute('stroke-dasharray', to); lf.forEach((x, i) => x.classList.toggle('on', i < n)); } levels.r = [n, to]; }
+  if (wr) { const lf = [...wr.querySelectorAll('.lf')], arc = wr.querySelector('.arc'), to = arc.getAttribute('stroke-dasharray'), n = lf.filter(x => x.classList.contains('on')).length, [was, from] = levels.r ?? [0, '0 500']; if (from !== to) { lf.forEach((x, i) => x.classList.toggle('on', i < was)); arc.setAttribute('stroke-dasharray', from); wr.getBoundingClientRect(); arc.setAttribute('stroke-dasharray', to); lf.forEach((x, i) => x.classList.toggle('on', i < n)); } levels.r = [n, to]; }
   const nb = [...m.querySelectorAll('.bar i')]; if (nb.length === bars.length) nb.forEach((x, i) => { const to = x.style.width; if (to !== bars[i]) { x.style.width = bars[i]; x.getBoundingClientRect(); x.style.width = to; } });
   m.querySelectorAll('details.day').forEach(x => { if (opened2.has(x.dataset.k)) x.open = true; x.addEventListener('toggle', () => opened2[x.open ? 'add' : 'delete'](x.dataset.k)); });
   // A small answer to the thing just ticked, once.
   if (pressed) { const e = [...m.querySelectorAll('[aria-pressed=true]')].find(x => x.dataset.a + ' ' + x.dataset.p === pressed); if (e?.matches('.tick,.sy')) e.classList.add('pop'); pressed = ''; }
   if (same) { scrollTo(0, y); const e = fid ? $(fid) : fa ? [...m.querySelectorAll(`[data-a="${fa[0]}"]`)].find(x => x.dataset.p === fa[1]) : null; if (e) { e.focus({ preventScroll: true }); if (selr) try { e.setSelectionRange(...selr); } catch { /* not a text field */ } } } else scrollTo(0, 0);
-  last = key; St.afterDraw(); Q.strandDraw(); Fo.afterDraw(); Lib.afterDraw(id, lib);
+  last = key; St.afterDraw(); Q.strandDraw(); Fo.afterDraw(); Lib.afterDraw(id, lib); Tr.afterDraw();
 }
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-a]'); if (!b || b.disabled) { if (e.target.closest('dialog a[href^="#"]')) $('dlg').close(); return; }
@@ -79,7 +81,7 @@ if ('serviceWorker' in navigator) {
   const had = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (!had || updated) return; updated = true;
-    if (document.visibilityState === 'hidden' || (!touched && Date.now() - opened < 30000)) location.reload(); else if (!$('dlg').open) draw();
+    if (Tr.busy()) return; if (document.visibilityState === 'hidden' || (!touched && Date.now() - opened < 30000)) location.reload(); else if (!$('dlg').open) draw();
   });
   navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
     let last = Date.now(); const look = () => { last = Date.now(); return reg.update(); };

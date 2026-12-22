@@ -12,11 +12,12 @@ export const olCover = (id, s = 'M') => id > 0 ? `${CV}${id}-${s}.jpg?default=fa
 let turn = Promise.resolve(), lastAt = 0;
 const wait = () => turn = turn.then(async () => { const w = lastAt + 1050 - Date.now(); if (w > 0) await new Promise(r => setTimeout(r, w)); lastAt = Date.now(); });
 class ApiError extends Error { constructor(kind) { super(kind); this.kind = kind; } }
-async function get(url, { ol = false, keep = url } = {}) {
+async function get(url, { ol = false, keep = url, again = ol } = {}) {
   const hit = await cached(keep); if (hit) return hit;
   if (!navigator.onLine) throw new ApiError('offline');
   if (ol) await wait();
-  let r; try { r = await fetch(url, { signal: AbortSignal.timeout?.(20000), referrerPolicy: ol ? 'no-referrer' : 'origin', credentials: 'omit' }); } catch { throw new ApiError('unreachable'); }
+  let r; try { r = await fetch(url, { signal: AbortSignal.timeout?.(20000), referrerPolicy: ol ? 'no-referrer' : 'origin', credentials: 'omit' }); } catch { if (again) return get(url, { ol, keep, again: false }); throw new ApiError('unreachable'); }   // one more try: the catalogue sometimes drops a request
+  if (!r.ok && again && r.status >= 500) return get(url, { ol, keep, again: false });
   if (!r.ok) throw new ApiError(r.status === 429 ? 'busy' : r.status === 404 ? 'missing' : r.status === 400 || r.status === 403 ? 'refused' : 'unreachable');
   const j = await r.json().catch(() => { throw new ApiError('unreachable'); }); remember(keep, j); return j;
 }
@@ -28,7 +29,7 @@ async function searchOL({ q, mode, f }, page) {
   if (f.lang) parts.push('language:' + (TO3[f.lang] || f.lang)); if (solr(f.author)) parts.push(`author:(${solr(f.author)})`); if (solr(f.cat)) parts.push(`subject:(${solr(f.cat)})`);
   if (f.y1 || f.y2) parts.push(`first_publish_year:[${+f.y1 || '*'} TO ${+f.y2 || '*'}]`);
   const j = await get(`${OL}/search.json?${new URLSearchParams({ q: parts.join(' '), fields: FIELDS, limit: 20, page })}`, { ol: true });
-  return { total: j.numFound ?? j.num_found ?? 0, list: (j.docs || []).map(d => ({
+  return { total: j.numFound ?? j.num_found ?? 0, list: (j.docs || []).filter(d => d.title && d.title !== '__None__').map(d => ({
     src: 'ol', key: d.key, title: d.title || 'Untitled', subtitle: d.subtitle || '', authors: d.author_name || [], year: d.first_publish_year ? String(d.first_publish_year) : '', first: true, publisher: '', isbn: isbn || '', cover: olCover(d.cover_i), pages: 0, about: d.number_of_pages_median || 0, langs: [...new Set((d.language || []).map(x => TO2[x] || x))], lang: d.language?.length === 1 ? TO2[d.language[0]] || d.language[0] : '', cats: (d.subject || []).slice(0, 6), desc: '', url: OL + d.key, editions: d.edition_count || 0,
     links: d.ia?.length && ['public', 'borrowable'].includes(d.ebook_access) ? [{ kind: d.ebook_access === 'public' ? 'free' : 'borrow', label: d.ebook_access === 'public' ? 'Read free on the Internet Archive' : 'Borrow from the Internet Archive', url: `https://archive.org/details/${encodeURIComponent(d.ia[0])}` }] : [],
   })) };
@@ -61,4 +62,4 @@ export async function describe(r) { const j = await get(`${OL}${r.key}.json`, { 
 export const WHY = { offline: 'You are offline. Searching needs a connection.', unreachable: 'could not be reached just now', busy: 'has reached its shared daily limit', refused: 'refused the request', missing: 'has no record for this' };
 // A small copy of a cover, so it still shows without a connection. Some sources do not allow copying: then the picture is only shown online.
 export async function shrink(blob, w = 480) { const im = await createImageBitmap(blob), k = Math.min(1, w / im.width); if (im.width < 20) throw new Error('blank'); const c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('blank')), 'image/jpeg', .86)); }
-export async function fetchCover(url) { try { const r = await fetch(url.replace('-M.jpg', '-L.jpg'), { mode: 'cors', credentials: 'omit' }); return r.ok ? await shrink(await r.blob()) : null; } catch { return null; } }
+export async function fetchCover(url) { for (const u of new Set([url.replace('-M.jpg', '-L.jpg'), url])) try { const r = await fetch(u, { mode: 'cors', credentials: 'omit' }); if (r.ok) return await shrink(await r.blob()); } catch { /* try the smaller one */ } return null; }

@@ -49,9 +49,17 @@ export const icon = (n, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24" aria
 export const EVENT_CATS = { birthday: ['Birthday', '#A98545', 'cake'], anniversary: ['Anniversary', '#A9705F', 'rings'], family: ['Family', '#71805C', 'home'], professional: ['Professional', '#5D7482', 'case'], medical: ['Medical', '#5C827B', 'cross'], exam: ['Examination', '#385644', 'cap'], travel: ['Travel', '#747694', 'plane'], deadline: ['Deadline', '#9A5B4B', 'flag'], personal: ['Personal', '#857455', 'leaf'] };
 export const cat = e => EVENT_CATS[e.cat] || EVENT_CATS.personal;
 
-// The day's ring: one clear arc, held by two olive branches of four leaves each, which fill as the day does.
+// The focus timer's ring: one clear arc, held by two olive branches of four leaves each, which fill as the day does.
 export function wreath(pct, id = 'w', label = "of today's plan") {
   const r = 76, arc = 2 * Math.PI * r, n = 8, on = Math.round(n * pct / 100); let s = '';
   for (let i = 0; i < n; i++) { const side = i % 2 ? -1 : 1, k = Math.floor(i / 2), a = side * (163 - k * 19); s += `<path class="lf ${i < on ? 'on' : ''}" style="transition-delay:${i * 35}ms" transform="rotate(${a} 100 100) translate(100 9) scale(${side * 1.4} 1.4) rotate(${k % 2 ? 14 : -26})" d="M0 0C-4 -7 -12 -9 -19 -5C-15 2 -7 4 0 0Z"/>`; }
   return `<svg class="wreath" viewBox="-6 -6 212 212" role="img" aria-label="${pct}% ${label}" data-pct="${pct}" id="${id}"><circle cx="100" cy="100" r="${r}" class="trk"/><circle cx="100" cy="100" r="${r}" class="arc" transform="rotate(-90 100 100)" stroke-dasharray="${(arc * Math.min(100, pct) / 100).toFixed(1)} ${arc.toFixed(1)}" ${pct ? '' : 'stroke-opacity="0"'}/><path class="stem" d="M110 190.500A91 91 0 0 0 184 135M90 190.500A91 91 0 0 1 16 135"/>${s}</svg>`;
+}
+
+// The day as a stem across the card: it greens from left to right, leaf by leaf, and its flower opens when the day is full.
+export function stem(pct) {
+  const W = 318, end = W - 14, n = 13, f = x => 20 + 4 * Math.sin(x / 50), p = Math.min(100, pct), at = 2 + (end - 2) * p / 100;
+  let d = '', s = ''; for (let x = 2; x <= end; x += 4) d += `${d ? 'L' : 'M'}${x} ${f(x).toFixed(1)}`;
+  for (let i = 0; i < n; i++) { const x = 10 + i * 21.6, up = i % 2 ? -1 : 1; s += `<path class="lf ${x + 8 <= at ? 'on' : ''}" style="transition-delay:${i * 35}ms" transform="translate(${x.toFixed(1)} ${f(x).toFixed(1)}) rotate(${4 * up}) scale(1.05 ${1.05 * up})" d="M0 0C1 -7 7 -12 17 -12C17 -4 10 2 0 0Z"/>`; }
+  return `<svg class="day-stem" viewBox="0 0 ${W} 40" role="img" aria-label="${pct}% of today's plan" data-pct="${pct}"><path class="trk" d="${d}"/><path class="arc" pathLength="100" d="${d}" stroke-dasharray="${p} 500" ${p ? '' : 'stroke-opacity="0"'}/>${s}<g class="bloom ${p === 100 ? 'on' : ''}" transform="translate(${W - 11} ${f(end).toFixed(1)})">${[0, 72, 144, 216, 288].map(a => `<ellipse cx="5" rx="5" ry="3.6" transform="rotate(${a})"/>`).join('')}<circle r="2.4"/></g></svg>`;
 }
