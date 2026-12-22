@@ -2628,6 +2628,340 @@
    ]
   },
   {
+   "id": "blanc-7",
+   "kind": "blanc",
+   "exam": "board",
+   "title": "Practice paper 7",
+   "qs": [
+    {
+     "q": "Cancer de l'œsophage résécable : stratégie thérapeutique selon l'histologie.",
+     "course": [
+      "cancer-oesophage"
+     ],
+     "plan": [
+      [
+       "Avant de décider",
+       [
+        "!Endoscopie et biopsies, scanner thoraco-abdomino-pelvien, TEP",
+        "!Bronchoscopie si tumeur au contact ou au-dessus de la carène",
+        "!Nutrition, EFR, cœur, sevrage du tabac ; RCP"
+       ]
+      ],
+      [
+       "Superficiel",
+       [
+        "!Lésion favorable : dissection sous-muqueuse",
+        "T1b à risque ou cT2 N0 choisi : chirurgie d'emblée à discuter"
+       ]
+      ],
+      [
+       "Adénocarcinome, cT2 et plus ou N+",
+       [
+        "!FLOT périopératoire et chirurgie, durvalumab si disponible",
+        "FLOT impossible : chimioradiothérapie puis chirurgie",
+        "ESOPEC : survie médiane de 66 contre 37 mois"
+       ]
+      ],
+      [
+       "Carcinome épidermoïde localement avancé",
+       [
+        "!Chimioradiothérapie de type CROSS puis chirurgie",
+        "!Résidu tumoral après R0 : nivolumab adjuvant",
+        "CROSS à 10 ans : 38 contre 25 % de survie",
+        "Réponse complète : surveillance active en centre expert seulement"
+       ]
+      ],
+      [
+       "Opération",
+       [
+        "!Lewis-Santy, McKeown si extension haute, transhiatale chez des malades choisis",
+        "!Tube gastrique sur la gastroépiploïque droite ; curage abdominal et thoracique",
+        "Voie hybride ou mini-invasive : moins de complications pulmonaires",
+        "Pièce orientée en anatomopathologie"
+       ]
+      ],
+      [
+       "Craindre",
+       [
+        "!Fuite, nécrose du greffon, chylothorax, pneumopathie"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Sténose caustique de l'œsophage : place des dilatations et de la chirurgie.",
+     "course": [
+      "stenose-caustique"
+     ],
+     "plan": [
+      [
+       "Évaluer",
+       [
+        "!Transit, endoscopie avec biopsies, laryngoscopie",
+        "Nutrition, avis psychiatrique, sténose de l'antre associée"
+       ]
+      ],
+      [
+       "Dilater",
+       [
+        "!Première intention si moins de 3 sténoses et moins de 5 cm",
+        "!Entre 3 et 6 semaines, jamais avant 3 semaines",
+        "!Technique guidée, paliers de 1 mm, but de 15 mm",
+        "Toutes les 1 à 3 semaines",
+        "!Perforation : scanner opacifié ; endoprothèse couverte ou chirurgie"
+       ]
+      ],
+      [
+       "Reconstruire : quand",
+       [
+        "!Échec de 5 à 7 séances, sténoses longues ou multiples",
+        "!Au moins 6 mois après la brûlure",
+        "!Malade nourri, stable sur le plan psychiatrique, larynx évalué"
+       ]
+      ],
+      [
+       "Reconstruire : comment",
+       [
+        "!Côlon, souvent par voie rétrosternale",
+        "Coloscopie et angioscanner avant",
+        "!Clampage d'épreuve d'au moins 10 minutes",
+        "!Anastomose cervicale en premier, puis cologastrique et colocolique ; jéjunostomie"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "!Nécrose du greffon : reprise urgente",
+        "Fistule cervicale : soins locaux ; sténose : dilatation",
+        "!Cancer : surveillance au long cours",
+        "Tissus retirés et biopsies en anatomopathologie"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Reflux gastro-œsophagien : bilan préopératoire et indications de la chirurgie.",
+     "course": [
+      "rgo"
+     ],
+     "plan": [
+      [
+       "Prouver le reflux",
+       [
+        "!Œsophagite B, C ou D, endobrachyœsophage prouvé, sténose peptique",
+        "!Ou exposition acide de plus de 6 % du temps"
+       ]
+      ],
+      [
+       "Bilan",
+       [
+        "!Endoscopie",
+        "!Manométrie : éliminer une achalasie, juger la motricité",
+        "!pH-métrie, sauf œsophagite C ou D",
+        "Transit si hernie ou reprise"
+       ]
+      ],
+      [
+       "Indications",
+       [
+        "!Échec d'IPP double dose pendant au moins 8 semaines, reflux prouvé",
+        "!Régurgitations persistantes : meilleure indication",
+        "Œsophagite C ou D non cicatrisée ; dépendance aux IPP, choix éclairé"
+       ]
+      ],
+      [
+       "Mauvaises indications",
+       [
+        "!Pyrosis sans aucune amélioration sous IPP et examens normaux",
+        "!Achalasie méconnue ; gêne pharyngée isolée"
+       ]
+      ],
+      [
+       "Choisir",
+       [
+        "!Valve partielle de Toupet : contrôle proche, moins de dysphagie",
+        "Nissen à discuter si reflux sévère et motricité normale",
+        "!IMC de plus de 35 : bypass en Y à discuter, pas de sleeve"
+       ]
+      ],
+      [
+       "Informer",
+       [
+        "Dysphagie, ballonnements ; 7 à 10 % de reprises",
+        "Un opéré sur cinq reprend des IPP à 5 ans"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Volvulus gastrique aigu sur hernie hiatale : diagnostic et traitement.",
+     "course": [
+      "hernie-hiatale"
+     ],
+     "plan": [
+      [
+       "Reconnaître",
+       [
+        "!Triade de Borchardt : douleur épigastrique, efforts de vomissement stériles, sonde impossible à passer",
+        "Choc, fièvre ; hernie connue, anémie"
+       ]
+      ],
+      [
+       "Premiers gestes",
+       [
+        "!À jeun, remplissage, oxygène, lactate, groupe",
+        "!ECG et troponine : infarctus à éliminer",
+        "!Sonde gastrique ; échec : sous endoscopie, sans forcer"
+       ]
+      ],
+      [
+       "Explorer",
+       [
+        "!Scanner injecté : contenu, volvulus, paroi",
+        "!Gravité : paroi non rehaussée, gaz pariétal, pneumomédiastin, pneumopéritoine",
+        "Endoscopie : vider, détordre, juger la muqueuse"
+       ]
+      ],
+      [
+       "Décider",
+       [
+        "!Nécrose, perforation, sepsis ou échec de décompression : opérer",
+        "!Décompression réussie : réparation pendant le même séjour si le terrain le permet"
+       ]
+      ],
+      [
+       "Opérer",
+       [
+        "!Cœlioscopie si stable, laparotomie sinon",
+        "!Réduire doucement, juger l'estomac, réséquer la nécrose",
+        "!Retirer le sac, 2 cm d'œsophage abdominal, fermer les piliers",
+        "!Gastropexie si pas de valve ou malade fragile",
+        "Pas de prothèse synthétique en milieu souillé",
+        "Pièces en anatomopathologie"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "Fuite, médiastinite, pneumothorax, pneumopathie, récidive"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Décrire la myotomie de Heller avec valve de Dor par cœlioscopie.",
+     "course": [
+      "achalasie"
+     ],
+     "plan": [
+      [
+       "Avant",
+       [
+        "!Cancer éliminé par endoscopie, manométrie faite",
+        "!Régime liquide, œsophage vidé, séquence rapide"
+       ]
+      ],
+      [
+       "Installation et exposition",
+       [
+        "!Jambes écartées, tête relevée, cinq trocarts",
+        "!Membrane phréno-œsophagienne ouverte en avant, vague antérieur repéré",
+        "Graisse du cardia retirée, œsophage abaissé"
+       ]
+      ],
+      [
+       "Myotomie",
+       [
+        "!Fibres longitudinales puis circulaires, jusqu'à la muqueuse qui bombe",
+        "!6 à 7 cm sur l'œsophage, 2 à 3 cm sur l'estomac",
+        "!Énergie loin de la muqueuse",
+        "Berges écartées sur environ un tiers de la circonférence"
+       ]
+      ],
+      [
+       "Contrôle",
+       [
+        "!Endoscopie, test à l'air ou au bleu",
+        "!Brèche : suture, nouveau test, couverture par la valve"
+       ]
+      ],
+      [
+       "Valve de Dor",
+       [
+        "!Fundus rabattu devant l'œsophage, valve de 180°",
+        "Fixée aux berges de la myotomie et aux piliers, sans tension",
+        "!Pas de Nissen"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "Reprise liquide le soir ou le lendemain",
+        "!Fièvre, tachycardie ou douleur thoracique : perforation méconnue",
+        "Reflux ; dysphagie persistante si myotomie trop courte"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Nécrose caustique de l'œsophage et de l'estomac : traitement chirurgical en urgence.",
+     "course": [
+      "caustiques"
+     ],
+     "plan": [
+      [
+       "Poser l'indication",
+       [
+        "!Scanner injecté 3 à 6 heures après l'ingestion : absence de rehaussement",
+        "!Perforation, péritonite, médiastinite ou aggravation"
+       ]
+      ],
+      [
+       "Avant l'incision",
+       [
+        "!Voies aériennes protégées, réanimation courte, antibiotiques, sang",
+        "!Fibroscopie bronchique",
+        "Champ du cou au pubis"
+       ]
+      ],
+      [
+       "Explorer",
+       [
+        "!Laparotomie ; deux faces de l'estomac, duodénum, pancréas, côlon, grêle",
+        "Résection élargie possible ; nécrose étendue du grêle : abandon"
+       ]
+      ],
+      [
+       "Réséquer",
+       [
+        "!Toute la nécrose transmurale dès la première intervention",
+        "!Gastrectomie totale, jamais partielle",
+        "!Œsophagectomie par stripping, voie abdominale et cervicale",
+        "Récurrent gauche protégé, plèvres vérifiées, médiastin drainé"
+       ]
+      ],
+      [
+       "Terminer",
+       [
+        "!Œsophagostomie cervicale, jéjunostomie d'alimentation",
+        "!Pas de reconstruction de l'œsophage en urgence",
+        "Nécrose bronchique : patch pulmonaire par thoracotomie droite",
+        "Pièces en anatomopathologie"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "!Nécrose évolutive : scanner, reprise",
+        "Fuite du moignon duodénal, pneumopathie",
+        "!Suivi psychiatrique ; reconstruction après au moins 6 mois"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
    "id": "board-2020",
    "kind": "annale",
    "exam": "board",
