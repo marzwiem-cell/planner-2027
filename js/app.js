@@ -14,26 +14,28 @@ import * as Fo from './views-focus.js';
 import * as Q from './views-read.js';
 import * as Cy from './views-cycle.js';
 import * as Se from './views-settings.js';
-const VIEWS = { home: ['Home', 'home', H.home], study: ['Study', 'study', St.study], calendar: ['Calendar', 'calendar', C.calendar], habits: ['Habits', 'habits', K.habits], spiritual: ['Spiritual', 'spiritual', K.spiritual], care: ['Health and beauty', 'health', K.care], cycle: ['My cycle', 'cycle', Cy.cycle], finances: ['Finances', 'finance', F.finance], review: ['Weekly review', 'review', R.review], settings: ['Settings', 'settings', Se.settings] };
+import * as Lib from './lib.js';
+const VIEWS = { home: ['Home', 'home', H.home], study: ['Study', 'study', St.study], calendar: ['Calendar', 'calendar', C.calendar], habits: ['Habits', 'habits', K.habits], spiritual: ['Spiritual', 'spiritual', K.spiritual], care: ['Health and beauty', 'health', K.care], cycle: ['My cycle', 'cycle', Cy.cycle], finances: ['Finances', 'finance', F.finance], review: ['Weekly review', 'review', R.review], library: ['Library', 'library', Lib.page], settings: ['Settings', 'settings', Se.settings] };
 // Reading pages that belong to the Spiritual view.
 const READ = { mesbaha: ['Mesbaha', Q.mesbahaPage], quran: ['Quran', Q.quranPage], 'adhkar-sabah': ['Adhkar Sabah', () => Q.adhkarPage('sabah')], 'adhkar-masaa': ['Adhkar Masaa', () => Q.adhkarPage('masaa')] };
-const INPUTS = { ...H.inputs, ...St.inputs, ...K.inputs, ...F.inputs, ...R.inputs, ...Q.inputs, ...Cy.inputs, ...Se.inputs };
-const LIVE = ['cq', 'notes', 'cnotes', 'well', 'rev', 'reflect'];   // saved while typing, without redrawing the page
+const INPUTS = { ...H.inputs, ...St.inputs, ...K.inputs, ...F.inputs, ...R.inputs, ...Q.inputs, ...Cy.inputs, ...Se.inputs, ...Lib.inputs };
+const LIVE = ['cq', 'notes', 'cnotes', 'well', 'rev', 'reflect', ...Lib.live];   // saved while typing, without redrawing the page
 const $ = id => document.getElementById(id);
-const route = () => { const h = location.hash.slice(1) || 'home'; return h.startsWith('course-') ? ['study', h.slice(7)] : h === 'focus' || h.startsWith('read-') ? ['study', h] : READ[h] ? ['spiritual', h] : [VIEWS[h] ? h : 'home']; };
+const route = () => { const h = location.hash.slice(1) || 'home'; return h.startsWith('library-') ? ['library', h.slice(8)] : h.startsWith('course-') ? ['study', h.slice(7)] : h === 'focus' || h.startsWith('read-') ? ['study', h] : READ[h] ? ['spiritual', h] : [VIEWS[h] ? h : 'home']; };
 let last = '', levels = {}, updated = false, bars = [], pressed = '';
 const opened2 = new Set();   // folded days the user has opened on this page
 function draw() {
-  const [v, id] = route(), key = v + (id || ''), same = key === last, y = scrollY, f = document.activeElement, fid = same && f?.id, selr = fid && f.selectionStart !== undefined ? (() => { try { return [f.selectionStart, f.selectionEnd]; } catch { return null; } })() : null;
+  const [v, id] = route(), lib = v === 'library'; if (lib && Lib.holds(id)) return;   // an open book is never redrawn
+  const key = v + (id || ''), same = key === last, y = scrollY, f = document.activeElement, fid = same && f?.id, selr = fid && f.selectionStart !== undefined ? (() => { try { return [f.selectionStart, f.selectionEnd]; } catch { return null; } })() : null;
   const fa = same && f?.dataset?.a ? [f.dataset.a, f.dataset.p] : null;
   applyLight(+U.nowTime().slice(0, 2), S.settings.evening, season(U.today()));
-  document.body.classList.toggle('full', id === 'focus' || !!id?.startsWith('read-'));
+  document.body.classList.toggle('full', id === 'focus' || !!id?.startsWith('read-') || lib && Lib.isReader(id));
   if (!same) { K.resetDay(); Q.leaveAdhkar(); }
   const m = $('main'); bars = same ? [...m.querySelectorAll('.bar i')].map(x => x.style.width) : []; if (!same) opened2.clear(); m.classList.toggle('enter', !same);
-  m.innerHTML = (updated ? `<div class="note"><p><b>New course pages and improvements are ready.</b></p><button class="btn s" ${A('update')}>Update now</button></div>` : '') + (storageOk ? '' : '<div class="note"><p><b>This browser is not saving your data.</b> Private browsing or full storage can cause this. Save a backup in Settings before closing.</p></div>') + (READ[id] ? READ[id][1]() : id === 'focus' ? Fo.focusPage() : id?.startsWith('read-') ? Fo.readPage(id.slice(5)) : id ? St.coursePage(id) : VIEWS[v][2]());
-  document.title = (READ[id]?.[0] || VIEWS[v][0]) + ' · Planner 2027';
-  $('side').innerHTML = `<div class="brand">Planner<i>2027</i></div>` + Object.entries(VIEWS).map(([k, x]) => `<a href="#${k}" ${k === v ? 'aria-current="page"' : ''}>${icon(x[1])}${x[0]}</a>`).join('');
-  const main4 = ['home', 'study', 'calendar', 'spiritual'];
+  m.innerHTML = (updated ? `<div class="note"><p><b>New course pages and improvements are ready.</b></p><button class="btn s" ${A('update')}>Update now</button></div>` : '') + (storageOk ? '' : '<div class="note"><p><b>This browser is not saving your data.</b> Private browsing or full storage can cause this. Save a backup in Settings before closing.</p></div>') + (lib ? Lib.page(id) : READ[id] ? READ[id][1]() : id === 'focus' ? Fo.focusPage() : id?.startsWith('read-') ? Fo.readPage(id.slice(5)) : id ? St.coursePage(id) : VIEWS[v][2]());
+  document.title = (!lib && READ[id]?.[0] || VIEWS[v][0]) + ' · Planner 2027';
+  $('side').innerHTML = `<div class="brand">Planner<i>2027</i></div>` + Object.entries(VIEWS).filter(([k]) => k !== 'library' || Lib.isOn() && S.settings.library.nav !== 'off').map(([k, x]) => `<a href="#${k}" ${k === v ? 'aria-current="page"' : ''}>${icon(x[1])}${x[0]}</a>`).join('');
+  const main4 = ['home', 'study', 'calendar', 'spiritual', ...(Lib.shows('bar') ? ['library'] : [])]; $('tab').classList.toggle('six', main4.length > 4);
   $('tab').innerHTML = main4.map(k => `<a href="#${k}" ${k === v ? 'aria-current="page"' : ''}>${icon(VIEWS[k][1])}${VIEWS[k][0]}</a>`).join('') + `<button ${A('more')} ${main4.includes(v) ? '' : 'aria-current="page"'}>${icon('more')}More</button>`;
   // Water and wreath move from where they were to where they are now.
   const lv = m.querySelector('.lvl'), wr = m.querySelector('.wreath');
@@ -45,7 +47,7 @@ function draw() {
   // A small answer to the thing just ticked, once.
   if (pressed) { const e = [...m.querySelectorAll('[aria-pressed=true]')].find(x => x.dataset.a + ' ' + x.dataset.p === pressed); if (e?.matches('.tick,.sy')) e.classList.add('pop'); pressed = ''; }
   if (same) { scrollTo(0, y); const e = fid ? $(fid) : fa ? [...m.querySelectorAll(`[data-a="${fa[0]}"]`)].find(x => x.dataset.p === fa[1]) : null; if (e) { e.focus({ preventScroll: true }); if (selr) try { e.setSelectionRange(...selr); } catch { /* not a text field */ } } } else scrollTo(0, 0);
-  last = key; St.afterDraw(); Q.strandDraw(); Fo.afterDraw();
+  last = key; St.afterDraw(); Q.strandDraw(); Fo.afterDraw(); Lib.afterDraw(id, lib);
 }
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-a]'); if (!b || b.disabled) { if (e.target.closest('dialog a[href^="#"]')) $('dlg').close(); return; }
@@ -60,13 +62,14 @@ document.addEventListener('input', e => { if (LIVE.includes(e.target.dataset?.i)
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input.bare')) e.target.blur(); });
 $('dlg').addEventListener('close', () => setTimeout(draw));
 on('go', h => { location.hash = h; }); 
-on('more', () => { const d = $('dlg'); d.innerHTML = `<h2>More</h2><div class="sym" style="--n:3;margin-top:16px">${['habits', 'care', 'cycle', 'finances', 'review', 'settings'].map(k => `<a class="sy" style="color:inherit;text-decoration:none" href="#${k}">${icon(VIEWS[k][1])}${VIEWS[k][0]}</a>`).join('')}</div><h3 style="margin:20px 0 9px">Evening colours</h3><div class="chips">${[['auto', 'From 19:00'], ['on', 'Always'], ['off', 'Never']].map(([k, l]) => `<button class="chip" aria-pressed="${S.settings.evening === k}" ${A('eve-set', k)}>${l}</button>`).join('')}</div>`; d.onclick = e => { if (e.target === d) d.close(); }; d.showModal(); return false; });
+on('more', () => { const d = $('dlg'); d.innerHTML = `<h2>More</h2><div class="sym" style="--n:3;margin-top:16px">${['habits', 'care', 'cycle', 'finances', 'review', ...(Lib.shows('more') ? ['library'] : []), 'settings'].map(k => `<a class="sy" style="color:inherit;text-decoration:none" href="#${k}">${icon(VIEWS[k][1])}${VIEWS[k][0]}</a>`).join('')}</div><h3 style="margin:20px 0 9px">Evening colours</h3><div class="chips">${[['auto', 'From 19:00'], ['on', 'Always'], ['off', 'Never']].map(([k, l]) => `<button class="chip" aria-pressed="${S.settings.evening === k}" ${A('eve-set', k)}>${l}</button>`).join('')}</div>`; d.onclick = e => { if (e.target === d) d.close(); }; d.showModal(); return false; });
 addEventListener('hashchange', draw); addEventListener('planner:draw', draw); onOtherTab(draw);
 let seen = U.today() + U.nowTime().slice(0, 2);
 const fresh = () => { const n = U.today() + U.nowTime().slice(0, 2); if (n !== seen && !$('dlg').open && !document.activeElement?.matches('input,textarea,select')) { seen = n; draw(); } };
 document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && fresh()); setInterval(fresh, 60000);
 matchMedia('(min-width:861px)').addEventListener('change', draw);
-load(); St.ensurePlan(); draw();
+on('l-on', Lib.turnOn);
+load(); St.ensurePlan(); draw(); Lib.start();
 navigator.storage?.persist?.().catch(() => {});
 // A new version takes over by itself. Reload at once when nothing is in progress, otherwise offer a button.
 const opened = Date.now(); let touched = false;

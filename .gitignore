@@ -2,3 +2,7 @@ planner-backup-*.json
 starter*.json
 *.ics
 finances.csv
+library-*.zip
+library-records-*.json
+*.epub
+*.pdf

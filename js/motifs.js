@@ -10,6 +10,7 @@ const M = {
   review: '<path d="M16 14h38l10 10v45H16zM54 14v10h10M24 34h30M24 43h30M24 52h18"/><path class="g" d="M48 62C54 44 66 28 84 18c-1 17-13 31-30 37M48 62c8-13 18-24 29-34"/>',
   cycle: '<path d="M62 48A27 27 0 1 1 38 9a22 22 0 0 0 24 39z"/><path class="f" d="M62 48A27 27 0 0 1 14 52c14 10 34 9 48-4z"/><path class="g" d="M60 72C74 60 80 42 76 22M77 32c-7-2-10-7-9-13 6 1 10 6 9 13zM79 42c6-3 8-8 6-14-6 3-8 8-6 14zM74 54c-7 0-11-4-12-10 7 0 11 4 12 10z"/>',
   finance: '<path d="M8 66h76M14 66V50h10v16M32 66V40h10v26M50 66V45h10v21M68 66V28h10v38"/><path class="g" d="M14 38l20-12 18 6 24-18"/>',
+  library: '<path d="M46 30c-8-6-20-8-34-7v36c14-1 26 1 34 7 8-6 20-8 34-7V23c-14-1-26 1-34 7zM46 30v36"/><path class="f" d="M52 32c7-4 15-5 24-5v28c-9 0-17 1-24 5z"/><path d="M18 32c8 0 15 1 21 4M18 40c8 0 15 1 21 4M18 48c8 0 15 1 21 4"/><path class="g" d="M46 30c0-10 4-18 12-24M50 17c-6 0-9-3-10-8 6 0 9 3 10 8zM54 11c5 1 9-1 11-5-5-2-9-1-11 5z"/>',
   settings: '<path d="M14 24h64M14 40h64M14 56h64"/><circle cx="58" cy="24" r="5" class="f"/><circle cx="58" cy="24" r="5"/><circle cx="30" cy="40" r="5"/><circle cx="46" cy="56" r="5"/>',
 };
 export const motif = k => M[k] ? `<svg class="motif" viewBox="0 0 92 78" aria-hidden="true">${M[k]}</svg>` : '';

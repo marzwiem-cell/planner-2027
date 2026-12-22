@@ -3,3 +3,6 @@
 - Quran text by page: [quran-text by quran-ws](https://github.com/quran-ws/quran-text), CC BY 4.0, rearranged by page. Original text and fonts: King Fahd Glorious Quran Printing Complex.
 - Adhkar: [Morning-And-Evening-Adhkar-DB](https://github.com/Seen-Arabic/Morning-And-Evening-Adhkar-DB), MIT License, Copyright (c) 2024 Seen Arabic.
 - Amiri font: SIL Open Font License 1.1, Copyright 2010-2022 The Amiri Project Authors.
+- PDF reading: [PDF.js](https://github.com/mozilla/pdf.js) 6.5.438, Apache License 2.0, Mozilla Foundation (vendor/pdfjs).
+- EPUB reading: [epub.js](https://github.com/futurepress/epub.js) 0.3.93, BSD 2-Clause, and [JSZip](https://github.com/Stuk/jszip) 3.10.2, used under the MIT License (vendor/epub).
+- Book details: [Open Library](https://openlibrary.org) and Google Books, asked only when a search is made.
