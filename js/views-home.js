@@ -6,7 +6,7 @@ import { A, tick, bar, head, sheet, on, toast, field, opts } from './ui.js';
 import { TYPES, restReason, inRamadan } from './plan.js';
 import { byId } from './courses.js';
 import { focusLink } from './views-focus.js';
-import { taskRow, missed } from './views-study.js';
+import { taskRow, previewRow, missed } from './views-study.js';
 import { homeWord, homeLink, stillGoing } from './views-cycle.js';
 import { wordOf, cheer, reached } from './words.js';
 const { esc } = U;
@@ -42,7 +42,7 @@ export function mealsRow(d) { const D = day(d); return `<div class="sym" style="
 
 function reminders(d) {
   const out = [];
-  for (const e of allEvents()) { if (e.fixed) continue; const n = +(e.remind ?? 0); if (!(n > 0)) continue; const o = U.nextOccurrence(e, U.addDays(d, 1), 32); if (o && U.diff(d, o) <= n) out.push([e, o]); }
+  for (const e of allEvents()) { if (e.fixed) continue; const n = +(e.remind ?? 0); if (!(n > 0)) continue; const o = U.nextOccurrence(e, e.cat === 'birthday' ? d : U.addDays(d, 1), 32); if (o && U.diff(d, o) <= n) out.push([e, o]); }
   return out.sort((a, b) => a[1] < b[1] ? -1 : 1);
 }
 export function home() {
@@ -53,7 +53,7 @@ export function home() {
   const nx = tk.length ? '' : S.tasks.filter(t => t.status !== 'done' && t.date > d).map(t => t.date).sort()[0];
   const t3 = [0, 1, 2].map(i => D.top3[i] || { t: '', done: false }), wide = matchMedia('(min-width:861px)').matches;
   const top3 = `<section class="card"><div class="ch"><h2>Three priorities</h2></div>${t3.map((t, i) => `<div class="task ${t.done ? 'done' : ''}">${tick(t.done, 'top3', d + ',' + i, 'Priority ' + (i + 1) + ' done')}<input class="bare" id="top${i}" data-i="top3" data-p="${d},${i}" value="${esc(t.t)}" placeholder="${['What matters most today?', 'And then?', 'If there is room'][i]}" maxlength="120" aria-label="Priority ${i + 1}"></div>`).join('')}</section>`;
-  const study = `<section class="card gild"><div class="ch"><h2>${tk.length ? "Today's study" : 'Next study day'}</h2><a href="#study">Open planner</a></div>${tk.length ? `<div>${sessions(d, tk, D.min)}</div>` : `<p class="soft">${nx ? `${U.fmt(nx, { weekday: 'long', day: 'numeric', month: 'long' })}. ${rest ? 'Enjoy the time off until then.' : ''}` : 'No sessions planned.'}</p>${nx ? tasksOn(nx).slice(0, 3).map(t => taskRow(t)).join('') : ''}`}${tk.length || S.focus ? `<div style="margin-top:14px">${focusLink()}</div>` : ''}</section>`;
+  const study = `<section class="card gild"><div class="ch"><h2>${tk.length ? "Today's study" : 'Next study day'}</h2><a href="#study">Open planner</a></div>${tk.length ? `<div>${sessions(d, tk, D.min)}</div>` : `<p class="soft">${nx ? `${U.fmt(nx, { weekday: 'long', day: 'numeric', month: 'long' })}. ${rest ? 'Enjoy the time off until then.' : ''}` : 'No sessions planned.'}</p>${nx === U.addDays(d, 1) ? tasksOn(nx).slice(0, 3).map(previewRow).join('') : ''}`}${tk.length || S.focus ? `<div style="margin-top:14px">${focusLink()}</div>` : ''}</section>`;
   const coming = `<section class="card"><div class="ch"><h2>Coming up</h2><a href="#calendar">Calendar</a></div>${ev.map(e => evRow(e, d, d)).join('')}${up.filter(x => x.d > d && x.e.cat !== 'exam').slice(0, wide ? 5 : 3).map(x => evRow(x.e, x.d, d)).join('') || (ev.length ? '' : empty('No dates yet. Birthdays and appointments will appear here.', 'cup'))}<button class="lk" ${A('ev-new', d)}>${icon('plus')}Add a date</button></section>`;
   const prayer = `<section class="card anchor" id="h-prayer"><div class="ch"><h2>Prayer and Quran</h2><a href="#spiritual">${quranPages(d)}${quranRests(d) ? '' : ` of ${5 * quranPer(d)}`} pages</a></div>${prayerCards(d)}<div class="row sp"><a class="lk" href="#quran">Read the Quran, page ${S.read.page}${icon('right')}</a>${beadsLink}</div>${D.min ? '' : adhkar(d)}</section>`;
   const care = `<section class="card anchor" id="h-care"><div class="ch"><h2>${D.min ? 'Basic care' : 'Care ritual'}</h2><a href="#care">Open</a></div>${beautyCard(d)}</section>`;
@@ -71,8 +71,8 @@ export function home() {
 }
 const PROMPTS = ['What went well today?', 'What did I learn?', 'What would I like to improve tomorrow?'];
 export const promptOf = d => PROMPTS[Math.round(Date.parse(d + 'T00:00:00Z') / 864e5) % 3];
-// The exams still ahead, as one quiet line of days.
-export const strip = d => { const l = S.settings.exams.filter(e => e.date >= d).sort((a, b) => a.date < b.date ? -1 : 1).slice(0, 2); return l.length ? `<nav class="strip" aria-label="Examinations">${l.map(e => { const n = U.diff(d, e.date); return `<a href="#study"><span class="num">${n}</span><span><small>${n === 1 ? 'day to' : 'days to'}</small><b>${esc(e.name)}</b></span></a>`; }).join('')}</nav>` : ''; };
+// Only the first exam to come. The next one takes its place the day after.
+export const strip = d => { const l = S.settings.exams.filter(e => e.date >= d).sort((a, b) => a.date < b.date ? -1 : 1).slice(0, 1); return l.length ? `<nav class="strip" aria-label="Next examination">${l.map(e => { const n = U.diff(d, e.date); return `<a href="#study"><span class="num">${n || 'Today'}</span><span><small>${!n ? 'is the day of' : n === 1 ? 'day to' : 'days to'}</small><b>${esc(e.name)}</b></span><small>${U.short(e.date)}</small></a>`; }).join('')}</nav>` : ''; };
 const GL = [['prayers', 'Prayers', 'spiritual', 'h-prayer'], ['quran', 'Quran', 'quran', 'h-prayer'], ['water', 'Water', 'glass', 'h-water'], ['walk', 'Walk', 'walk', 'h-walk'], ['beauty', 'Care', 'care', 'h-care']];
 const glance = (d, sc) => `<div class="glance" role="group" aria-label="Habits at a glance">${GL.map(([k, l, ic, id]) => { const p = sc.parts.find(x => x.k === k), r = p ? p.r : 0, off = k === 'prayers' && onPeriod(d) || k === 'quran' && quranRests(d); return `<button ${A('glance', id)} ${off ? 'class="off"' : ''} aria-label="${l}, ${off ? 'resting' : Math.round(r * 100) + '%'}"><span><svg viewBox="0 0 50 50" width="50" height="50" aria-hidden="true"><circle cx="25" cy="25" r="22"/>${r ? `<circle cx="25" cy="25" r="22" stroke-dasharray="${(138.2 * r).toFixed(1)} 139"/>` : ''}</svg>${icon(ic)}</span>${l}</button>`; }).join('')}</div>`;
 on('glance', id => { document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return false; });

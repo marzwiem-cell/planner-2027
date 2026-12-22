@@ -5,13 +5,13 @@ import { icon, cat, EVENT_CATS } from './icons.js';
 import { A, head, sheet, on, toast, field, opts, download } from './ui.js';
 import { eventsOn, evRow, upcoming, strip } from './views-home.js';
 import { restReason, inRamadan } from './plan.js';
-import { taskRow, title as courseTitle } from './views-study.js';
+import { taskRow, previewRow, title as courseTitle } from './views-study.js';
 const { esc } = U;
 let mode = 'month', cur = null, sel = null;
 const ex = d => S.settings.exams.filter(e => e.date === d).map(e => ({ id: 'x', title: e.name + ' examination', cat: 'exam', fixed: true }));
 const all = d => [...ex(d), ...eventsOn(d)];
 const chip = e => `<span class="ev" style="--c:${cat(e)[1]}">${icon(cat(e)[2])}<span>${e.time ? esc(e.time) + ' ' : ''}${esc(e.title)}</span></span>`;
-const agenda = d => { const l = all(d), t = tasksOn(d), r = restReason(S.settings, S.events, d); return `<section class="card"><div class="ch"><h2>${U.fmt(d)}</h2></div>${r || inRamadan(S.settings, d) ? `<p class="soft sm" style="margin-bottom:8px">${[r && esc(r), inRamadan(S.settings, d) && 'Ramadan, expected dates'].filter(Boolean).join('. ')}</p>` : ''}${l.map(e => evRow(e, d, d).replace(/<span class="tag">.*?<\/span><\/button>/, `<span class="tag n">${cat(e)[0]}</span></button>`)).join('')}${t.length ? `<h3 style="margin:14px 0 4px">Study</h3>${t.map(x => taskRow(x)).join('')}` : ''}${!l.length && !t.length ? empty('A free day.') : ''}<button class="btn s" style="margin-top:14px" ${A('ev-new', d)}>${icon('plus')}Add an event</button></section>`; };
+const agenda = d => { const l = all(d), t = tasksOn(d), r = restReason(S.settings, S.events, d); return `<section class="card"><div class="ch"><h2>${U.fmt(d)}</h2></div>${r || inRamadan(S.settings, d) ? `<p class="soft sm" style="margin-bottom:8px">${[r && esc(r), inRamadan(S.settings, d) && 'Ramadan, expected dates'].filter(Boolean).join('. ')}</p>` : ''}${l.map(e => evRow(e, d, d).replace(/<span class="tag">.*?<\/span><\/button>/, `<span class="tag n">${cat(e)[0]}</span></button>`)).join('')}${t.length ? `<h3 style="margin:14px 0 4px">Study</h3>${t.map(x => d > U.today() ? previewRow(x) : taskRow(x)).join('')}` : ''}${!l.length && !t.length ? empty('A free day.') : ''}<button class="btn s" style="margin-top:14px" ${A('ev-new', d)}>${icon('plus')}Add an event</button></section>`; };
 export function calendar() {
   const t = U.today(); cur ??= t; sel ??= t;
   const [y, m] = cur.split('-').map(Number), first = `${cur.slice(0, 7)}-01`;
@@ -37,7 +37,7 @@ const form = e => field('Title', `<input name="title" required maxlength="120" v
 const read = f => { if (!f.title.trim()) return 'Give the event a title.'; if (!U.isDate(f.date)) return 'Choose a valid date.'; if (f.end && f.end < f.date) return 'The last day is before the first.'; if (f.until && f.until < f.date) return 'The repeat stops before the event begins.'; return { ...f, title: f.title.trim(), noStudy: !!f.noStudy }; };
 const saved = (e, before) => { save(); sel = e.date; if (e.noStudy || before?.noStudy) toast('Saved. Use “Rebuild my plan” in Settings to move study off that day.'); else toast('Saved'); };
 on('ev-new', d => { const s = sheet('New event', form({ title: '', date: d || U.today(), time: '', cat: 'personal', notes: '' }), f => { const r = read(f); if (typeof r === 'string') return r; const e = { id: U.uid(), ...r }; S.events.push(e); saved(e); });
-  s.querySelector('[name=cat]').onchange = x => { if (['birthday', 'anniversary'].includes(x.target.value)) { s.querySelector('[name=repeat]').value = 'yearly'; s.querySelector('[name=remind]').value = '3'; } }; });
+  s.querySelector('[name=cat]').onchange = x => { if (['birthday', 'anniversary'].includes(x.target.value)) { s.querySelector('[name=repeat]').value = 'yearly'; s.querySelector('[name=remind]').value = '7'; } }; });
 on('ev-edit', id => { const e = S.events.find(x => x.id === id); if (!e) return; sheet('Edit event', form(e), f => { const r = read(f); if (typeof r === 'string') return r; const b = { ...e }; Object.assign(e, r); saved(e, b); }, { extra: `<button type="button" class="btn q" ${A('ev-del', id)}>Delete</button>` }); });
 on('ev-del', id => { const b = S.events; S.events = b.filter(e => e.id !== id); save(); document.getElementById('dlg').close(); toast('Event deleted', () => { S.events = b; save(); dispatchEvent(new Event('planner:draw')); }); });
 on('ics', () => {
@@ -48,7 +48,8 @@ on('ics', () => {
     if (e.time) { const z = new Date(`${e.date}T${e.time}:00+01:00`), f = x => x.toISOString().replace(/[-:]|\.\d+/g, ''); out.push(`DTSTART:${f(z)}`, `DTEND:${f(new Date(+z + 36e5))}`); } else out.push(`DTSTART;VALUE=DATE:${c(e.date)}`, `DTEND;VALUE=DATE:${c(U.addDays(e.end || e.date, 1))}`);
     if (e.repeat && e.repeat !== 'none') out.push(`RRULE:FREQ=${e.repeat.toUpperCase()}${e.until ? ';UNTIL=' + c(e.until) + (e.time ? 'T235959Z' : '') : ''}`);
     if (e.notes) out.push(`DESCRIPTION:${q(e.notes)}`);
-    if (e.remind !== '' && e.remind !== undefined) out.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${q(e.title)}`, `TRIGGER:${e.time ? `-P${+e.remind}D` : +e.remind ? `-P${+e.remind - 1}DT15H` : 'PT9H'}`, 'END:VALARM');
+    // A birthday rings at each step from its first reminder to the day itself.
+    if (e.remind !== '' && e.remind !== undefined) for (const n of e.cat === 'birthday' ? [...new Set([+e.remind, 7, 3, 1, 0])].filter(n => n <= +e.remind) : [+e.remind]) out.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${q(e.title)}`, `TRIGGER:${e.time ? `-P${n}D` : n ? `-P${n - 1}DT15H` : 'PT9H'}`, 'END:VALARM');
     out.push('END:VEVENT');
   }
   out.push('END:VCALENDAR'); download('planner-dates.ics', out.join('\r\n'), 'text/calendar'); toast('Calendar file saved. Open it to add your dates with their alarms.'); return false;
