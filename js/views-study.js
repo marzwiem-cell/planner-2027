@@ -72,8 +72,8 @@ export function coursePage(id) {
   const x = course(id), sess = S.tasks.filter(t => t.course === id).sort((a, b) => a.date < b.date ? -1 : 1), body = cache[id];
   if (body === undefined) { cache[id] = null; fetch(`data/courses/${id}.md`).then(r => r.ok ? r.text() : '').then(t => { cache[id] = t.trimStart().startsWith('## ') ? md(t) : false; }).catch(() => { cache[id] = undefined; }).finally(() => { if (location.hash === '#course-' + id && cache[id] !== undefined) dispatchEvent(new Event('planner:draw')); }); }
   return `<a class="lk" href="#study">${icon('left')}Study</a>` + head(`<span lang="fr">${esc(c.title)}</span>`, `<span lang="fr">${c.group}</span>${c.ep ? `. Appeared in the ${c.ep} papers.` : ''}`) +
-  `<div class="g lay" style="grid-template-columns:minmax(0,1fr) 300px;align-items:start"><div class="stack"><article class="card md" lang="fr" style="max-width:none">${body ? body.html : body === false ? '<h2>Cours en préparation</h2><p lang="en">The researched page for this course has not been written yet. You can already track it, plan revisions and keep your own notes.</p>' : '<p class="soft">…</p>'}</article></div>
-  <aside class="stack" style="order:0"><section class="card stack"><h2>My tracking</h2><div class="chips" role="group" aria-label="Status">${Object.entries(STATUS).map(([k, l]) => `<button class="chip" aria-pressed="${x.status === k}" ${A('cstatus', id + ',' + k)}>${l}</button>`).join('')}</div>
+  `<div class="g lay" style="grid-template-columns:minmax(0,1fr) 300px;align-items:start"><div class="stack"><nav class="jump" aria-label="Sections of this course"><button class="chip only-s" ${A('jump', 'track')}>My tracking</button>${body ? body.toc.map((h, i) => `<button class="chip" lang="fr" ${A('jump', 's' + (i + 1))}>${esc(h)}</button>`).join('') : ''}</nav><article class="card md" lang="fr" style="max-width:none">${body ? body.html : body === false ? '<h2>Cours en préparation</h2><p lang="en">The researched page for this course has not been written yet. You can already track it, plan revisions and keep your own notes.</p>' : '<p class="soft">…</p>'}</article></div>
+  <aside class="stack" id="track" style="order:0"><section class="card stack"><h2>My tracking</h2><div class="chips" role="group" aria-label="Status">${Object.entries(STATUS).map(([k, l]) => `<button class="chip" aria-pressed="${x.status === k}" ${A('cstatus', id + ',' + k)}>${l}</button>`).join('')}</div>
   ${field('Date studied', `<input type="date" id="cd" data-i="cdate" data-p="${id}" value="${x.studied}">`)}
   <div class="en"><p class="soft sm" style="margin-bottom:6px">Mastery</p><div class="row gap8">${[1, 2, 3, 4, 5].map(n => `<button aria-pressed="${x.mastery >= n}" ${A('mastery', id + ',' + n)} aria-label="Mastery ${n} of 5">${n}</button>`).join('')}</div></div>
   <button class="chip" style="justify-self:start" aria-pressed="${x.flag}" ${A('cflag', id)}>${x.flag ? 'Flagged as difficult' : 'Flag as difficult'}</button>
@@ -84,6 +84,7 @@ export function coursePage(id) {
 }
 const setC = (id, o) => { S.courses[id] = { ...course(id), ...o }; save(); };
 const find = id => S.tasks.find(t => t.id === id);
+on('jump', id => { const e = document.getElementById(id); e?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return false; });
 on('stab', k => { tab = k; }); on('sfilt', k => { filt = k; }); on('sweek', n => { week = U.addDays(week, +n); });
 on('redistribute', redistribute);
 on('task', id => {
