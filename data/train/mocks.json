@@ -2014,6 +2014,345 @@
    ]
   },
   {
+   "id": "blanc-6",
+   "kind": "blanc",
+   "exam": "board",
+   "title": "Practice paper 6",
+   "qs": [
+    {
+     "q": "Adénocarcinome gastrique : bilan préthérapeutique et stratégie selon le stade.",
+     "course": [
+      "cancer-estomac"
+     ],
+     "plan": [
+      [
+       "Affirmer",
+       [
+        "!Endoscopie : siège, distance au cardia et au pylore, 6 à 10 biopsies",
+        "Linite : biopsies parfois négatives, à répéter profondément"
+       ]
+      ],
+      [
+       "Extension",
+       [
+        "!Scanner thoraco-abdomino-pelvien",
+        "Écho-endoscopie : lésion superficielle ou doute T et N",
+        "!Cœlioscopie diagnostique avant traitement périopératoire",
+        "Cytologie positive : M1"
+       ]
+      ],
+      [
+       "Biologie de la tumeur et terrain",
+       [
+        "!HER2, PD-L1, CLDN18.2, MMR",
+        "Nutrition, albumine, anémie, cœur ; gène CDH1 si forme diffuse jeune ou familiale",
+        "!RCP"
+       ]
+      ],
+      [
+       "Formes superficielles",
+       [
+        "!T1a sélectionné : dissection sous-muqueuse endoscopique",
+        "T1 non éligible : gastrectomie avec curage D1 ou D1+"
+       ]
+      ],
+      [
+       "cT2 et plus, ou N+, M0",
+       [
+        "!FLOT périopératoire, avec durvalumab si disponible",
+        "!Gastrectomie avec curage D2, au moins 16 ganglions",
+        "!4/5 si marge proximale suffisante, totale sinon ; 3 cm si forme expansive, 5 cm si infiltrante",
+        "!Pièce orientée en anatomopathologie"
+       ]
+      ],
+      [
+       "Métastatique",
+       [
+        "!Traitement systémique selon les biomarqueurs",
+        "Obstruction : dérivation ou prothèse ; hémorragie : endoscopie, embolisation, radiothérapie"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Péritonite postopératoire : diagnostic et prise en charge.",
+     "course": [
+      "peritonite-postop"
+     ],
+     "plan": [
+      [
+       "Y penser",
+       [
+        "!Défaillance d'organe nouvelle ou aggravée, sans autre cause évidente",
+        "!Défense parfois absente ; pas d'amélioration vers J4 ou J5"
+       ]
+      ],
+      [
+       "Confirmer",
+       [
+        "!Scanner injecté si patient stable",
+        "!Un scanner non contributif n'élimine pas l'infection",
+        "!Choc, péritonite ou liquide digestif : reprise même sans scanner",
+        "Hémocultures, NFS, CRP, lactates, créatinine"
+       ]
+      ],
+      [
+       "Réanimer et traiter l'infection",
+       [
+        "!Réanimation en même temps que la préparation du bloc",
+        "!Antibiotiques selon le risque de résistance ; bactéries et levures dans les prélèvements"
+       ]
+      ],
+      [
+       "Choisir",
+       [
+        "!Collection localisée, patient stable : drainage guidé",
+        "!Péritonite diffuse : relaparotomie précoce"
+       ]
+      ],
+      [
+       "Opérer",
+       [
+        "!Voir chaque suture et chaque anastomose ; test à l'air ou au bleu",
+        "!Pas d'anastomose en plein sepsis : stomie ou démontage",
+        "Moignon duodénal : intuber, drainer, jéjunostomie",
+        "Toilette de 6 à 15 litres, gros drains",
+        "Pièces en anatomopathologie"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "!8 jours d'antibiotiques si source contrôlée, d'après DURAPOP",
+        "!Relaparotomie à la demande en général",
+        "Nutrition, abcès résiduel, fistule, stomie à haut débit"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Ulcère duodénal hémorragique : prise en charge de la récidive après traitement endoscopique.",
+     "course": [
+      "ulcere-hemorragique"
+     ],
+     "plan": [
+      [
+       "Réanimer",
+       [
+        "!Deux voies de gros calibre, groupe, correction de l'hémostase",
+        "!Transfuser sous 7 g/dl, ou jusqu'à 8 g/dl si maladie cardiovasculaire ; le choc n'attend pas ce chiffre"
+       ]
+      ],
+      [
+       "Deuxième endoscopie",
+       [
+        "!Nouvelle hémostase ; clip monté sur capuchon à considérer",
+        "!Adrénaline jamais seule",
+        "IPP à forte dose pendant 72 heures"
+       ]
+      ],
+      [
+       "Embolisation",
+       [
+        "!Après échec endoscopique, surtout si comorbidités",
+        "Plus de récidives que la chirurgie, moins de complications, mortalité sans différence significative"
+       ]
+      ],
+      [
+       "Chirurgie",
+       [
+        "!Échec ou absence d'embolisation, instabilité, perforation associée"
+       ]
+      ],
+      [
+       "Technique",
+       [
+        "!Médiane, incision longitudinale à cheval sur le duodénum et l'antre, ulcère comprimé au doigt",
+        "!Artère gastroduodénale : points à 12 heures et à 6 heures, point en U médial",
+        "!Points peu profonds : voie biliaire principale en arrière",
+        "!Fermeture en travers",
+        "Ulcère de plus de 3 cm ou suture impossible : antrectomie et anse en Y",
+        "Pièce ou biopsies en anatomopathologie"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "!H. pylori traité et contrôlé, AINS arrêtés",
+        "Complications : récidive, fuite duodénale, sténose, plaie biliaire"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Sténose ulcéreuse du pylore et du bulbe : conduite à tenir.",
+     "course": [
+      "ulcere-stenosant"
+     ],
+     "plan": [
+      [
+       "Éliminer un cancer",
+       [
+        "!Première cause d'obstruction gastrique : 50 à 80 % des cas",
+        "!Estomac vidé, endoscopie avec biopsies multiples, H. pylori",
+        "!Scanner injecté"
+       ]
+      ],
+      [
+       "Préparer",
+       [
+        "!Pas de chirurgie en urgence",
+        "!Sonde gastrique, correction hydroélectrolytique avant l'anesthésie, nutrition, IPP"
+       ]
+      ],
+      [
+       "Traiter la cause",
+       [
+        "!Éradiquer H. pylori, arrêter les AINS"
+       ]
+      ],
+      [
+       "Dilater",
+       [
+        "!Sténose courte : ballon, but de 15 mm, plusieurs séances",
+        "Perforation : 3 à 7 %"
+       ]
+      ],
+      [
+       "Opérer",
+       [
+        "!Échec ou impossibilité de la dilatation, complication, doute sur un cancer",
+        "!Palper la sténose, extemporané si masse suspecte",
+        "!Vagotomie tronculaire et gastrojéjunostomie large et déclive",
+        "!Antrectomie si ulcère gastrique, prépylorique ou doute de cancer",
+        "Pas d'antrectomie si bulbe très inflammatoire ou dénutrition sévère",
+        "Nerfs et prélèvements en anatomopathologie"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "Vidange retardée, fuite, ulcère anastomotique",
+        "Contrôle de l'éradication, histologie"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Adénocarcinome du cardia : classification et choix de l'intervention.",
+     "course": [
+      "cancer-cardia"
+     ],
+     "plan": [
+      [
+       "Classer",
+       [
+        "!Siewert, selon le milieu de la tumeur",
+        "!I : 1 à 5 cm au-dessus de la jonction",
+        "!II : 1 cm au-dessus à 2 cm au-dessous",
+        "!III : 2 à 5 cm au-dessous",
+        "Classer avant tout traitement"
+       ]
+      ],
+      [
+       "Compléter le bilan",
+       [
+        "!Scanner thoraco-abdomino-pelvien ou TEP ; cœlioscopie si T3 ou T4 très gastrique",
+        "Biomarqueurs, nutrition, EFR, échographie cardiaque"
+       ]
+      ],
+      [
+       "Traitement périopératoire",
+       [
+        "!cT2 et plus ou N+, M0 : FLOT, durvalumab si disponible",
+        "ESOPEC : survie à 5 ans de 50,6 % contre 38,7 % après CROSS"
+       ]
+      ],
+      [
+       "Choisir l'opération",
+       [
+        "!Siewert I : œsophagectomie transthoracique, Lewis Santy",
+        "!Siewert III : gastrectomie totale élargie au bas œsophage",
+        "!Siewert II : l'une ou l'autre, décision en RCP, pas de preuve définitive",
+        "Pour l'œsophagectomie : extension œsophagienne, ganglions du médiastin",
+        "Pour la gastrectomie : extension gastrique, fonction respiratoire limitée"
+       ]
+      ],
+      [
+       "Points clés",
+       [
+        "!Plastie sur l'artère gastroépiploïque droite, sans tension ni rotation",
+        "!Gastrectomie élargie : extemporané de la tranche ; envahie, passer par le thorax",
+        "Pièce orientée en anatomopathologie"
+       ]
+      ],
+      [
+       "Craindre",
+       [
+        "!Fistule : scanner opacifié et endoscopie",
+        "Pneumopathie, arythmie, chylothorax, nécrose de la plastie"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Décrire le bypass gastrique en Y par cœlioscopie.",
+     "course": [
+      "obesite"
+     ],
+     "plan": [
+      [
+       "Avant",
+       [
+        "!H. pylori éradiqué, tabac arrêté, décision en RCP",
+        "Appuis protégés, antibioprophylaxie, HBPM",
+        "!Sonde gastrique retirée avant tout agrafage"
+       ]
+      ],
+      [
+       "Anse",
+       [
+        "!Repérer l'angle de Treitz, couper le jéjunum à 30 à 50 cm",
+        "!Anse alimentaire de 75 cm, ou 150 cm si IMC de 50 ou plus",
+        "!Anastomose jéjuno-jéjunale latéro-latérale, point anti-coudure",
+        "!Brèche mésojéjunale fermée au fil non résorbable",
+        "Épiploon fendu, anse montée devant le côlon"
+       ]
+      ],
+      [
+       "Poche",
+       [
+        "!Agrafage horizontal, puis vertical vers l'angle de His",
+        "!Poche de 15 à 30 mL, sans fundus"
+       ]
+      ],
+      [
+       "Anastomose gastro-jéjunale",
+       [
+        "!Anse montée sans torsion ni tension",
+        "!Diamètre de 12 à 14 mm",
+        "!Test à l'air sous sérum"
+       ]
+      ],
+      [
+       "Finir",
+       [
+        "!Espace de Petersen fermé",
+        "Orifices larges fermés, drain selon l'équipe"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "!IPP au moins 1 mois, acide ursodésoxycholique 6 mois, vitamines à vie",
+        "!Fistule, hernie interne, ulcère anastomotique, sténose"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
    "id": "board-2020",
    "kind": "annale",
    "exam": "board",
