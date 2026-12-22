@@ -68,7 +68,7 @@ on('eve-set', k => { S.settings.evening = k; save(); });
 const kids = () => [...document.querySelectorAll('#rd > *')];
 let shown = '', saveT;
 export function readPage(id) {
-  const c = byId[id], b = c && courseBody(id); shown = '';
+  const c = byId[id], b = c && courseBody(id);
   if (!c || b === false) return head('Page not ready yet', '', '<a class="btn o" href="#study">Back to Study</a>');
   return `<div class="rbar"><i id="rprog"></i><a class="ib" href="#course-${id}" aria-label="Close the reading view">${icon('close')}</a><button class="rsec" lang="fr" ${A('r-toc', id)}><b>${esc(c.title)}</b><span id="rsec">Contents</span></button><button class="ib" ${A('r-size', -1)} aria-label="Smaller text"><span style="font-size:15px">A</span></button><button class="ib" ${A('r-size', 1)} aria-label="Larger text"><span style="font-size:23px">A</span></button><button class="ib" ${A('eve')} aria-label="Change between day and evening colours">${icon('isha')}</button></div>
   <article class="md rd" lang="fr" id="rd" style="font-size:${U.clamp(+S.read.text || 18, 14, 28)}px">${b ? b.html : '<p class="soft">…</p>'}</article>`;
@@ -83,7 +83,8 @@ on('r-jump', n => { aim = 's' + n; document.getElementById('dlg').close(); retur
 const rid = () => location.hash.startsWith('#read-') ? location.hash.slice(6) : '';
 const where = () => { const k = kids(), i = firstSeen(k), s = k.slice(0, i + 1).filter(e => e.tagName === 'H2').pop(), max = document.documentElement.scrollHeight - innerHeight, e = document.getElementById('rsec'), p = document.getElementById('rprog'); if (e && s) e.textContent = s.textContent; if (p) p.style.width = (max > 0 ? Math.min(100, 100 * scrollY / max) : 0) + '%'; return { i, s: s?.textContent || '', off: k[i] ? Math.max(0, Math.min(.95, (barH + 8 - k[i].getBoundingClientRect().top) / (k[i].offsetHeight || 1))) : 0 }; };
 export function afterDraw() {
-  const id = rid(); if (!id || !kids().length || !courseBody(id)) return;
+  const id = rid(); if (shown !== id) shown = '';
+  if (!id || !kids().length || !courseBody(id)) return;
   if (shown !== id) { shown = id; const p = course(id).place; if (p?.i > 0) setTimeout(() => { toBlock(p.i, p.off); where(); }, 30); }
   if (aim) { toBlock(kids().findIndex(e => e.id === aim)); aim = ''; }
   setTimeout(where, 40);
