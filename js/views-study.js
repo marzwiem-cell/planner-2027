@@ -116,14 +116,24 @@ const find = id => S.tasks.find(t => t.id === id);
 on('jump', id => { const e = document.getElementById(id); e?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return false; });
 on('stab', k => { tab = k; }); on('sfilt', k => { filt = k; }); on('sweek', n => { week = U.addDays(week, +n); });
 on('redistribute', redistribute);
-on('task', id => {
-  const t = find(id); if (!t) return; t.status = t.status === 'done' ? 'todo' : 'done'; if (t.status !== 'done') delete t.actual;
+// Marks one task and brings its course up to date.
+function mark(t, done) {
+  t.status = done ? 'done' : 'todo'; if (!done) delete t.actual;
   if (t.course && t.type === 'learn') {
     const l = S.tasks.filter(x => x.course === t.course && x.type === 'learn'), n = l.filter(x => x.status === 'done').length;
     setC(t.course, n === l.length ? { status: 'done', studied: U.today() } : { status: n ? 'doing' : 'new', ...(n ? {} : { studied: '' }) });
   }
   save();
-  if (t.status === 'done') { const l = tasksOn(U.today()); cheer(l.length > 1 && l.includes(t) && l.every(x => x.status === 'done') ? 'studyday' : ['recall', 'weekly', 'final', 'oral', 'mcq'].includes(t.type) ? 'recall' : ['written', 'long', 'case', 'mock'].includes(t.type) ? 'hard' : 'study'); }
+}
+const dayDone = t => { const l = tasksOn(U.today()); return l.length > 1 && l.includes(t) && l.every(x => x.status === 'done'); };
+// One tap for a whole session, whatever it holds.
+on('ses-done', a => {
+  const [d, slot] = a.split(','), l = tasksOn(d).filter(t => t.slot === +slot && t.status !== 'done'); if (!l.length) return; const was = structuredClone(S.courses);
+  l.forEach(t => mark(t, true)); toast(S.settings.kind ? praise(dayDone(l[0]) ? 'studyday' : l.some(t => ['learn', 'deepen'].includes(t.type)) ? 'study' : 'recall') : 'Session done', () => { l.forEach(t => { t.status = 'todo'; delete t.actual; }); S.courses = was; save(); dispatchEvent(new Event('planner:draw')); });
+});
+on('task', id => {
+  const t = find(id); if (!t) return; mark(t, t.status !== 'done');
+  if (t.status === 'done') { cheer(dayDone(t) ? 'studyday' : ['recall', 'weekly', 'final', 'oral', 'mcq'].includes(t.type) ? 'recall' : ['written', 'long', 'case', 'mock'].includes(t.type) ? 'hard' : 'study'); }
   if (t.status === 'done' && ['learn', 'recall', 'deepen'].includes(t.type) && !S.tasks.some(x => x !== t && x.course === t.course && x.type === t.type && x.date === t.date && x.status !== 'done')) rate(t.course);
 });
 const rate = id => sheet('How well do you know it now?', `${S.settings.kind ? `<p class="kind">${praise('study')}</p>` : ''}<p class="soft" lang="fr">${esc(byId[id].title)}</p><p>1 means I need to see it again soon. 5 means I could present it tomorrow. Your answer sets how often it returns.</p><div class="en row gap8">${[1, 2, 3, 4, 5].map(n => `<button type="button" ${A('mastery', id + ',' + n + ',close')} aria-pressed="${course(id).mastery === n}">${n}</button>`).join('')}</div>`, null, { extra: `<button type="button" class="lk" ${A('close')}>Not now</button>` });
