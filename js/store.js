@@ -1,4 +1,5 @@
 import { today, isDate } from './util.js';
+import { inPeriod } from './cycle.js';
 const KEY = 'planner2027';
 export const PRAYERS = [['fajr', 'Fajr'], ['dhuhr', 'Dhuhr'], ['asr', 'Asr'], ['maghrib', 'Maghrib'], ['isha', 'Isha']];
 export const defaults = () => ({
@@ -15,9 +16,9 @@ export const defaults = () => ({
     pm: [['cleanser', 'Cleanser'], ['serum', 'Serum'], ['moisturizer', 'Moisturizer']],
     weekly: [['exfoliant', 'Gentle exfoliation', 6]],
     weights: { study: 3, prayers: 2, quran: 1, adhkar: 1, water: 1, walk: 1, beauty: 1, top3: 1, meals: 1 },
-    showWellbeing: false, evening: 'auto', garden: true, reflect: true,
+    showWellbeing: false, evening: 'auto', garden: true, reflect: true, kind: true,
   },
-  days: {}, courses: {}, tasks: [], planV: 0, read: { page: 1, size: 28, text: 18 }, mesbaha: { cur: 'istighfar', n: {}, goal: {} }, focus: null, unplaced: [], events: [], weeks: {}, mocks: [], lastBackup: '',
+  days: {}, courses: {}, tasks: [], planV: 0, read: { page: 1, size: 28, text: 18 }, mesbaha: { cur: 'istighfar', n: {}, goal: {} }, cycle: { periods: [], log: {}, len: 28, days: 5, pauseQuran: false, home: true }, focus: null, unplaced: [], events: [], weeks: {}, mocks: [], lastBackup: '',
   fin: { on: false, currency: 'TND', fx: {}, tx: [], cats: ['Housing', 'Food', 'Transport', 'Healthcare', 'Beauty and personal care', 'Shopping', 'Family support', 'Gifts', 'Travel', 'Education', 'Other'], income: ['Monthly salary', 'Additional income', 'Other sources'], goals: [['emergency', 'Emergency fund', 0], ['family', 'Family support', 0], ['car', 'Car savings', 0], ['travel', 'Travel fund', 0], ['long', 'Long-term savings', 0]].map(([id, name, target]) => ({ id, name, target })) },
 });
 const obj = x => x && typeof x === 'object' && !Array.isArray(x);
@@ -36,6 +37,7 @@ export function repair(raw, base = defaults()) {
   };
   const s = merge(base, raw);
   s.events = s.events.filter(e => obj(e) && isDate(e.date));
+  s.cycle.periods = s.cycle.periods.filter(p => obj(p) && isDate(p.from) && (!p.to || isDate(p.to)));
   s.tasks = s.tasks.filter(t => obj(t) && isDate(t.date));
   s.fin.tx = s.fin.tx.filter(t => obj(t) && isDate(t.date) && isFinite(t.amount));
   for (const k in s.days) if (!isDate(k) || !obj(s.days[k])) delete s.days[k];
@@ -81,14 +83,17 @@ export const blankDay = () => ({ min: false, prayers: {}, quran: {}, adhkar: {},
 export const day = d => ({ ...blankDay(), ...(S.days[d] || {}) });
 export const editDay = (d, fn) => { const x = structuredClone(day(d)); fn(x); S.days[d] = x; save(); };
 
+// During a period, prayers are neither missed nor counted. Quran pages rest too only if that was chosen.
+export const onPeriod = d => inPeriod(S.cycle, d, today());
+export const quranRests = d => S.cycle.pauseQuran && onPeriod(d);
 // Daily completion. Each part counts by its weight; parts with nothing scheduled are left out entirely.
 export function score(d) {
   const D = day(d), s = S.settings, m = D.min, parts = [];
   const add = (k, label, done, total, unit) => { if (total > 0 && (s.weights[k] ?? 1) > 0) parts.push({ k, label, done, total, unit, w: +(s.weights[k] ?? 1), r: Math.min(1, done / total) }); };
   const st = studyOf(d);
   add('study', 'Study', st.done, st.planned, 'min');
-  add('prayers', 'Prayers', PRAYERS.filter(([p]) => D.prayers[p]).length, 5);
-  add('quran', 'Quran pages', quranPages(d), 5 * quranPer(d));
+  if (!onPeriod(d)) add('prayers', 'Prayers', PRAYERS.filter(([p]) => D.prayers[p]).length, 5);
+  if (!quranRests(d)) add('quran', 'Quran pages', quranPages(d), 5 * quranPer(d));
   add('adhkar', 'Adhkar', m ? 0 : ['sabah', 'masaa'].filter(k => D.adhkar[k]).length, m ? 0 : 2);
   add('water', 'Water', D.water.reduce((a, w) => a + w.ml, 0), s.water, 'ml');
   add('walk', 'Walking', D.walks.reduce((a, w) => a + w.m, 0), m ? s.min.walk : s.walk, 'min');

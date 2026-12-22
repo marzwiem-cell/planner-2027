@@ -12,11 +12,12 @@ import * as F from './views-finance.js';
 import * as R from './views-review.js';
 import * as Fo from './views-focus.js';
 import * as Q from './views-read.js';
+import * as Cy from './views-cycle.js';
 import * as Se from './views-settings.js';
-const VIEWS = { home: ['Home', 'home', H.home], study: ['Study', 'study', St.study], calendar: ['Calendar', 'calendar', C.calendar], habits: ['Habits', 'habits', K.habits], spiritual: ['Spiritual', 'spiritual', K.spiritual], care: ['Health and beauty', 'health', K.care], finances: ['Finances', 'finance', F.finance], review: ['Weekly review', 'review', R.review], settings: ['Settings', 'settings', Se.settings] };
+const VIEWS = { home: ['Home', 'home', H.home], study: ['Study', 'study', St.study], calendar: ['Calendar', 'calendar', C.calendar], habits: ['Habits', 'habits', K.habits], spiritual: ['Spiritual', 'spiritual', K.spiritual], care: ['Health and beauty', 'health', K.care], cycle: ['My cycle', 'cycle', Cy.cycle], finances: ['Finances', 'finance', F.finance], review: ['Weekly review', 'review', R.review], settings: ['Settings', 'settings', Se.settings] };
 // Reading pages that belong to the Spiritual view.
 const READ = { mesbaha: ['Mesbaha', Q.mesbahaPage], quran: ['Quran', Q.quranPage], 'adhkar-sabah': ['Adhkar Sabah', () => Q.adhkarPage('sabah')], 'adhkar-masaa': ['Adhkar Masaa', () => Q.adhkarPage('masaa')] };
-const INPUTS = { ...H.inputs, ...St.inputs, ...K.inputs, ...F.inputs, ...R.inputs, ...Q.inputs, ...Se.inputs };
+const INPUTS = { ...H.inputs, ...St.inputs, ...K.inputs, ...F.inputs, ...R.inputs, ...Q.inputs, ...Cy.inputs, ...Se.inputs };
 const LIVE = ['cq', 'notes', 'cnotes', 'well', 'rev', 'reflect'];   // saved while typing, without redrawing the page
 const $ = id => document.getElementById(id);
 const route = () => { const h = location.hash.slice(1) || 'home'; return h.startsWith('course-') ? ['study', h.slice(7)] : h === 'focus' || h.startsWith('read-') ? ['study', h] : READ[h] ? ['spiritual', h] : [VIEWS[h] ? h : 'home']; };
@@ -58,7 +59,7 @@ document.addEventListener('input', e => { if (LIVE.includes(e.target.dataset?.i)
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input.bare')) e.target.blur(); });
 $('dlg').addEventListener('close', () => setTimeout(draw));
 on('go', h => { location.hash = h; }); 
-on('more', () => { const d = $('dlg'); d.innerHTML = `<h2>More</h2><div class="sym" style="--n:3;margin-top:16px">${['habits', 'care', 'finances', 'review', 'settings'].map(k => `<a class="sy" style="color:inherit;text-decoration:none" href="#${k}">${icon(VIEWS[k][1])}${VIEWS[k][0]}</a>`).join('')}</div><h3 style="margin:20px 0 9px">Evening colours</h3><div class="chips">${[['auto', 'From 19:00'], ['on', 'Always'], ['off', 'Never']].map(([k, l]) => `<button class="chip" aria-pressed="${S.settings.evening === k}" ${A('eve-set', k)}>${l}</button>`).join('')}</div>`; d.onclick = e => { if (e.target === d) d.close(); }; d.showModal(); return false; });
+on('more', () => { const d = $('dlg'); d.innerHTML = `<h2>More</h2><div class="sym" style="--n:3;margin-top:16px">${['habits', 'care', 'cycle', 'finances', 'review', 'settings'].map(k => `<a class="sy" style="color:inherit;text-decoration:none" href="#${k}">${icon(VIEWS[k][1])}${VIEWS[k][0]}</a>`).join('')}</div><h3 style="margin:20px 0 9px">Evening colours</h3><div class="chips">${[['auto', 'From 19:00'], ['on', 'Always'], ['off', 'Never']].map(([k, l]) => `<button class="chip" aria-pressed="${S.settings.evening === k}" ${A('eve-set', k)}>${l}</button>`).join('')}</div>`; d.onclick = e => { if (e.target === d) d.close(); }; d.showModal(); return false; });
 addEventListener('hashchange', draw); addEventListener('planner:draw', draw); onOtherTab(draw);
 let seen = U.today() + U.nowTime().slice(0, 2);
 const fresh = () => { const n = U.today() + U.nowTime().slice(0, 2); if (n !== seen && !$('dlg').open && !document.activeElement?.matches('input,textarea,select')) { seen = n; draw(); } };

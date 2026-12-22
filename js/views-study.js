@@ -3,6 +3,7 @@ import { S, save, course, tasksOn, day } from './store.js';
 import { icon } from './icons.js';
 import { A, tick, bar, head, sheet, on, toast, field, opts, md, ask } from './ui.js';
 import { buildPlan, TYPES, restReason, inRamadan } from './plan.js';
+import { cheer, praise } from './words.js';
 import { shelf, empty } from './motifs.js';
 import { COURSES, GROUPS, TONE, tone, byId } from './courses.js';
 const { esc } = U;
@@ -119,9 +120,10 @@ on('task', id => {
     setC(t.course, n === l.length ? { status: 'done', studied: U.today() } : { status: n ? 'doing' : 'new', ...(n ? {} : { studied: '' }) });
   }
   save();
+  if (t.status === 'done') { const l = tasksOn(U.today()); cheer(l.length > 1 && l.includes(t) && l.every(x => x.status === 'done') ? 'studyday' : ['recall', 'weekly', 'final', 'oral', 'mcq'].includes(t.type) ? 'recall' : ['written', 'long', 'case', 'mock'].includes(t.type) ? 'hard' : 'study'); }
   if (t.status === 'done' && ['learn', 'recall', 'deepen'].includes(t.type) && !S.tasks.some(x => x !== t && x.course === t.course && x.type === t.type && x.date === t.date && x.status !== 'done')) rate(t.course);
 });
-const rate = id => sheet('How well do you know it now?', `<p class="soft" lang="fr">${esc(byId[id].title)}</p><p>1 means I need to see it again soon. 5 means I could present it tomorrow. Your answer sets how often it returns.</p><div class="en row gap8">${[1, 2, 3, 4, 5].map(n => `<button type="button" ${A('mastery', id + ',' + n + ',close')} aria-pressed="${course(id).mastery === n}">${n}</button>`).join('')}</div>`, null, { extra: `<button type="button" class="lk" ${A('close')}>Not now</button>` });
+const rate = id => sheet('How well do you know it now?', `${S.settings.kind ? `<p class="kind">${praise('study')}</p>` : ''}<p class="soft" lang="fr">${esc(byId[id].title)}</p><p>1 means I need to see it again soon. 5 means I could present it tomorrow. Your answer sets how often it returns.</p><div class="en row gap8">${[1, 2, 3, 4, 5].map(n => `<button type="button" ${A('mastery', id + ',' + n + ',close')} aria-pressed="${course(id).mastery === n}">${n}</button>`).join('')}</div>`, null, { extra: `<button type="button" class="lk" ${A('close')}>Not now</button>` });
 on('close', () => document.getElementById('dlg').close());
 on('mastery', a => { const [id, n, c] = a.split(','); setC(id, { mastery: +n }); if (c) document.getElementById('dlg').close(); refit(); });
 // Mastery or difficulty changed: only future days are rearranged, today stays as it is.
