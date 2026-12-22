@@ -36,8 +36,9 @@ const P = {
   cross: '<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>',
   cap: '<path d="M12 5 2.5 9.5 12 14l9.5-4.500zM6.5 11.500V16c1.5 1.4 3.3 2 5.5 2s4-.6 5.5-2v-4.500M21.5 9.500V15"/>',
   plane: '<path d="M20.5 4.5 3.5 11l6 2.8 2.8 6.200zM9.5 13.800l5-4.3"/>',
-  cycle: '<path d="M19 14.5A8 8 0 1 1 10.5 4.5a6.5 6.5 0 0 0 8.5 10zM17.5 3.5c1.800 1.600 1.800 3.600 0 5.5-1.800-1.900-1.800-3.900 0-5.5z"/>',
+  cycle: '<path d="M19 14.5A8 8 0 1 1 10.5 4.5a6.5 6.5 0 0 0 8.5 10zM17.5 3.5c1.8 1.6 1.8 3.6 0 5.5-1.8-1.9-1.8-3.9 0-5.5z"/>',
   bookmark: '<path d="M7 4h10v16.500l-5-4-5 4z"/>',
+  cup: '<path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 9.5h1.5a2.5 2.5 0 0 1 0 5H16M4 21.5h13M9 5.500c-.8-1 .8-1.5 0-2.500M12.5 5.500c-.8-1 .8-1.5 0-2.5"/>', tumbler: '<path d="M6.5 4h11L16 20.500H8zM7.3 11.500h9.4"/>', bottle: '<path d="M10 2.500h4v3.500c0 1.5 2.5 2.5 2.5 5.500v8a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2v-8c0-3 2.5-4 2.5-5.500zM7.5 13h9"/>', drop: '<path d="M12 4C8 9.5 6 12 6 15a6 6 0 0 0 12 0c0-3-2-5.5-6-11z"/>',
   check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', plus: '<path d="M12 5v14M5 12h14"/>', undo: '<path d="M9 5 4.5 9.5 9 14M4.5 9.5H15a4.5 4.5 0 0 1 0 9h-3"/>',
   left: '<path d="m14.5 5.5-6.5 6.5 6.5 6.5"/>', right: '<path d="m9.5 5.5 6.5 6.5-6.5 6.5"/>', close: '<path d="M6 6l12 12M18 6 6 18"/>', flag: '<path d="M6 21V4M6 5c4-2 7 2 12 0v9c-5 2-8-2-12 0"/>',
   bell: '<path d="M6 17h12c-1.2-1.3-1.5-3-1.5-6a4.5 4.5 0 0 0-9 0c0 3-.3 4.7-1.5 6zM10.5 20h3M12 6.5V4.5"/>', edit: '<path d="M4.5 19.5l1-4L16 5l3 3L8.5 18.5z"/>', trash: '<path d="M5 7h14M9.5 7V4.5h5V7M7 7l.8 13h8.4L17 7"/>',
@@ -52,10 +53,4 @@ export function wreath(pct, id = 'w', label = "of today's plan") {
   const r = 78, arc = 2 * Math.PI * r, n = 12, on = Math.round(n * pct / 100); let s = '';
   for (let i = 0; i < n; i++) { const side = i % 2 ? -1 : 1, k = Math.floor(i / 2), a = side * (166 - k * 14); s += `<path class="lf ${i < on ? 'on' : ''}" style="transition-delay:${i * 35}ms" transform="rotate(${a} 100 100) translate(100 10) scale(${side} 1) rotate(${k % 2 ? 18 : -28})" d="M0 0C-4 -7 -12 -9 -19 -5C-15 2 -7 4 0 0Z"/>`; }
   return `<svg class="wreath" viewBox="-6 -6 212 212" role="img" aria-label="${pct}% ${label}" data-pct="${pct}" id="${id}"><circle cx="100" cy="100" r="${r}" class="trk"/><circle cx="100" cy="100" r="${r}" class="arc" transform="rotate(-90 100 100)" stroke-dasharray="${(arc * Math.min(100, pct) / 100).toFixed(1)} ${arc.toFixed(1)}" ${pct ? '' : 'stroke-opacity="0"'}/><path class="stem" d="M106 190A90 90 0 0 0 187 122M94 190A90 90 0 0 1 13 122"/>${s}</svg>`;
-}
-export function glass(r) {
-  const y = 190 - 168 * Math.min(1, r);
-  return `<svg class="glass" viewBox="0 0 160 215" role="img" aria-label="${Math.round(r * 100)}% of water goal"><defs><clipPath id="gc"><path d="M24 14h112l-13 178a10 10 0 0 1-10 9H47a10 10 0 0 1-10-9z"/></clipPath><linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9CBC6"/><stop offset="1" stop-color="#5F918C"/></linearGradient></defs>
-  <g clip-path="url(#gc)"><rect width="160" height="215" fill="#F4F1E8"/><g class="lvl" data-y="${y}" style="transform:translateY(${y}px)"><path class="wv b" d="M-160 6c20-9 40-9 60 0s40 9 60 0 40-9 60 0 40 9 60 0 40-9 60 0 40 9 60 0 40-9 60 0V240H-160z" fill="#BFD9D4"/><path class="wv" d="M-160 8c20 9 40 9 60 0s40-9 60 0 40 9 60 0 40-9 60 0 40 9 60 0 40-9 60 0 40 9 60 0V240H-160z" fill="url(#gw)"/></g></g>
-  <path d="M24 14h112l-13 178a10 10 0 0 1-10 9H47a10 10 0 0 1-10-9z" fill="none" stroke="#6F8F8B" stroke-width="2"/><path d="M37 30l9 130" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/></svg>`;
 }

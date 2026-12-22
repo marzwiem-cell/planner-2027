@@ -6,12 +6,12 @@ const DAILY = [
   'Be as patient with yourself as you are with your patients.', 'One course, one breath, one hour at a time.', 'You have done hard things before, tired and unsure, and you did them well.', 'Let today be simple. Simple is enough.',
   'Your pace is allowed to be yours.', 'There is quiet strength in opening the book again.', 'You are building something no one can take from you.', 'A good day is not a perfect day. It is one you were present in.',
   'The surgeon you are becoming is already in the way you care.', 'Do the next thing with love, then the next.', 'You are allowed to be proud before the result.', 'Rest is part of the work, not a break from it.',
-  'What feels slow today is becoming solid.', 'Drink some water, open the window, begin.', 'You carry a lot, and you carry it with grace.', 'Every page you turn is a promise you keep to yourself.',
+  'What feels slow today is becoming solid.', 'Open the window, breathe in, begin.', 'You carry a lot, and you carry it with grace.', 'Every page you turn is a promise you keep to yourself.',
   'Nobody sees all the effort. It counts all the same.', 'Trust the plan for today. Tomorrow has its own.', 'Your worth was never going to be decided by an exam.', 'Let your best be different from one day to the next.',
   'There is time. Take the first small piece of it.', 'Flowers do not hurry, and still they open.', 'You know more this morning than you did a month ago.', 'Be kind to the person doing all this work. That is you.',
   'One clear idea learned well is worth a hurried chapter.', 'You chose a demanding road because you have the heart for it.', 'Breathe out. Shoulders down. You can do this.', 'Today only asks for today.',
   'Someone who loves you is already proud of you.', 'Curiosity will take you further than pressure.', 'Whatever you finish today is a gift to the you of tomorrow.', 'It is fine to start again as often as you need.',
-  'Keep a little joy in the day: a tea, a walk, a call.', 'You are not behind. You are on your way.', 'Steady hands begin with a steady heart.', 'May this day be light on you.',
+  'Keep a little joy in the day: a flower, a walk, a call.', 'You are not behind. You are on your way.', 'Steady hands begin with a steady heart.', 'May this day be light on you.',
 ];
 const REST = ['Today is for resting. Nothing is waiting for you here.', 'A day off is well earned. Let your mind wander.', 'No plan today, and that is the plan.', 'Rest without explaining it to anyone.'];
 const NEAR = ['You have prepared for this with real care. Let it come.', 'Nothing new is needed now, only what you already hold.', 'You are ready enough. Sleep, eat, and trust your work.'];

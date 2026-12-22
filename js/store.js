@@ -81,7 +81,7 @@ function snapshot() {
 export async function snapshots() {
   try { const db = await idb(); return await new Promise(ok => { const st = db.transaction('snap').objectStore('snap'), out = []; const c = st.openCursor(); c.onsuccess = () => { const r = c.result; if (r) { out.push([r.key, r.value]); r.continue(); } else { db.close(); ok(out.reverse()); } }; c.onerror = () => ok([]); }); } catch { return []; }
 }
-export const blankDay = () => ({ min: false, prayers: {}, quran: {}, adhkar: {}, dhikr: {}, tasbih: {}, focus: {}, water: [], walks: [], am: {}, pm: {}, weekly: {}, top3: [], notes: '', reflect: '', meals: {}, sleep: '', energy: 0, well: '' });
+export const blankDay = () => ({ min: false, prayers: {}, quran: {}, adhkar: {}, dhikr: {}, tasbih: {}, focus: {}, water: [], walks: [], walkRest: false, am: {}, pm: {}, weekly: {}, top3: [], notes: '', reflect: '', meals: {}, sleep: '', energy: 0, well: '' });
 export const day = d => ({ ...blankDay(), ...(S.days[d] || {}) });
 export const editDay = (d, fn) => { const x = structuredClone(day(d)); fn(x); S.days[d] = x; save(); };
 
@@ -98,7 +98,7 @@ export function score(d) {
   if (!quranRests(d)) add('quran', 'Quran pages', quranPages(d), 5 * quranPer(d));
   add('adhkar', 'Adhkar', m ? 0 : ['sabah', 'masaa'].filter(k => D.adhkar[k]).length, m ? 0 : 2);
   add('water', 'Water', D.water.reduce((a, w) => a + w.ml, 0), s.water, 'ml');
-  add('walk', 'Walking', D.walks.reduce((a, w) => a + w.m, 0), m ? s.min.walk : s.walk, 'min');
+  if (!D.walkRest) add('walk', 'Walking', D.walks.reduce((a, w) => a + w.m, 0), m ? s.min.walk : s.walk, 'min');
   const b = beautyOf(d), bi = [...b.am.map(i => D.am[i[0]]), ...b.pm.map(i => D.pm[i[0]]), ...b.weekly.map(i => D.weekly[i[0]])];
   add('beauty', 'Care routine', bi.filter(Boolean).length, bi.length);
   if (m) add('meals', 'Regular meals', ['b', 'l', 'd'].filter(k => D.meals[k]).length, 3);
