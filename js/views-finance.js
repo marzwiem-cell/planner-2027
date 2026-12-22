@@ -42,6 +42,8 @@ const read = f => !(+f.amount > 0) ? 'Enter an amount above zero.' : !U.isDate(f
 const wire = d => { d.querySelector('[name=kind]').onchange = e => { d.querySelector('[name=cat]').innerHTML = opts(cats(e.target.value), ''); }; };
 on('fin-on', () => { F().on = true; save(); }); on('fview', v => { view = v; });
 on('fmove', n => { let [y, b] = month.split('-').map(Number); if (view === 'year') y += +n; else { b += +n; if (b < 1) { b = 12; y--; } if (b > 12) { b = 1; y++; } } month = `${y}-${String(b).padStart(2, '0')}`; });
+// A form already filled in by the wishlist or the groceries. `then` gets the new record's id.
+export const addTx = (pre, then) => wire(sheet('Add to Finances', form({ kind: 'out', date: U.today(), note: '', ...pre }), f => { const r = read(f); if (typeof r === 'string') return r; const id = U.uid(); F().tx.push({ id, ...r }); month = r.date.slice(0, 7); save(); then?.(id); toast('Added to Finances'); }));
 on('tx-new', () => wire(sheet('New transaction', form({ kind: 'out', date: U.today(), note: '' }), f => { const r = read(f); if (typeof r === 'string') return r; F().tx.push({ id: U.uid(), ...r }); month = r.date.slice(0, 7); save(); toast('Transaction added'); })));
 on('tx-edit', id => { const t = F().tx.find(x => x.id === id); if (t) wire(sheet('Edit transaction', form(t), f => { const r = read(f); if (typeof r === 'string') return r; Object.assign(t, r); save(); }, { extra: `<button type="button" class="btn q" ${A('tx-del', id)}>Delete</button>` })); });
 on('tx-del', id => { const b = F().tx; F().tx = b.filter(t => t.id !== id); save(); document.getElementById('dlg').close(); toast('Transaction deleted', () => { F().tx = b; save(); dispatchEvent(new Event('planner:draw')); }); });

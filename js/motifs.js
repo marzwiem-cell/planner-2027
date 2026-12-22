@@ -12,6 +12,8 @@ const M = {
   finance: '<path d="M8 66h76M14 66V50h10v16M32 66V40h10v26M50 66V45h10v21M68 66V28h10v38"/><path class="g" d="M14 38l20-12 18 6 24-18"/>',
   library: '<path d="M46 30c-8-6-20-8-34-7v36c14-1 26 1 34 7 8-6 20-8 34-7V23c-14-1-26 1-34 7zM46 30v36"/><path class="f" d="M52 32c7-4 15-5 24-5v28c-9 0-17 1-24 5z"/><path d="M18 32c8 0 15 1 21 4M18 40c8 0 15 1 21 4M18 48c8 0 15 1 21 4"/><path class="g" d="M46 30c0-10 4-18 12-24M50 17c-6 0-9-3-10-8 6 0 9 3 10 8zM54 11c5 1 9-1 11-5-5-2-9-1-11 5z"/>',
   cinema: '<path d="M10 30h50v36H10zM10 30 7 19l50-10 3 11zM19 17l6 10M33 14l6 10M46 11l6 10"/><path class="f" d="M28 40l16 8-16 8z"/><path d="M28 40l16 8-16 8z"/><path class="g" d="M66 66c2-16 6-28 18-38M70 50c-6-1-9-5-9-10 6 0 9 4 9 10zM76 39c7 0 10-3 11-8-6-1-10 2-11 8z"/>',
+  wishlist: '<path d="M20 30h40l4 38H16zM30 36V24a10 10 0 0 1 20 0v12"/><path class="f" d="M40 60c-7-5-10-8-10-12a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 12z"/><path d="M40 60c-7-5-10-8-10-12a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 12z"/><path class="g" d="M60 30c2-10 8-17 20-20M66 20c-5-1-8-4-8-9 6 0 9 4 8 9zM74 13c4 3 9 2 12-2-5-3-9-2-12 2z"/>',
+  groceries: '<path d="M12 38h64l-7 30H19zM26 38l12-20M62 38 50 18M32 46v14M44 46v14M56 46v14"/><path class="f" d="M20 38c0-9 5-14 12-14s12 5 12 14z"/><path class="g" d="M54 38c0-12 4-20 14-27M58 26c-5 0-8-3-9-8 6 0 9 3 9 8zM64 17c6 1 10-1 12-6-6-2-10 0-12 6z"/>',
   settings: '<path d="M14 24h64M14 40h64M14 56h64"/><circle cx="58" cy="24" r="5" class="f"/><circle cx="58" cy="24" r="5"/><circle cx="30" cy="40" r="5"/><circle cx="46" cy="56" r="5"/>',
 };
 // Every line gets the same length on paper, so the drawing can trace itself when a page opens.

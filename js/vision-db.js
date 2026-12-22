@@ -37,10 +37,12 @@ export async function store(file, extra = {}) {
 export const asText = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => no(r.error); r.readAsDataURL(blob); });
 const ids = () => [...new Set(S.vision.cards.flatMap(c => c.imgs.map(m => m.id)))];
 export const count = () => ids().length;
+// The wishlist keeps its pictures here too, so one backup, one clean-up and one erase cover both.
+const wished = () => S.wish.items.flatMap(w => w.imgs.map(m => m.id)), everyId = () => [...new Set([...ids(), ...wished()])];
 // For the backup: every picture as text. `lost` counts those that could not be read, so that it can be said.
 export async function forBackup() {
   const out = {}; let lost = 0;
-  for (const id of ids()) try { const b = await get(id); if (b) out[id] = await asText(b); else lost++; } catch { lost++; }
+  for (const id of everyId()) try { const b = await get(id); if (b) out[id] = await asText(b); else lost++; } catch { lost++; }
   return { part: Object.keys(out).length ? { visionPhotos: out } : {}, lost };
 }
 export async function fromBackup(map) {
@@ -52,7 +54,7 @@ export async function wipe() { await tx('readwrite', s => { s.clear(); }); urls.
 export async function tidy() {
   try {
     const all = await tx('readonly', s => s.getAllKeys()); if (!all.length) return;
-    const text = JSON.stringify(S.vision.cards) + (await snapshots()).map(x => x[1]).join(''), old = all.filter(id => !text.includes(`"${id}"`) && Date.now() - parseInt(String(id).slice(0, 8), 36) > 864e5);
+    const text = JSON.stringify(S.vision.cards) + JSON.stringify(S.wish.items) + (await snapshots()).map(x => x[1]).join(''), old = all.filter(id => !text.includes(`"${id}"`) && Date.now() - parseInt(String(id).slice(0, 8), 36) > 864e5);
     if (old.length) await tx('readwrite', s => { old.forEach(id => s.delete(id)); });
   } catch { /* only tidying */ }
 }

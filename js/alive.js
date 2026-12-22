@@ -41,7 +41,7 @@ function fall(box, n, w, h) {
     petal(box, x, -14, [{ transform: `translate(0,0) rotate(${r}deg)`, opacity: 0 }, { opacity: .85, offset: .12 }, { transform: `translate(${s * d}px,${h * .36}px) rotate(${r + 110}deg) scaleY(.6)`, offset: .36 }, { transform: `translate(${-s * d * .5}px,${h * .7}px) rotate(${r + 200}deg)`, opacity: .8, offset: .7 }, { transform: `translate(${s * d * .6}px,${h + 26}px) rotate(${r + 330}deg) scaleY(.7)`, opacity: 0 }], 4200 + Math.random() * 2400, i * 170, 8 + Math.random() * 5); }
 }
 
-const ORDER = ['home', 'study', 'calendar', 'spiritual', 'library', 'habits', 'care', 'cycle', 'finances', 'review', 'vision', 'settings'];
+const ORDER = ['home', 'study', 'calendar', 'spiritual', 'library', 'habits', 'care', 'cycle', 'finances', 'review', 'vision', 'wishlist', 'groceries', 'settings'];
 let lastV = '', lastId = '', fell = -1e9, full = null;
 // What the page looked like just before it is drawn again.
 export function before(m, same) {
