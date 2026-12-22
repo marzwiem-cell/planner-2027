@@ -2353,6 +2353,150 @@
    ]
   },
   {
+   "id": "blanc-a4",
+   "kind": "blanc",
+   "exam": "assist",
+   "title": "Assistanat practice paper 4",
+   "qs": [
+    {
+     "q": "Les hernies hiatales de l'adulte : classification, complications et traitement.",
+     "course": [
+      "hernie-hiatale",
+      "rgo"
+     ],
+     "plan": [
+      [
+       "Classer",
+       [
+        "!Type I : glissement, environ 90 %",
+        "!Type II : roulement, jonction en place ; type III : mixte ; type IV : estomac et autre organe"
+       ]
+      ],
+      [
+       "Reconnaître",
+       [
+        "!Type I : souvent silencieuse, ou reflux",
+        "!Types II à IV : gêne après les repas, dyspnée, vomissements, anémie ferriprive par lésions de Cameron"
+       ]
+      ],
+      [
+       "Explorer",
+       [
+        "!Endoscopie, transit baryté, scanner",
+        "!Manométrie avant une valve : éliminer une achalasie",
+        "pH-métrie si reflux non prouvé ; bilan cardiaque"
+       ]
+      ],
+      [
+       "Complication aiguë : le volvulus",
+       [
+        "!Triade de Borchardt",
+        "!Sonde gastrique, sous endoscopie si elle bloque ; scanner injecté",
+        "!Nécrose, perforation, sepsis ou échec de décompression : chirurgie",
+        "Décompression réussie : réparation pendant le même séjour si le terrain le permet"
+       ]
+      ],
+      [
+       "Indications",
+       [
+        "!Type I sans symptôme : rien",
+        "!Type I et reflux : IPP ; valve si échec et reflux prouvé",
+        "!Types II à IV symptomatiques : réparation programmée",
+        "Peu ou pas de symptômes : surveillance possible, 1,1 % d'urgences par an dans un modèle"
+       ]
+      ],
+      [
+       "Réparer",
+       [
+        "!Cœlioscopie si stable ; laparotomie si instabilité ou nécrose",
+        "!Réduction douce, sac retiré, vagues gardés",
+        "!Au moins 2 cm d'œsophage abdominal sans traction, sinon Collis",
+        "!Piliers fermés au fil non résorbable",
+        "Prothèse discutée, jamais en anneau ni en milieu souillé",
+        "!Valve, partielle postérieure de préférence ; gastropexie si malade fragile",
+        "Sac en anatomopathologie"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "!Antiémétiques, régime mou",
+        "Perforation, migration, pneumothorax, dysphagie, récidive"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Les ruptures diaphragmatiques traumatiques : diagnostic et traitement.",
+     "course": [
+      "rupture-diaphragmatique"
+     ],
+     "plan": [
+      [
+       "Y penser",
+       [
+        "!Contusion violente : grande déchirure, à gauche dans 50 à 80 %",
+        "!Plaie entre le mamelon et le rebord costal : petite brèche facilement manquée",
+        "Lésions associées : rate, foie, bassin, côtes basses"
+       ]
+      ],
+      [
+       "Diagnostiquer",
+       [
+        "!Radiographie : coupole surélevée, clarté digestive ; normale dans 11 à 62 %",
+        "!Scanner injecté : discontinuité, collet, viscères déclives ; sensibilité de 14 à 82 %",
+        "!Cœlioscopie : examen de référence si malade stable"
+       ]
+      ],
+      [
+       "Premiers gestes",
+       [
+        "!ABCDE, transfusion si choc, sonde gastrique",
+        "Estomac sous tension dans le thorax : décomprimer"
+       ]
+      ],
+      [
+       "Décider",
+       [
+        "!Toujours réparer ; à droite, EAST accepte de surveiller une plaie isolée",
+        "!Instable, péritonite, éviscération : laparotomie immédiate",
+        "!Plaie gauche, stable, scanner normal : cœlioscopie dans les 24 heures"
+       ]
+      ],
+      [
+       "Réparer en aigu",
+       [
+        "!Voie abdominale ; hémorragie et plaies digestives d'abord",
+        "!Explorer les deux coupoles ; les deux faces de l'estomac",
+        "!Réduire, laver la plèvre par la brèche",
+        "!Points en U ou en X, non résorbables ou à résorption lente, depuis l'angle profond",
+        "!Drain thoracique",
+        "Cœlioscopie : pneumothorax compressif à craindre",
+        "Contrôle des dégâts : brèche fermée provisoirement ou tamponnée"
+       ]
+      ],
+      [
+       "Forme vue tard",
+       [
+        "!Occlusion ou douleur des années après : hernie étranglée, urgence",
+        "!Agrandir l'anneau, réséquer l'intestin nécrosé, suture directe",
+        "Thoracotomie si adhérences ou beaucoup d'intestin dans le thorax",
+        "Prothèse : brèche de plus de 3 cm sous tension, champ propre",
+        "Tissu réséqué en anatomopathologie"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "Empyème, abcès sous-phrénique, récidive, paralysie d'une coupole",
+        "Mortalité surtout liée aux lésions associées"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
    "id": "board-2020",
    "kind": "annale",
    "exam": "board",
