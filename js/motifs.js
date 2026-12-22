@@ -11,6 +11,7 @@ const M = {
   cycle: '<path d="M62 48A27 27 0 1 1 38 9a22 22 0 0 0 24 39z"/><path class="f" d="M62 48A27 27 0 0 1 14 52c14 10 34 9 48-4z"/><path class="g" d="M60 72C74 60 80 42 76 22M77 32c-7-2-10-7-9-13 6 1 10 6 9 13zM79 42c6-3 8-8 6-14-6 3-8 8-6 14zM74 54c-7 0-11-4-12-10 7 0 11 4 12 10z"/>',
   finance: '<path d="M8 66h76M14 66V50h10v16M32 66V40h10v26M50 66V45h10v21M68 66V28h10v38"/><path class="g" d="M14 38l20-12 18 6 24-18"/>',
   library: '<path d="M46 30c-8-6-20-8-34-7v36c14-1 26 1 34 7 8-6 20-8 34-7V23c-14-1-26 1-34 7zM46 30v36"/><path class="f" d="M52 32c7-4 15-5 24-5v28c-9 0-17 1-24 5z"/><path d="M18 32c8 0 15 1 21 4M18 40c8 0 15 1 21 4M18 48c8 0 15 1 21 4"/><path class="g" d="M46 30c0-10 4-18 12-24M50 17c-6 0-9-3-10-8 6 0 9 3 10 8zM54 11c5 1 9-1 11-5-5-2-9-1-11 5z"/>',
+  cinema: '<path d="M10 30h50v36H10zM10 30 7 19l50-10 3 11zM19 17l6 10M33 14l6 10M46 11l6 10"/><path class="f" d="M28 40l16 8-16 8z"/><path d="M28 40l16 8-16 8z"/><path class="g" d="M66 66c2-16 6-28 18-38M70 50c-6-1-9-5-9-10 6 0 9 4 9 10zM76 39c7 0 10-3 11-8-6-1-10 2-11 8z"/>',
   settings: '<path d="M14 24h64M14 40h64M14 56h64"/><circle cx="58" cy="24" r="5" class="f"/><circle cx="58" cy="24" r="5"/><circle cx="30" cy="40" r="5"/><circle cx="46" cy="56" r="5"/>',
 };
 // Every line gets the same length on paper, so the drawing can trace itself when a page opens.
@@ -19,6 +20,7 @@ export const motif = k => M[k] ? `<svg class="motif" viewBox="0 0 92 78" aria-hi
 const EMPTY = {
   leaf: '<path class="f" d="M10 36C10 20 20 10 36 10c0 16-10 26-26 26z"/><path d="M10 36C10 20 20 10 36 10c0 16-10 26-26 26zM6 40l18-18"/>',
   page: '<path d="M11 6h17l8 8v26H11zM28 6v8h8M17 22h13M17 28h13M17 34h7"/>',
+  ticket: '<path class="f" d="M27 12h12v7a4 4 0 0 0 0 8v7H27z"/><path d="M5 12h34v7a4 4 0 0 0 0 8v7H5v-7a4 4 0 0 0 0-8zM27 12v4M27 20v6M27 30v4M11 20h10M11 26h7"/>',
   cup: '<path class="f" d="M9 22h22v6c0 6-4 10-11 10S9 34 9 28z"/><path d="M9 18h22v10c0 6-4 10-11 10S9 34 9 28zM31 21h3a5 5 0 0 1 0 10h-3.5M15 13c0-3 3-3 3-6M23 13c0-3 3-3 3-6M6 42h28"/>',
 };
 // A blank place, said kindly.

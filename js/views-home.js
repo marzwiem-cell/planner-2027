@@ -18,6 +18,7 @@ import { quarterNote } from './views-quarter.js';
 import { soundChip } from './views-sound.js';
 import { sunDown } from './sun.js';
 import { homeLibrary } from './lib-views.js';
+import { homeCinema } from './cine-views.js';
 import { homeVision } from './vision.js';
 const { esc } = U;
 export const eventsOn = d => S.events.filter(e => U.occursOn(e, d)).sort((a, b) => (a.time || '') < (b.time || '') ? -1 : 1);
@@ -26,7 +27,7 @@ export function upcoming(from, n = 60) {
   return allEvents().map(e => ({ e, d: U.nextOccurrence(e, from) })).filter(x => x.d && U.diff(from, x.d) <= n).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
 }
 export const inDays = n => n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `In ${n} days`;
-export const evRow = (e, d, from) => `<button class="task" style="width:100%" ${e.fixed ? 'data-a="go" data-p="settings"' : A('ev-edit', e.id)}><span class="dot" style="--c:${cat(e)[1]}">${icon(cat(e)[2])}</span><span><span class="t">${esc(e.title)}</span><span class="m">${U.short(d)}${e.time ? ', ' + esc(e.time) : ''}${+e.remind > 0 ? `<span aria-label="Reminder set">${icon('bell')}</span>` : ''}</span></span><span class="tag">${inDays(U.diff(from, d))}</span></button>`;
+export const evRow = (e, d, from) => `<button class="task" style="width:100%" ${e.fixed ? A('go', e.go || 'settings') : A('ev-edit', e.id)}><span class="dot" style="--c:${cat(e)[1]}">${icon(cat(e)[2])}</span><span><span class="t">${esc(e.title)}</span><span class="m">${U.short(d)}${e.time ? ', ' + esc(e.time) : ''}${+e.remind > 0 ? `<span aria-label="Reminder set">${icon('bell')}</span>` : ''}</span></span><span class="tag">${inDays(U.diff(from, d))}</span></button>`;
 
 export const prayerCards = (d, quran = true) => { const D = day(d), rest = onPeriod(d), tiles = PRAYERS.map(([k, n]) => `<button class="sy" aria-pressed="${!!D.prayers[k]}" ${A('pray', d + ',' + k)}>${icon(k)}${n}</button>`).join(''); return `${rest ? `<div class="restp">${icon('cycle')}<p><b>Prayers are resting.</b> Nothing is missed and nothing is counted.</p></div><details class="day" data-k="pray" style="margin-bottom:9px"><summary class="lk" style="padding:0">Mark a prayer all the same</summary><div class="sym arch" style="padding:8px 0 0">${tiles}</div></details>` : ''}<div class="sym arch">${rest ? '' : tiles}${quran ? PRAYERS.map(([k, n]) => `<button class="sy qr" aria-pressed="${!!D.quran[k]}" ${A('quran', d + ',' + k)} aria-label="${quranPer(d)} Quran pages with ${n}">${icon('quran')}${quranPer(d)} p.</button>`).join('') : ''}</div>`; };
 export const adhkar = d => { const D = day(d); return `<div class="sym wide" style="--n:2;margin-top:9px">${[['sabah', 'Sabah'], ['masaa', 'Masaa']].map(([k, n]) => `<button class="sy" aria-pressed="${!!D.adhkar[k]}" ${A('adhkar', d + ',' + k)} aria-label="Adhkar ${n}">${icon(k)}<span>Adhkar<br>${n}</span></button>`).join('')}${[['sabah', 'Read sabah'], ['masaa', 'Read masaa']].map(([k, n]) => `<a class="lk" style="justify-content:center" href="#adhkar-${k}">${n}${icon('right')}</a>`).join('')}</div>`; };
@@ -72,7 +73,7 @@ export function home() {
   const prayer = `<section class="card anchor" id="h-prayer"><div class="ch"><h2>Prayer and Quran</h2><a href="#spiritual">${quranPages(d)}${quranRests(d) ? '' : ` of ${5 * quranPer(d)}`} pages</a></div>${prayerCards(d)}<div class="row sp"><a class="lk" href="#quran">Read the Quran, page ${S.read.page}${icon('right')}</a>${beadsLink}</div>${D.min ? '' : adhkar(d)}</section>`;
   const care = `<section class="card anchor" id="h-care"><div class="ch"><h2>${D.min ? 'Basic care' : 'Care ritual'}</h2><a href="#care">Open</a></div>${beautyCard(d)}</section>`;
   const water = `<section class="card anchor" id="h-water">${waterCard(d)}</section>`, walk = `<section class="card anchor" id="h-walk">${walkCard(d)}</section>`, meals = D.min ? `<section class="card"><div class="ch"><h2>Regular meals</h2></div>${mealsRow(d)}</section>` : '';
-  const reading = homeLibrary(d);
+  const reading = homeLibrary(d) + homeCinema(d);
   const notes = `<section class="card"><div class="ch"><h2>Journal</h2><button class="lk" ${A('win-new')}>${icon('plus')}Add a victory</button></div>${s.reflect ? field(promptOf(d), `<textarea id="reflect" data-i="reflect" data-p="${d}" style="min-height:76px">${esc(D.reflect)}</textarea>`) + '<div style="height:14px"></div>' : ''}${field('Notes', `<textarea id="notes" data-i="notes" data-p="${d}" placeholder="A thought, a detail, something to remember">${esc(D.notes)}</textarea>`)}</section>`;
   const over = strip(d) + glance(d, sc);
   return `<section class="hero"><i class="sky" aria-hidden="true"><i class="orb"></i></i><p class="date">${U.fmt(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p><h1>${greet}${s.name ? ',<br>' + esc(s.name) : ''}</h1><i class="bouquet" aria-hidden="true"></i>
