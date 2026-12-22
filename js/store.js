@@ -1,0 +1,117 @@
+import { today, isDate } from './util.js';
+const KEY = 'planner2027';
+export const PRAYERS = [['fajr', 'Fajr'], ['dhuhr', 'Dhuhr'], ['asr', 'Asr'], ['maghrib', 'Maghrib'], ['isha', 'Isha']];
+export const defaults = () => ({
+  v: 1,
+  settings: {
+    name: '', welcomed: false,
+    studyStart: '2026-12-25', restDay: 6, blocked: [],
+    exams: [{ id: 'board', name: 'Board Certification', date: '2027-02-04', oral: false }, { id: 'assist', name: 'Assistanat', date: '2027-03-30', oral: true }],
+    sessions: [['09:00', '11:00'], ['11:30', '13:30'], ['15:30', '17:30']],
+    ramadan: { on: true, from: '2027-02-08', to: '2027-03-09', eid: '2027-03-10', sessions: [['10:00', '12:00'], ['14:00', '16:00']] },
+    quranPages: 2, water: 1750, cup: 200, walk: 25,
+    min: { study: 120, quran: 1, walk: 10, am: ['cleanser', 'moisturizer', 'sunscreen'], pm: ['cleanser', 'moisturizer'] },
+    am: [['cleanser', 'Cleanser'], ['serum', 'Serum'], ['moisturizer', 'Moisturizer'], ['sunscreen', 'Sunscreen']],
+    pm: [['cleanser', 'Cleanser'], ['serum', 'Serum'], ['moisturizer', 'Moisturizer']],
+    weekly: [['exfoliant', 'Gentle exfoliation', 6]],
+    weights: { study: 3, prayers: 2, quran: 1, adhkar: 1, water: 1, walk: 1, beauty: 1, top3: 1, meals: 1 },
+    showWellbeing: false,
+  },
+  days: {}, courses: {}, tasks: [], unplaced: [], events: [], weeks: {}, mocks: [], lastBackup: '',
+  fin: { on: false, currency: 'TND', fx: {}, tx: [], cats: ['Housing', 'Food', 'Transport', 'Healthcare', 'Beauty and personal care', 'Shopping', 'Family support', 'Gifts', 'Travel', 'Education', 'Other'], income: ['Monthly salary', 'Additional income', 'Other sources'], goals: [['emergency', 'Emergency fund', 0], ['family', 'Family support', 0], ['car', 'Car savings', 0], ['travel', 'Travel fund', 0], ['long', 'Long-term savings', 0]].map(([id, name, target]) => ({ id, name, target })) },
+});
+const obj = x => x && typeof x === 'object' && !Array.isArray(x);
+// Fill in anything missing or of the wrong shape, so an old or partial backup still opens.
+export function repair(raw, base = defaults()) {
+  if (!obj(raw)) return base;
+  const merge = (b, r) => {
+    const o = { ...r };
+    for (const k in b) {
+      if (r[k] === undefined || r[k] === null) o[k] = b[k];
+      else if (Array.isArray(b[k])) o[k] = Array.isArray(r[k]) ? r[k] : b[k];
+      else if (obj(b[k])) o[k] = obj(r[k]) ? merge(b[k], r[k]) : b[k];
+      else if (typeof b[k] !== typeof r[k]) o[k] = b[k];
+    }
+    return o;
+  };
+  const s = merge(base, raw);
+  s.events = s.events.filter(e => obj(e) && isDate(e.date));
+  s.tasks = s.tasks.filter(t => obj(t) && isDate(t.date));
+  s.fin.tx = s.fin.tx.filter(t => obj(t) && isDate(t.date) && isFinite(t.amount));
+  for (const k in s.days) if (!isDate(k) || !obj(s.days[k])) delete s.days[k];
+  return s;
+}
+export let S = defaults();
+export let storageOk = true;
+export function load() {
+  let raw = null;
+  try { raw = localStorage.getItem(KEY); } catch { storageOk = false; }
+  if (raw) {
+    try { S = repair(JSON.parse(raw)); }
+    catch { try { localStorage.setItem(KEY + '-damaged-' + Date.now(), raw); } catch { /* keep going with a fresh start */ } }
+  }
+  return !!raw;
+}
+export function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); storageOk = true; } catch { storageOk = false; }
+  snapshot();
+}
+export function replaceAll(next) { S = repair(next); save(); }
+// Another open tab saved: take its version instead of overwriting it later.
+export function onOtherTab(fn) { addEventListener('storage', e => { if (e.key === KEY && e.newValue) { try { S = repair(JSON.parse(e.newValue)); fn(); } catch { /* ignore */ } } }); }
+
+// One safety copy per day in IndexedDB, last 7 days kept.
+const idb = () => new Promise((ok, no) => { const r = indexedDB.open('planner2027', 1); r.onupgradeneeded = () => r.result.createObjectStore('snap'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+let snapT;
+function snapshot() {
+  clearTimeout(snapT);
+  snapT = setTimeout(async () => {
+    try {
+      const db = await idb(), st = db.transaction('snap', 'readwrite').objectStore('snap');
+      st.put(JSON.stringify(S), today());
+      const q = st.getAllKeys(); q.onsuccess = () => q.result.slice(0, -7).forEach(k => st.delete(k));
+      st.transaction.oncomplete = () => db.close();
+    } catch { /* safety copies are a bonus */ }
+  }, 1500);
+}
+export async function snapshots() {
+  try { const db = await idb(); return await new Promise(ok => { const st = db.transaction('snap').objectStore('snap'), out = []; const c = st.openCursor(); c.onsuccess = () => { const r = c.result; if (r) { out.push([r.key, r.value]); r.continue(); } else { db.close(); ok(out.reverse()); } }; c.onerror = () => ok([]); }); } catch { return []; }
+}
+export const blankDay = () => ({ min: false, prayers: {}, quran: {}, adhkar: {}, water: [], walks: [], am: {}, pm: {}, weekly: {}, top3: [], notes: '', meals: {}, sleep: '', energy: 0, well: '' });
+export const day = d => ({ ...blankDay(), ...(S.days[d] || {}) });
+export const editDay = (d, fn) => { const x = structuredClone(day(d)); fn(x); S.days[d] = x; save(); };
+
+// Daily completion. Each part counts by its weight; parts with nothing scheduled are left out entirely.
+export function score(d) {
+  const D = day(d), s = S.settings, m = D.min, parts = [];
+  const add = (k, label, done, total, unit) => { if (total > 0 && (s.weights[k] ?? 1) > 0) parts.push({ k, label, done, total, unit, w: +(s.weights[k] ?? 1), r: Math.min(1, done / total) }); };
+  const st = studyOf(d);
+  add('study', 'Study', st.done, st.planned, 'min');
+  add('prayers', 'Prayers', PRAYERS.filter(([p]) => D.prayers[p]).length, 5);
+  add('quran', 'Quran pages', quranPages(d), 5 * quranPer(d));
+  add('adhkar', 'Adhkar', m ? 0 : ['sabah', 'masaa'].filter(k => D.adhkar[k]).length, m ? 0 : 2);
+  add('water', 'Water', D.water.reduce((a, w) => a + w.ml, 0), s.water, 'ml');
+  add('walk', 'Walking', D.walks.reduce((a, w) => a + w.m, 0), m ? s.min.walk : s.walk, 'min');
+  const b = beautyOf(d), bi = [...b.am.map(i => D.am[i[0]]), ...b.pm.map(i => D.pm[i[0]]), ...b.weekly.map(i => D.weekly[i[0]])];
+  add('beauty', 'Care routine', bi.filter(Boolean).length, bi.length);
+  if (m) add('meals', 'Regular meals', ['b', 'l', 'd'].filter(k => D.meals[k]).length, 3);
+  const t3 = D.top3.filter(t => t.t);
+  add('top3', 'Three priorities', t3.filter(t => t.done).length, t3.length);
+  const w = parts.reduce((a, p) => a + p.w, 0);
+  return { parts, pct: w ? Math.round(100 * parts.reduce((a, p) => a + p.w * p.r, 0) / w) : 0 };
+}
+export const quranPer = d => day(d).min ? S.settings.min.quran : S.settings.quranPages;
+export const quranPages = d => { const D = day(d); return PRAYERS.reduce((a, [p]) => a + (D.quran[p] ? (D.quran[p] === true ? quranPer(d) : D.quran[p]) : 0), 0); };
+export const tasksOn = d => S.tasks.filter(t => t.date === d).sort((a, b) => (a.slot - b.slot) || (a.n || 0) - (b.n || 0));
+export function studyOf(d) {
+  const all = tasksOn(d), done = all.filter(t => t.status === 'done').reduce((a, t) => a + (t.actual ?? t.mins), 0);
+  let planned = all.reduce((a, t) => a + t.mins, 0);
+  if (day(d).min) planned = Math.min(planned, S.settings.min.study);
+  return { done, planned };
+}
+export function beautyOf(d) {
+  const s = S.settings, m = day(d).min, wd = new Date(d + 'T00:00:00Z').getUTCDay();
+  return { am: m ? s.am.filter(i => s.min.am.includes(i[0])) : s.am, pm: m ? s.pm.filter(i => s.min.pm.includes(i[0])) : s.pm, weekly: m ? [] : s.weekly.filter(i => +i[2] === wd) };
+}
+export const hasData = d => { const D = S.days[d]; return !!D && (D.water?.length || D.walks?.length || ['prayers', 'quran', 'adhkar', 'am', 'pm', 'weekly'].some(k => Object.values(D[k] || {}).some(Boolean)) || D.notes) || S.tasks.some(t => t.date === d && t.status === 'done'); };
+export const course = id => ({ status: 'new', mastery: 0, notes: '', flag: false, studied: '', tier: 0, ...(S.courses[id] || {}) });

@@ -1,0 +1,57 @@
+import * as U from './util.js';
+import { S, load, storageOk, onOtherTab } from './store.js';
+import { icon } from './icons.js';
+import { actions, on, toast, A } from './ui.js';
+import { applyLight } from './scene.js';
+import * as H from './views-home.js';
+import * as St from './views-study.js';
+import * as C from './views-calendar.js';
+import * as K from './views-care.js';
+import * as F from './views-finance.js';
+import * as R from './views-review.js';
+import * as Se from './views-settings.js';
+const VIEWS = { home: ['Home', 'home', H.home], study: ['Study', 'study', St.study], calendar: ['Calendar', 'calendar', C.calendar], habits: ['Habits', 'habits', K.habits], spiritual: ['Spiritual', 'spiritual', K.spiritual], care: ['Health and beauty', 'health', K.care], finances: ['Finances', 'finance', F.finance], review: ['Weekly review', 'review', R.review], settings: ['Settings', 'settings', Se.settings] };
+const INPUTS = { ...H.inputs, ...St.inputs, ...K.inputs, ...F.inputs, ...R.inputs, ...Se.inputs };
+const LIVE = ['cq', 'notes', 'cnotes', 'well', 'rev'];   // saved while typing, without redrawing the page
+const $ = id => document.getElementById(id);
+const route = () => { const h = location.hash.slice(1) || 'home'; return h.startsWith('course-') ? ['study', h.slice(7)] : [VIEWS[h] ? h : 'home']; };
+let last = '', levels = {};
+function draw() {
+  const [v, id] = route(), key = v + (id || ''), same = key === last, y = scrollY, f = document.activeElement, fid = same && f?.id, selr = fid && f.selectionStart !== undefined ? (() => { try { return [f.selectionStart, f.selectionEnd]; } catch { return null; } })() : null;
+  const fa = same && f?.dataset?.a ? [f.dataset.a, f.dataset.p] : null;
+  applyLight(+U.nowTime().slice(0, 2));
+  if (!same) K.resetDay();
+  const m = $('main'); m.innerHTML = (storageOk ? '' : '<div class="note"><p><b>This browser is not saving your data.</b> Private browsing or full storage can cause this. Save a backup in Settings before closing.</p></div>') + (id ? St.coursePage(id) : VIEWS[v][2]());
+  document.title = (id ? 'Study' : VIEWS[v][0]) + ' · Planner 2027';
+  $('side').innerHTML = `<div class="brand">Planner<i>2027</i></div>` + Object.entries(VIEWS).map(([k, x]) => `<a href="#${k}" ${k === v ? 'aria-current="page"' : ''}>${icon(x[1])}${x[0]}</a>`).join('');
+  const main4 = ['home', 'study', 'calendar', 'spiritual'];
+  $('tab').innerHTML = main4.map(k => `<a href="#${k}" ${k === v ? 'aria-current="page"' : ''}>${icon(VIEWS[k][1])}${VIEWS[k][0]}</a>`).join('') + `<button ${A('more')} ${main4.includes(v) ? '' : 'aria-current="page"'}>${icon('more')}More</button>`;
+  // Water and wreath move from where they were to where they are now.
+  const lv = m.querySelector('.lvl'), wr = m.querySelector('.wreath');
+  if (lv) { const to = lv.style.transform; if (levels.w && levels.w !== to) { lv.style.transform = levels.w; lv.getBoundingClientRect(); lv.style.transform = to; } levels.w = to; }
+  if (wr) { const lf = [...wr.querySelectorAll('.lf')], n = lf.filter(x => x.classList.contains('on')).length, was = levels.r ?? 0; if (was !== n) { lf.forEach((x, i) => x.classList.toggle('on', i < was)); wr.getBoundingClientRect(); lf.forEach((x, i) => x.classList.toggle('on', i < n)); } levels.r = n; }
+  if (same) { scrollTo(0, y); const e = fid ? $(fid) : fa ? [...m.querySelectorAll(`[data-a="${fa[0]}"]`)].find(x => x.dataset.p === fa[1]) : null; if (e) { e.focus({ preventScroll: true }); if (selr) try { e.setSelectionRange(...selr); } catch { /* not a text field */ } } } else scrollTo(0, 0);
+  last = key; St.afterDraw();
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-a]'); if (!b || b.disabled) { if (e.target.closest('dialog a[href^="#"]')) $('dlg').close(); return; }
+  if (b.type !== 'submit') e.preventDefault();
+  // A click elsewhere commits the field being typed in first.
+  const r = await actions[b.dataset.a]?.(b.dataset.p, b, e); if (r !== false) draw();
+});
+const commit = (el, live) => { const k = el.dataset?.i; if (!k || !INPUTS[k]) return; const r = INPUTS[k](el.dataset.p, el.value, el); if (!live && !['cq', 'notes', 'cnotes', 'well', 'rev'].includes(k) && r !== false) setTimeout(draw); };
+document.addEventListener('change', e => commit(e.target));
+document.addEventListener('input', e => { if (LIVE.includes(e.target.dataset?.i)) commit(e.target, true); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input.bare')) e.target.blur(); });
+$('dlg').addEventListener('close', () => setTimeout(draw));
+on('go', h => { location.hash = h; }); 
+on('more', () => { const d = $('dlg'); d.innerHTML = `<h2>More</h2><div class="sym" style="--n:3;margin-top:16px">${['habits', 'care', 'finances', 'review', 'settings'].map(k => `<a class="sy" style="color:inherit;text-decoration:none" href="#${k}">${icon(VIEWS[k][1])}${VIEWS[k][0]}</a>`).join('')}</div>`; d.onclick = e => { if (e.target === d) d.close(); }; d.showModal(); return false; });
+addEventListener('hashchange', draw); addEventListener('planner:draw', draw); onOtherTab(draw);
+let seen = U.today() + U.nowTime().slice(0, 2);
+const fresh = () => { const n = U.today() + U.nowTime().slice(0, 2); if (n !== seen && !$('dlg').open && !document.activeElement?.matches('input,textarea,select')) { seen = n; draw(); } };
+document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && fresh()); setInterval(fresh, 60000);
+load(); St.ensurePlan(); draw();
+navigator.storage?.persist?.().catch(() => {});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(reg => {
+  reg.addEventListener('updatefound', () => { const w = reg.installing; w?.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) toast('An update is ready. It opens next time you start the planner.'); }); });
+}).catch(() => {});

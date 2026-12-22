@@ -1,0 +1,129 @@
+import * as U from './util.js';
+import { S, save, course, tasksOn, day } from './store.js';
+import { icon } from './icons.js';
+import { A, tick, bar, head, sheet, on, toast, field, opts, md, ask } from './ui.js';
+import { buildPlan, TYPES, restReason, inRamadan } from './plan.js';
+import { COURSES, GROUPS, byId } from './courses.js';
+const { esc } = U;
+export const examNow = () => [...S.settings.exams].sort((a, b) => a.date < b.date ? -1 : 1).find(e => e.date >= U.today());
+export const missed = () => S.tasks.filter(t => t.status !== 'done' && t.date < U.today());
+const STATUS = { new: 'Not started', doing: 'In progress', done: 'Completed' };
+export const title = t => t.course && byId[t.course] ? byId[t.course].title : t.title || TYPES[t.type];
+export const taskRow = (t, date) => `<div class="task ${t.status === 'done' ? 'done' : ''}">${tick(t.status === 'done', 'task', t.id, title(t) + ' done')}<div>${t.course ? `<a class="t" lang="fr" href="#course-${t.course}">${esc(title(t))}</a>` : `<button class="t" ${A('task-info', t.id)}>${esc(title(t))}</button>`}<span class="m">${date ? U.short(t.date) + ', ' : ''}${esc(t.course || t.title ? TYPES[t.type] + ', ' : '')}${U.hm(t.actual ?? t.mins)}${t.list?.length ? `, ${t.list.length} courses` : ''}${t.type === 'mock' ? `, part ${t.part || 1}` : ''}</span></div><button class="ib" ${A('task-menu', t.id)} aria-label="Options for ${esc(title(t))}">${icon('more')}</button></div>`;
+
+export function replan(from, tasks = S.tasks) {
+  const r = buildPlan({ courses: COURSES, settings: S.settings, events: S.events, tasks, progress: S.courses, from });
+  S.tasks = r.tasks; S.unplaced = r.unplaced; save();
+}
+export const planFrom = () => U.today() > S.settings.studyStart ? U.today() : S.settings.studyStart;
+export function ensurePlan() { if (!S.tasks.length && examNow()) replan(planFrom()); }
+export function redistribute() {
+  const t = U.today(), before = S.tasks, moved = missed();
+  // Unfinished work leaves its old date and goes back into the queue; finished work stays where it was done.
+  const pinned = moved.filter(x => x.pinned || x.type === 'custom').map(x => ({ ...x, date: t, pinned: true }));
+  replan(t, [...S.tasks.filter(x => !moved.includes(x)), ...pinned]);
+  const n = S.unplaced.length;
+  toast(n ? `Rearranged. ${n} course${n > 1 ? 's' : ''} need your decision in Study.` : 'Rearranged. Every course still fits.', () => { S.tasks = before; S.unplaced = []; save(); dispatchEvent(new Event('planner:draw')); });
+}
+export function progress(examId) {
+  const main = S.settings.exams.findIndex(e => e.id === examId) > 0 ? 'deepen' : 'learn';
+  const done = COURSES.filter(c => { if (main === 'learn') return course(c.id).status === 'done'; const l = S.tasks.filter(t => t.exam === examId && t.type === 'deepen' && t.course === c.id); return l.length && l.every(t => t.status === 'done'); });
+  return { done, main };
+}
+let tab = 'plan', week = null, filt = 'all', q = '';
+export function study() {
+  const d = U.today(), ex = examNow(), p = progress(ex?.id), wait = [...new Set(S.tasks.filter(t => t.type === 'recall' && t.status !== 'done' && t.date <= U.addDays(d, 7) && course(t.course).status === 'done').map(t => t.course))], hard = COURSES.filter(c => course(c.id).flag);
+  week ??= U.weekStart(d < S.settings.studyStart && ex ? S.settings.studyStart : d);
+  const tabs = [['plan', 'Plan'], ['courses', 'Courses'], ['progress', 'Progress'], ['mocks', 'Mock exams']];
+  return head(ex ? `${esc(ex.name)} preparation` : 'Study', ex ? `${U.fmt(ex.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}, ${U.diff(d, ex.date)} days from today.` : 'Your exams are behind you. The course library stays here, and you can add study sessions whenever you like.', `<button class="btn o" ${A('task-new', d)}>${icon('plus')}Add a session</button>`) +
+  `<div class="g g3 st" style="margin-bottom:20px"><div class="card"><span class="num big">${p.done.length}</span> <span class="soft">of ${COURSES.length} courses ${p.main === 'deepen' ? 'deepened' : 'completed'}</span><div style="margin-top:12px">${bar(p.done.length / COURSES.length)}</div></div><div class="card"><span class="num big">${wait.length}</span> <span class="soft">awaiting revision this week</span></div><div class="card"><span class="num big">${hard.length}</span> <span class="soft">flagged as difficult</span></div></div>
+  ${S.unplaced.length ? `<div class="note"><div><b>${S.unplaced.length} course${S.unplaced.length > 1 ? 's do' : ' does'} not fit before the exam at this pace.</b><p>Nothing has been removed. ${S.unplaced.map(u => `<a lang="fr" href="#course-${u.course}">${esc(byId[u.course]?.title)}</a> (${U.hm(u.mins)})`).join(', ')}. You can open a rest day, lengthen sessions in Settings, or lower a course's priority.</p></div><button class="btn o s" ${A('go', 'settings')}>Study settings</button></div>` : ''}
+  <div class="chips" style="margin-bottom:18px" role="group" aria-label="Study views">${tabs.map(([k, l]) => `<button class="chip" aria-pressed="${tab === k}" ${A('stab', k)}>${l}</button>`).join('')}</div>` + ({ plan, courses: courseList, progress: prog, mocks }[tab])();
+}
+function plan() {
+  const miss = missed(), t = U.today();
+  return `${miss.length ? `<section class="card" style="margin-bottom:20px"><div class="ch"><h2>Still open from earlier</h2><button class="btn s" ${A('redistribute')}>Spread it out</button></div>${miss.slice(0, 12).map(x => taskRow(x, true)).join('')}${miss.length > 12 ? `<p class="soft">And ${miss.length - 12} more.</p>` : ''}</section>` : ''}
+  <div class="ch"><button class="ib" ${A('sweek', -7)} aria-label="Previous week">${icon('left')}</button><h2>${U.fmt(week, { day: 'numeric', month: 'long' })} to ${U.fmt(U.addDays(week, 6), { day: 'numeric', month: 'long' })}</h2><button class="ib" ${A('sweek', 7)} aria-label="Next week">${icon('right')}</button></div>
+  <div class="stack">${[0, 1, 2, 3, 4, 5, 6].map(i => { const d = U.addDays(week, i), l = tasksOn(d), r = restReason(S.settings, S.events, d); return `<section class="card" ${d === t ? 'style="border-color:var(--gold)"' : ''}><div class="ch"><h2>${U.fmt(d, { weekday: 'long', day: 'numeric' })}</h2><span class="soft sm">${r ? esc(r) : l.length ? U.hm(U.sum(l.map(x => x.mins))) : ''}${inRamadan(S.settings, d) ? ', Ramadan rhythm' : ''}</span></div>${l.map(x => taskRow(x)).join('') || `<p class="soft">${r ? 'No study planned.' : 'Nothing planned.'}</p>`}</section>`; }).join('')}</div>`;
+}
+const dots = m => m ? `<span class="dots" role="img" aria-label="Mastery ${m} of 5">${'●'.repeat(m)}${'○'.repeat(5 - m)}</span>` : '';
+const listRows = () => { const n = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  return GROUPS.map(g => { const l = COURSES.filter(c => c.group === g && n(c.title).includes(n(q)) && (filt === 'all' || (filt === 'flag' ? course(c.id).flag : filt === 'ep' ? c.ep : course(c.id).status === filt))); return l.length ? `<section class="card"><div class="ch"><h2 lang="fr">${g}</h2><span class="soft sm">${l.length}</span></div>${l.map(c => { const x = course(c.id); return `<a class="crs" href="#course-${c.id}"><span class="t" lang="fr"><b style="font-weight:550">${esc(c.title)}</b></span><span class="tag ${x.status === 'done' ? '' : 'g'}">${STATUS[x.status]}</span><span class="soft sm">${c.ep ? `Past paper ${c.ep}` : 'Priority ' + (x.tier || c.tier) + ' of 3'}${x.studied ? ', studied ' + U.short(x.studied) : ''}${x.flag ? ', difficult' : ''}</span>${dots(x.mastery)}</a>`; }).join('')}</section>` : ''; }).join('') || '<p class="soft">No course matches.</p>'; };
+function courseList() { return `<div class="row wrap" style="margin-bottom:16px"><input id="cq" data-i="cq" style="max-width:320px" type="search" placeholder="Search a course" aria-label="Search a course" value="${esc(q)}"><div class="chips">${[['all', 'All'], ['new', 'Not started'], ['doing', 'In progress'], ['done', 'Completed'], ['flag', 'Difficult'], ['ep', 'Past papers']].map(([k, l]) => `<button class="chip" aria-pressed="${filt === k}" ${A('sfilt', k)}>${l}</button>`).join('')}</div></div><div class="g half" id="clist">${listRows()}</div>`; }
+function prog() {
+  const d = U.today(), next = S.tasks.filter(t => ['recall', 'weekly'].includes(t.type) && t.status !== 'done' && t.date >= d).slice().sort((a, b) => a.date < b.date ? -1 : 1).slice(0, 8), hard = COURSES.filter(c => course(c.id).flag || (course(c.id).mastery && course(c.id).mastery <= 2));
+  return `<div class="g half"><section class="card"><div class="ch"><h2>By theme</h2></div>${GROUPS.map(g => { const l = COURSES.filter(c => c.group === g), n = l.filter(c => course(c.id).status === 'done').length; return `<div style="margin-bottom:14px"><div class="row sp"><span lang="fr">${g}</span><span class="soft sm">${n} of ${l.length}</span></div>${bar(n / l.length)}</div>`; }).join('')}</section>
+  <div class="stack"><section class="card"><div class="ch"><h2>Time to each exam</h2></div>${S.settings.exams.map(e => `<div class="task" style="grid-template-columns:1fr auto"><span><span class="t">${esc(e.name)}</span><span class="m">${U.short(e.date)}</span></span><span class="num" style="font-size:30px">${e.date >= d ? U.diff(d, e.date) + ' days' : 'Done'}</span></div>`).join('')}</section>
+  <section class="card"><div class="ch"><h2>Difficult topics</h2></div>${hard.map(c => `<a class="crs" href="#course-${c.id}"><span class="t" lang="fr">${esc(c.title)}</span>${dots(course(c.id).mastery)}</a>`).join('') || '<p class="soft">Flag a course and it appears here, with more frequent revision.</p>'}</section></div>
+  <section class="card"><div class="ch"><h2>Next revisions</h2></div>${next.map(t => taskRow(t, true)).join('') || '<p class="soft">None planned yet.</p>'}</section>
+  <section class="card"><div class="ch"><h2>Mock results</h2><button class="lk" ${A('stab', 'mocks')}>Open</button></div>${S.mocks.length ? mockBars() : '<p class="soft">Your first mock is in the plan. Record its mark afterwards.</p>'}</section></div>`;
+}
+const mockBars = () => `<div class="trend">${S.mocks.slice(-8).map(m => `<span><i style="height:${m.score / m.outOf * 100}%"></i>${m.score}/${m.outOf}</span>`).join('')}</div>`;
+function mocks() {
+  const plan = S.tasks.filter(t => t.type === 'mock' && (t.part || 1) === 1);
+  return `<div class="g half"><section class="card"><div class="ch"><h2>Planned mocks</h2></div>${plan.map(t => taskRow(t, true)).join('') || '<p class="soft">None planned.</p>'}<p class="soft sm" style="margin-top:12px">Written paper for the Board: 3 hours, six questions, about 30 minutes each. Assistanat day 1: 3 hours, two long questions. Each mock keeps one hour for correction.</p></section>
+  <section class="card"><div class="ch"><h2>Results</h2><button class="btn s" ${A('mock-new')}>Record a result</button></div>${S.mocks.length ? mockBars() + S.mocks.slice().reverse().map(m => `<div class="task" style="grid-template-columns:1fr auto auto"><span><span class="t">${esc(m.name)}</span><span class="m">${U.short(m.date)}${m.note ? ', ' + esc(m.note) : ''}</span></span><b>${m.score}/${m.outOf}</b><button class="ib" ${A('mock-del', m.id)} aria-label="Delete result">${icon('trash')}</button></div>`).join('') : '<p class="soft">No results yet.</p>'}</section>
+  <section class="card"><div class="ch"><h2>Oral case timer</h2></div><p class="soft">Ten minutes, following your oral outline.</p><p class="num" id="timer" style="font-size:64px;margin:14px 0" role="timer">10:00</p><div class="row wrap"><button class="btn" ${A('timer')}>Start or pause</button><button class="btn o" ${A('timer-reset')}>Reset</button></div></section>
+  <section class="card"><div class="ch"><h2>Oral outline</h2></div><ol lang="fr" style="padding-left:20px;line-height:1.75">${['Anamnèse', 'Examen clinique', 'Biologie', 'Diagnostic suspecté', 'Imagerie, endoscopie', 'Diagnostic retenu', 'Décision chirurgicale', 'Préparation à l’intervention', 'Technique opératoire', 'Suites simples, critères de sortie', 'Complications non spécifiques, puis spécifiques : prévention et prise en charge', 'Toute pièce adressée en anatomopathologie', 'Revue en consultation'].map(x => `<li>${x}</li>`).join('')}</ol></section></div>`;
+}
+const cache = {};
+export function coursePage(id) {
+  const c = byId[id]; if (!c) return head('Course not found', '', '<a class="btn o" href="#study">Back to Study</a>');
+  const x = course(id), sess = S.tasks.filter(t => t.course === id).sort((a, b) => a.date < b.date ? -1 : 1), body = cache[id];
+  if (body === undefined) { cache[id] = null; fetch(`data/courses/${id}.md`).then(r => r.ok ? r.text() : '').then(t => { cache[id] = t.trimStart().startsWith('## ') ? md(t) : false; }).catch(() => { cache[id] = undefined; }).finally(() => { if (location.hash === '#course-' + id && cache[id] !== undefined) dispatchEvent(new Event('planner:draw')); }); }
+  return `<a class="lk" href="#study">${icon('left')}Study</a>` + head(`<span lang="fr">${esc(c.title)}</span>`, `<span lang="fr">${c.group}</span>${c.ep ? `. Appeared in the ${c.ep} papers.` : ''}`) +
+  `<div class="g lay" style="grid-template-columns:minmax(0,1fr) 300px;align-items:start"><div class="stack"><article class="card md" lang="fr" style="max-width:none">${body ? body.html : body === false ? '<h2>Cours en préparation</h2><p lang="en">The researched page for this course has not been written yet. You can already track it, plan revisions and keep your own notes.</p>' : '<p class="soft">…</p>'}</article></div>
+  <aside class="stack" style="order:0"><section class="card stack"><h2>My tracking</h2><div class="chips" role="group" aria-label="Status">${Object.entries(STATUS).map(([k, l]) => `<button class="chip" aria-pressed="${x.status === k}" ${A('cstatus', id + ',' + k)}>${l}</button>`).join('')}</div>
+  ${field('Date studied', `<input type="date" id="cd" data-i="cdate" data-p="${id}" value="${x.studied}">`)}
+  <div class="en"><p class="soft sm" style="margin-bottom:6px">Mastery</p><div class="row gap8">${[1, 2, 3, 4, 5].map(n => `<button aria-pressed="${x.mastery >= n}" ${A('mastery', id + ',' + n)} aria-label="Mastery ${n} of 5">${n}</button>`).join('')}</div></div>
+  <button class="chip" style="justify-self:start" aria-pressed="${x.flag}" ${A('cflag', id)}>${x.flag ? 'Flagged as difficult' : 'Flag as difficult'}</button>
+  ${field('Priority in the plan', `<select id="ct" data-i="ctier" data-p="${id}">${opts([[1, '1, focused (1 h)'], [2, '2, standard (2 h)'], [3, '3, major (3 h)']], x.tier || c.tier)}</select>`)}
+  <button class="btn o s" ${A('rev-new', id)}>Schedule a revision</button></section>
+  <section class="card"><div class="ch"><h2>My notes</h2></div><textarea id="cn" data-i="cnotes" data-p="${id}" style="min-height:140px" aria-label="My notes on this course">${esc(x.notes)}</textarea></section>
+  <section class="card"><div class="ch"><h2>In my plan</h2></div>${sess.slice(0, 14).map(t => `<div class="task" style="grid-template-columns:auto 1fr">${tick(t.status === 'done', 'task', t.id, 'Done')}<span><span class="t">${TYPES[t.type]}</span><span class="m">${U.short(t.date)}, ${U.hm(t.mins)}</span></span></div>`).join('') || '<p class="soft">Not scheduled yet.</p>'}</section></aside></div>`;
+}
+const setC = (id, o) => { S.courses[id] = { ...course(id), ...o }; save(); };
+const find = id => S.tasks.find(t => t.id === id);
+on('stab', k => { tab = k; }); on('sfilt', k => { filt = k; }); on('sweek', n => { week = U.addDays(week, +n); });
+on('redistribute', redistribute);
+on('task', id => {
+  const t = find(id); if (!t) return; t.status = t.status === 'done' ? 'todo' : 'done'; if (t.status !== 'done') delete t.actual;
+  if (t.course && t.type === 'learn') {
+    const l = S.tasks.filter(x => x.course === t.course && x.type === 'learn'), n = l.filter(x => x.status === 'done').length;
+    setC(t.course, n === l.length ? { status: 'done', studied: U.today() } : { status: n ? 'doing' : 'new', ...(n ? {} : { studied: '' }) });
+  }
+  save();
+  if (t.status === 'done' && ['learn', 'recall', 'deepen'].includes(t.type) && !S.tasks.some(x => x !== t && x.course === t.course && x.type === t.type && x.date === t.date && x.status !== 'done')) rate(t.course);
+});
+const rate = id => sheet('How well do you know it now?', `<p class="soft" lang="fr">${esc(byId[id].title)}</p><p>1 means I need to see it again soon. 5 means I could present it tomorrow. Your answer sets how often it returns.</p><div class="en row gap8">${[1, 2, 3, 4, 5].map(n => `<button type="button" ${A('mastery', id + ',' + n + ',close')} aria-pressed="${course(id).mastery === n}">${n}</button>`).join('')}</div>`, null, { extra: `<button type="button" class="lk" ${A('close')}>Not now</button>` });
+on('close', () => document.getElementById('dlg').close());
+on('mastery', a => { const [id, n, c] = a.split(','); setC(id, { mastery: +n }); if (c) document.getElementById('dlg').close(); refit(); });
+// Mastery or difficulty changed: only future days are rearranged, today stays as it is.
+const refit = () => { if (examNow()) replan(U.addDays(U.today(), 1) > S.settings.studyStart ? U.addDays(U.today(), 1) : S.settings.studyStart); };
+on('cflag', id => { setC(id, { flag: !course(id).flag }); refit(); });
+on('cstatus', a => { const [id, k] = a.split(','); setC(id, { status: k, studied: k === 'done' ? course(id).studied || U.today() : k === 'new' ? '' : course(id).studied }); refit(); });
+const dateField = v => field('Date', `<input type="date" name="date" required value="${v}">`);
+on('rev-new', id => sheet('Schedule a revision', dateField(U.addDays(U.today(), 1)) + field('Minutes', '<input type="number" name="mins" min="10" max="360" value="30" required>'), f => { if (!U.isDate(f.date)) return 'Choose a date.'; add({ date: f.date, type: 'recall', mins: +f.mins, course: id }); toast('Revision added for ' + U.short(f.date)); }));
+const add = t => { S.tasks.push({ id: 'u' + U.uid(), slot: 0, n: 999, status: 'todo', pinned: true, exam: examNow()?.id || '', course: '', ...t }); save(); };
+on('task-new', d => sheet('Add a study session', field('What', `<select name="course"><option value="">Something else</option>${opts(COURSES.map(c => [c.id, c.title]), '')}</select>`) + field('Title, if something else', '<input name="title" maxlength="100">') + field('Type', `<select name="type">${opts(Object.entries(TYPES).filter(([k]) => !['learn', 'deepen', 'final', 'mock', 'weekly'].includes(k)), 'custom')}</select>`) + dateField(d || U.today()) + field('Session', `<select name="slot">${opts([[0, 'First'], [1, 'Second'], [2, 'Third']], 0)}</select>`) + field('Minutes', '<input type="number" name="mins" min="10" max="360" value="60" required>'), f => { if (!f.course && !f.title.trim()) return 'Choose a course or type a title.'; if (!U.isDate(f.date)) return 'Choose a date.'; add({ ...f, slot: +f.slot, mins: +f.mins, title: f.title.trim() }); }));
+on('task-info', id => { const t = find(id); if (!t) return; sheet(esc(title(t)), t.list?.length ? `<p class="soft">Courses to go through:</p><div>${t.list.map(c => `<a class="crs" lang="fr" href="#course-${c}">${esc(byId[c]?.title)}</a>`).join('')}</div>` : t.type === 'mock' ? '<p>Parts one and two together make a three-hour paper followed by one hour of correction. Write by hand, without notes, then record your mark in Mock exams.</p>' : `<p>${U.hm(t.mins)}</p>`); });
+on('task-menu', id => { const t = find(id); if (!t) return; const over = d => U.sum(tasksOn(d).filter(x => x.id !== id).map(x => x.mins)) + t.mins;
+  sheet(esc(title(t)), dateField(t.date) + field('Minutes planned', `<input type="number" name="mins" min="10" max="360" value="${t.mins}">`) + field('Minutes really studied, once done', `<input type="number" name="actual" min="0" max="600" value="${t.actual ?? ''}" placeholder="Same as planned">`), f => {
+    if (!U.isDate(f.date)) return 'Choose a date.';
+    if (f.date !== t.date) { t.pinned = true; t.date = f.date; const n = over(f.date); toast(n > 400 ? `Moved. ${U.short(f.date)} now holds ${U.hm(n)}.` : 'Moved to ' + U.short(f.date)); }
+    t.mins = U.clamp(+f.mins || t.mins, 5, 600); if (f.actual !== '') { t.actual = +f.actual; t.status = 'done'; } save();
+  }, { extra: `${t.pinned ? `<button type="button" class="btn q" ${A('task-del', id)}>Remove</button>` : `<button type="button" class="btn o" ${A('task-later', id)}>Find me another day</button>`}` }); });
+on('task-del', id => { const b = S.tasks; S.tasks = S.tasks.filter(t => t.id !== id); save(); document.getElementById('dlg').close(); toast('Session removed', () => { S.tasks = b; save(); dispatchEvent(new Event('planner:draw')); }); });
+on('task-later', id => { const t = find(id); S.tasks = S.tasks.filter(x => x !== t); const from = U.addDays(t.date > U.today() ? t.date : U.today(), 1); replan(from > S.settings.studyStart ? from : S.settings.studyStart); document.getElementById('dlg').close(); const n = S.tasks.filter(x => x.course === t.course && x.type === t.type && x.status !== 'done' && x.date >= from).map(x => x.date).sort()[0]; toast(n && t.course ? 'Moved to ' + U.short(n) : 'The following days were rearranged.'); });
+on('mock-new', () => sheet('Record a mock result', field('Name', '<input name="name" required maxlength="80" value="Mock examination">') + dateField(U.today()) + `<div class="row">${field('Mark', '<input name="score" type="number" step="0.25" min="0" required>')}${field('Out of', '<input name="outOf" type="number" min="1" value="20" required>')}</div>` + field('What to work on', '<input name="note" maxlength="200">'), f => { if (+f.score > +f.outOf) return 'The mark is higher than the maximum.'; S.mocks.push({ id: U.uid(), ...f, score: +f.score, outOf: +f.outOf }); S.mocks.sort((a, b) => a.date < b.date ? -1 : 1); save(); }));
+on('mock-del', id => { const b = S.mocks; S.mocks = b.filter(m => m.id !== id); save(); toast('Result deleted', () => { S.mocks = b; save(); dispatchEvent(new Event('planner:draw')); }); });
+let left = 600, tm = null;
+const show = () => { const e = document.getElementById('timer'); if (e) e.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`; };
+let endAt = 0;
+on('timer', () => { if (tm) { clearInterval(tm); tm = null; } else { if (!left) left = 600; endAt = Date.now() + left * 1000; tm = setInterval(() => { left = Math.max(0, Math.round((endAt - Date.now()) / 1000)); show(); if (!left) { clearInterval(tm); tm = null; toast('Ten minutes. Finish your sentence.'); } }, 500); } return false; });
+on('timer-reset', () => { clearInterval(tm); tm = null; left = 600; show(); return false; });
+export const afterDraw = () => show();
+export const inputs = {
+  cq: (_, v) => { q = v; document.getElementById('clist').innerHTML = listRows(); },
+  cdate: (id, v) => setC(id, { studied: U.isDate(v) ? v : '' }), cnotes: (id, v) => setC(id, { notes: v }), ctier: (id, v) => { setC(id, { tier: +v }); refit(); },
+};

@@ -1,0 +1,52 @@
+// One hand-drawn line set: 24 px grid, 1.4 stroke, round ends.
+const P = {
+  home: '<path d="M4 11 12 4l8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z"/>',
+  study: '<path d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5V20"/>',
+  calendar: '<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
+  habits: '<path d="M12 20.5V10M12 14c-4 0-6.5-2-6.5-6 4 0 6.5 2 6.5 6zM12 11c0-4 2-6.5 6.5-7 .3 4.5-2.2 7-6.5 7z"/>',
+  spiritual: '<path d="M4 20.5V13c0-1 .7-1.7 1.5-2 1.5-3 3.5-5 6.5-6.5 3 1.5 5 3.5 6.5 6.5.8.3 1.5 1 1.5 2v7.5zM12 4.5V2.5M9.5 20.5V17a2.5 2.5 0 0 1 5 0v3.5M5.5 11h13"/>',
+  health: '<path d="M12 3.5c3.5 4 5.5 7 5.5 10a5.5 5.5 0 0 1-11 0c0-3 2-6 5.5-10zM9.5 14a2.6 2.6 0 0 0 2.3 2.6"/>',
+  finance: '<path d="M4 7.5A2 2 0 0 1 6 5.5h11.5v3M4 7.5v10a2 2 0 0 0 2 2h14v-11H5a1 1 0 0 1-1-1zM20 12h-4a2 2 0 0 0 0 4h4"/>',
+  review: '<path d="M6 3.5h9l3.5 3.5v13.5H6zM14.5 3.5V7.5h4M9 12h6.5M9 15.5h4.5"/>',
+  settings: '<path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h7M15 17h5"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="13" cy="17" r="2"/>',
+  more: '<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>',
+  fajr: '<path d="M3 17.5h18M6.5 21h11M7 17.5a5 5 0 0 1 10 0"/><path d="M12 9.5V7M5.6 12.2 4 10.8M18.4 12.2l1.6-1.4"/><path d="m17.5 3 .6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/>',
+  dhuhr: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/>',
+  asr: '<circle cx="8" cy="8" r="3.5"/><path d="M8 1.8v1.2M1.8 8H3M3.6 3.6l.9.9M12.4 3.6l-.9.9M3.6 12.4l.9-.9M15 19.5V11h3v8.5M2.5 19.5h19M18 19.5l3.5-3.5"/>',
+  maghrib: '<path d="M2.5 15h19M7 15a5 5 0 0 1 10 0M5 18h14M8.5 21h7M12 3.5v4M12 7.5l-1.6-1.6M12 7.5l1.6-1.6"/>',
+  isha: '<path d="M18.5 14.5A7.5 7.5 0 1 1 10 4.5a6 6 0 0 0 8.5 10z"/><path d="m17 4 .7 1.8 1.8.7-1.8.7L17 9l-.7-1.8-1.8-.7 1.8-.7z"/>',
+  quran: '<path d="M12 5.5C10 4 7 3.7 4 4v10.5c3-.3 6 0 8 1.5 2-1.5 5-1.8 8-1.5V4c-3-.3-6 0-8 1.5zM12 5.5V16M6 21l6-4 6 4"/>',
+  sabah: '<circle cx="12" cy="11" r="3"/><path d="M12 5.5V4M6.5 11H5M19 11h-1.5M8.1 7.1 7 6M15.9 7.1 17 6"/><circle cx="6" cy="15.5" r="1.1"/><circle cx="8.7" cy="18.3" r="1.1"/><circle cx="12" cy="19.5" r="1.1"/><circle cx="15.3" cy="18.3" r="1.1"/><circle cx="18" cy="15.5" r="1.1"/>',
+  masaa: '<path d="M15.5 11.5A5 5 0 1 1 10.5 4a4 4 0 0 0 5 7.5z"/><circle cx="5" cy="15.5" r="1.1"/><circle cx="8" cy="18.5" r="1.1"/><circle cx="12" cy="19.7" r="1.1"/><circle cx="16" cy="18.5" r="1.1"/><circle cx="19" cy="15.5" r="1.1"/>',
+  cleanser: '<path d="M7.5 10h9v9a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 19zM10 10V7.5h4V10M12 7.5V4.5M12 4.5H8.5c-1 0-1.5.5-1.5 1.5M10 14.5h4"/>',
+  serum: '<path d="M8 12h8v7a1.5 1.5 0 0 1-1.5 1.5h-5A1.5 1.5 0 0 1 8 19zM9.5 12V9.5h5V12M10.7 9.5V5.2a1.3 1.3 0 0 1 2.6 0v4.3M12 14.5c1 1.2 1.3 1.7 1.3 2.3a1.3 1.3 0 0 1-2.6 0c0-.6.3-1.1 1.3-2.3z"/>',
+  moisturizer: '<path d="M4.5 11.5h15V18a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2zM5.5 8h13v3.5h-13zM9 8c.5-2 2-1.5 2.5-3 .4 1.5 2.5 1 2.5 3M8.5 15.5h7"/>',
+  sunscreen: '<path d="M6 4h7l-.7 13H6.7zM7.2 17h4.6v3.5H7.2z"/><circle cx="17.5" cy="9.5" r="1.8"/><path d="M17.5 5.7v-1M17.5 14.3v-1M21.3 9.5h1M20.2 6.8l.7-.7M20.2 12.2l.7.7"/>',
+  exfoliant: '<path d="M5 13h14v5.5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM4.5 13C6 9.5 8.5 9 10 10.5c1-2.5 4-2.5 5 0 1.7-1 3.7 0 4.5 2.5"/><path d="M8 5.5h.01M12 4h.01M16 5.5h.01M10 7.5h.01M14 7.5h.01"/>',
+  care: '<path d="M12 20c-5-1-8-4-8-9 3 0 5 1 6 2.5C10 10 10.5 7 12 4.5c1.5 2.5 2 5.5 2 9C15 12 17 11 20 11c0 5-3 8-8 9z"/>',
+  walk: '<circle cx="13" cy="4.5" r="1.7"/><path d="M8 11.5 10.5 8.5l3 .3 1.5 3 2.5 1.2M11.5 8.7 11 14l3 2.5 1 4.5M11 14l-1.5 3.5L7 21"/>',
+  glass: '<path d="M6 4h12l-1.5 16.5h-9zM6.7 11c2-1.2 3.5 1.2 5.3 0s3.3 1.2 5.3 0"/>',
+  sleep: '<path d="M3 18.5V7M3 15h18v3.5M21 15v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11.5" r="1.8"/>', 
+  leaf: '<path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14zM5 19 14 10"/>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', plus: '<path d="M12 5v14M5 12h14"/>', undo: '<path d="M9 5 4.5 9.5 9 14M4.5 9.5H15a4.5 4.5 0 0 1 0 9h-3"/>',
+  left: '<path d="m14.5 5.5-6.5 6.5 6.5 6.5"/>', right: '<path d="m9.5 5.5 6.5 6.5-6.5 6.5"/>', close: '<path d="M6 6l12 12M18 6 6 18"/>', flag: '<path d="M6 21V4M6 5c4-2 7 2 12 0v9c-5 2-8-2-12 0"/>',
+  bell: '<path d="M6 17h12c-1.2-1.3-1.5-3-1.5-6a4.5 4.5 0 0 0-9 0c0 3-.3 4.7-1.5 6zM10.5 20h3M12 6.5V4.5"/>', edit: '<path d="M4.5 19.5l1-4L16 5l3 3L8.5 18.5z"/>', trash: '<path d="M5 7h14M9.5 7V4.5h5V7M7 7l.8 13h8.4L17 7"/>',
+};
+export const icon = (n, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || P.leaf}</svg>`;
+export const EVENT_CATS = { birthday: ['Birthday', '#B8965A'], anniversary: ['Anniversary', '#A97C62'], family: ['Family', '#8A9A7B'], professional: ['Professional', '#4C6A78'], medical: ['Medical', '#6E8F8B'], exam: ['Examination', '#23432F'], travel: ['Travel', '#7A7FA0'], deadline: ['Deadline', '#9A5B4B'], personal: ['Personal', '#8C7A5E'] };
+
+// The day's wreath: olive leaves that open one by one as the day fills.
+export function wreath(pct, id = 'w') {
+  const n = 28, on = Math.round(n * pct / 100); let s = '';
+  for (let i = 0; i < n; i++) {
+    const a = i * 360 / n, out = i % 2;
+    s += `<g transform="rotate(${a} 100 100)"><path class="lf ${i < on ? 'on' : ''}" style="transition-delay:${i * 18}ms" d="M100 ${out ? 17 : 23}c4 -4 9 -5 16 ${out ? -7 : 5}c-3 ${out ? 7 : 4} -9 ${out ? 9 : 2} -16 ${out ? 7 : -5}z"/></g>`;
+  }
+  return `<svg class="wreath" viewBox="-6 -6 212 212" role="img" aria-label="${pct}% of today's plan" data-pct="${pct}" id="${id}"><circle cx="100" cy="100" r="80" class="stem"/>${s}</svg>`;
+}
+export function glass(r) {
+  const y = 190 - 168 * Math.min(1, r);
+  return `<svg class="glass" viewBox="0 0 160 215" role="img" aria-label="${Math.round(r * 100)}% of water goal"><defs><clipPath id="gc"><path d="M24 14h112l-13 178a10 10 0 0 1-10 9H47a10 10 0 0 1-10-9z"/></clipPath><linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9CBC6"/><stop offset="1" stop-color="#5F918C"/></linearGradient></defs>
+  <g clip-path="url(#gc)"><rect width="160" height="215" fill="#F4F1E8"/><g class="lvl" data-y="${y}" style="transform:translateY(${y}px)"><path class="wv b" d="M-160 6c20-9 40-9 60 0s40 9 60 0 40-9 60 0 40 9 60 0 40-9 60 0 40 9 60 0 40-9 60 0V240H-160z" fill="#BFD9D4"/><path class="wv" d="M-160 8c20 9 40 9 60 0s40-9 60 0 40 9 60 0 40-9 60 0 40 9 60 0 40-9 60 0 40 9 60 0V240H-160z" fill="url(#gw)"/></g></g>
+  <path d="M24 14h112l-13 178a10 10 0 0 1-10 9H47a10 10 0 0 1-10-9z" fill="none" stroke="#6F8F8B" stroke-width="2"/><path d="M37 30l9 130" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/></svg>`;
+}

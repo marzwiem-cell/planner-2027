@@ -1,0 +1,53 @@
+import * as U from './util.js';
+import { S, save, replaceAll, snapshots, defaults, storageOk, repair } from './store.js';
+import { A, head, on, field, opts, sheet, toast, download, ask } from './ui.js';
+import { icon } from './icons.js';
+import { replan, planFrom, redistribute } from './views-study.js';
+const { esc } = U;
+let installEvt = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; dispatchEvent(new Event('planner:draw')); });
+const num = (p, l, v, a, b, st = 1) => field(l, `<input type="number" id="s-${p}" data-i="set" data-p="${p}" min="${a}" max="${b}" step="${st}" value="${v}">`);
+const times = (k, list, l) => `<p class="soft sm">${l}</p>${list.map((x, i) => `<div class="row">${['From', 'To'].map((n, j) => `<input type="time" id="s-${k}${i}${j}" data-i="time" data-p="${k},${i},${j}" value="${x[j]}" aria-label="Session ${i + 1} ${n}">`).join('<span class="soft">to</span>')}</div>`).join('')}`;
+export function settings() {
+  const s = S.settings, standalone = matchMedia('(display-mode: standalone)').matches;
+  return head('Settings', 'Everything stays on this device.') + `<div class="g half"><section class="card stack"><h2>You</h2>${field('Your name', `<input id="s-name" data-i="set" data-p="name" maxlength="40" value="${esc(s.name)}">`)}${num('quranPages', 'Quran pages with each prayer', s.quranPages, 1, 20)}${num('water', 'Water goal, ml', s.water, 500, 5000, 50)}${num('walk', 'Walking goal, minutes', s.walk, 5, 240)}</section>
+  <section class="card stack"><h2>Minimum Day</h2><p class="soft">What is enough on a difficult day.</p>${num('min.study', 'Study, minutes', s.min.study, 0, 360, 10)}${num('min.quran', 'Quran pages with each prayer', s.min.quran, 1, 10)}${num('min.walk', 'Gentle movement, minutes', s.min.walk, 0, 60)}</section>
+  <section class="card stack"><h2>Exams and rest</h2>${s.exams.map((e, i) => `<div class="row">${field('Exam', `<input id="s-en${i}" data-i="exam" data-p="${i},name" maxlength="60" value="${esc(e.name)}">`)}${field('Date', `<input type="date" id="s-ed${i}" data-i="exam" data-p="${i},date" value="${e.date}">`)}<button class="ib" ${A('exam-del', i)} aria-label="Remove ${esc(e.name)}">${icon('trash')}</button></div>`).join('')}<button class="lk" ${A('exam-new')}>${icon('plus')}Add an exam</button>${field('Study begins', `<input type="date" id="s-ss" data-i="set" data-p="studyStart" value="${s.studyStart}">`)}${field('Weekly rest day', `<select id="s-rd" data-i="set" data-p="restDay">${opts([...U.DOW.map((d, i) => [i, d]), [-1, 'None']], s.restDay)}</select>`)}
+  <p class="soft sm">Extra days off</p><div class="chips">${s.blocked.map(d => `<button class="chip" ${A('unblock', d)} aria-label="Remove ${U.short(d)}">${U.short(d)} ×</button>`).join('')}<button class="chip" ${A('block')}>Add a day off</button></div></section>
+  <section class="card stack"><h2>Study sessions</h2>${times('sessions', s.sessions, 'Usual days')}<label class="c"><input type="checkbox" id="s-ron" data-i="set" data-p="ramadan.on" ${s.ramadan.on ? 'checked' : ''}> Use a lighter rhythm in Ramadan</label>${s.ramadan.on ? `<div class="row">${field('First day', `<input type="date" id="s-rf" data-i="set" data-p="ramadan.from" value="${s.ramadan.from}">`)}${field('Last day', `<input type="date" id="s-rt" data-i="set" data-p="ramadan.to" value="${s.ramadan.to}">`)}${field('Eid al-Fitr', `<input type="date" id="s-re" data-i="set" data-p="ramadan.eid" value="${s.ramadan.eid}">`)}</div><p class="soft sm">Expected dates. Adjust them once the moon sighting is announced.</p>${times('ram', s.ramadan.sessions, 'Ramadan days')}` : ''}</section>
+  <section class="card stack"><h2>Study plan</h2><p>After changing dates, sessions or days off, rebuild the plan. Finished work and sessions you moved yourself are kept.</p><button class="btn" ${A('rebuild')}>Rebuild my plan</button></section>
+  <section class="card"><h2>Daily percentage</h2><p class="soft" style="margin:8px 0 12px">Weight of each part. Zero leaves it out.</p>${[['study', 'Study'], ['prayers', 'Prayers'], ['quran', 'Quran'], ['adhkar', 'Adhkar'], ['water', 'Water'], ['walk', 'Walking'], ['beauty', 'Care routine'], ['top3', 'Three priorities'], ['meals', 'Meals, on a Minimum Day']].map(([k, l]) => `<div class="row sp" style="padding:4px 0"><label for="s-w${k}">${l}</label><select id="s-w${k}" data-i="set" data-p="weights.${k}" style="width:88px">${opts([0, 1, 2, 3, 4, 5].map(n => [n, n]), s.weights[k] ?? 1)}</select></div>`).join('')}</section>
+  <section class="card stack"><h2>Backup and transfer</h2><p>Your data lives in this browser only. Phone and computer do not sync. To copy everything across, save a backup here and import it on the other device. It replaces what is there.</p><p class="soft sm">${S.lastBackup ? 'Last backup ' + U.short(S.lastBackup) : 'No backup saved yet.'}</p><div class="row wrap"><button class="btn" ${A('backup')}>Save a backup</button><button class="btn o" ${A('import')}>Import a file</button></div><button class="lk" ${A('snaps')}>Go back to an earlier day</button><button class="lk" style="color:#8A4434" ${A('wipe')}>Erase everything on this device</button></section>
+  <section class="card stack"><h2>Install and reminders</h2>${standalone ? '<p>The planner is installed on this device.</p>' : installEvt ? `<button class="btn" ${A('install')}>Install on this device</button>` : '<p><b>Android, Chrome:</b> open the menu with three dots, then “Add to Home screen” or “Install app”.</p><p><b>Computer, Chrome or Edge:</b> use the install icon at the right of the address bar.</p>'}<p>Reminders appear on your home page when you open the planner. For alarms while it is closed, use “Send to phone calendar” in Calendar.</p></section></div>`;
+}
+const setPath = (p, v) => { const k = p.split('.'), last = k.pop(); let o = S.settings; k.forEach(x => { o = o[x]; }); o[last] = v; };
+const DATES = ['studyStart', 'ramadan.from', 'ramadan.to', 'ramadan.eid'];
+export const inputs = {
+  set: (p, v, el) => { if (el.type === 'number') { if (v === '' || !isFinite(+v)) return true; v = U.clamp(+v, +el.min, +el.max); } else if (el.type === 'checkbox') v = el.checked; else if (DATES.includes(p)) { if (!U.isDate(v)) return true; } else if (p === 'restDay' || p.startsWith('weights')) v = +v; else v = v.trim(); setPath(p, v); if (p === 'name') S.settings.welcomed = true; save(); return p !== 'name'; },
+  time: (p, v) => { const [k, i, j] = p.split(','), l = k === 'ram' ? S.settings.ramadan.sessions : S.settings.sessions; if (!/^\d\d:\d\d$/.test(v)) return true; const n = [...l[i]]; n[j] = v; if (n[0] >= n[1]) { toast('A session has to end after it begins.'); return true; } l[i] = n; save(); },
+  exam: (p, v) => { const [i, k] = p.split(','); if (k === 'date' ? U.isDate(v) : v.trim()) { S.settings.exams[i][k] = v.trim(); save(); } return true; },
+};
+on('exam-new', () => sheet('Add an exam', field('Name', '<input name="name" required maxlength="60">') + field('Date', '<input type="date" name="date" required>'), f => { if (!f.name.trim() || !U.isDate(f.date)) return 'Give a name and a date.'; S.settings.exams.push({ id: U.uid(), name: f.name.trim(), date: f.date }); save(); }));
+on('exam-del', i => { const [x] = S.settings.exams.splice(i, 1); save(); toast('Exam removed', () => { S.settings.exams.splice(i, 0, x); save(); dispatchEvent(new Event('planner:draw')); }); });
+on('block', () => sheet('Add a day off', field('Date', `<input type="date" name="d" required value="${U.today()}">`), f => { if (!U.isDate(f.d)) return 'Choose a date.'; if (!S.settings.blocked.includes(f.d)) S.settings.blocked.push(f.d); S.settings.blocked.sort(); replan(planFrom()); toast('Day off added and study rearranged'); }));
+on('unblock', d => { S.settings.blocked = S.settings.blocked.filter(x => x !== d); replan(planFrom()); toast('Day off removed and study rearranged'); });
+on('rebuild', () => { redistribute(); });
+on('backup', () => { S.lastBackup = U.today(); save(); download(`planner-backup-${U.today()}.json`, JSON.stringify({ app: 'planner2027', ...S }), 'application/json'); toast('Backup saved to your downloads'); });
+export function importText(txt) {
+  let j; try { j = JSON.parse(txt); } catch { return 'This file could not be read. Choose a .json file saved by the planner.'; }
+  if (j?.app === 'planner2027-starter') { // Name and dates only: added to what is already here.
+    if (typeof j.name === 'string' && j.name) S.settings.name = j.name.slice(0, 40);
+    const r = repair({ events: Array.isArray(j.events) ? j.events : [] }).events; let n = 0;
+    for (const e of r) if (!S.events.some(x => x.title === e.title && x.date === e.date)) { S.events.push({ ...e, id: U.uid() }); n++; }
+    S.settings.welcomed = true; save(); return { msg: `Imported. ${n} date${n === 1 ? '' : 's'} added.` };
+  }
+  if (j?.app !== 'planner2027' || !j.settings) return 'This file is not a planner backup.';
+  delete j.app; const keep = structuredClone(S); replaceAll(j); return { msg: 'Backup imported', undo: () => { replaceAll(keep); dispatchEvent(new Event('planner:draw')); } };
+}
+on('import', () => sheet('Import a file', `<p>A starter file adds your name and dates. A full backup replaces what is on this device.</p>${field('File', '<input type="file" name="file" accept=".json,application/json" required>')}`, (f, el) => {
+  const file = el.querySelector('[type=file]').files[0]; if (!file) return 'Choose a file.';
+  file.text().then(t => { const r = importText(t); if (typeof r === 'string') toast(r); else { toast(r.msg, r.undo); dispatchEvent(new Event('planner:draw')); } });
+}, { save: 'Import' }));
+on('snaps', async () => { const l = await snapshots(); sheet('Earlier days', `<p>The planner keeps a safety copy for each of the last seven days you used it.</p>${l.map(([d]) => `<button type="button" class="btn o" ${A('snap', d)}>${U.short(d)}</button>`).join('') || '<p class="soft">No copies yet.</p>'}`); });
+on('snap', async d => { const l = await snapshots(), x = l.find(y => y[0] === d); if (!x) return; const keep = structuredClone(S); replaceAll(JSON.parse(x[1])); document.getElementById('dlg').close(); toast('Restored ' + U.short(d), () => { replaceAll(keep); dispatchEvent(new Event('planner:draw')); }); dispatchEvent(new Event('planner:draw')); });
+on('wipe', () => ask('Erase everything?', 'All your records on this device will be removed. Save a backup first if you might want them again.', 'Erase', () => { replaceAll(defaults()); replan(planFrom(), []); toast('The planner is empty again'); }));
+on('install', async () => { if (installEvt) { installEvt.prompt(); await installEvt.userChoice; installEvt = null; dispatchEvent(new Event('planner:draw')); } });

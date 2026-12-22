@@ -1,0 +1,15 @@
+// Offline copy of the app. Raise VERSION with every release so devices pick up the new files together.
+const VERSION = 'v1';
+const CORE = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', ...['app', 'util', 'store', 'plan', 'courses', 'icons', 'scene', 'ui', 'views-home', 'views-study', 'views-calendar', 'views-care', 'views-finance', 'views-review', 'views-settings'].map(f => `js/${f}.js`), ...['cormorant-garamond-latin-500-normal', 'cormorant-garamond-latin-500-italic', 'cormorant-garamond-latin-600-normal', 'figtree-latin-wght-normal'].map(f => `fonts/${f}.woff2`), 'icons/icon-192.png', 'icons/icon-512.png'];
+const NAME = 'planner-' + VERSION;
+self.addEventListener('install', e => e.waitUntil((async () => {
+  const c = await caches.open(NAME); await c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })));
+  // Course pages are kept too, one by one, so a missing page never blocks the app.
+  const src = await (await c.match('js/courses.js')).text(), ids = [...src.matchAll(/C\('([a-z-]+)'/g)].map(m => m[1]);
+  await Promise.allSettled(ids.map(async id => { const u = `data/courses/${id}.md`, r = await fetch(u, { cache: 'reload' }); if (r.ok) await c.put(u, r); }));
+})()));
+self.addEventListener('activate', e => e.waitUntil((async () => { for (const k of await caches.keys()) if (k.startsWith('planner-') && k !== NAME) await caches.delete(k); await self.clients.claim(); })()));
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
+  e.respondWith((async () => { const c = await caches.open(NAME), hit = await c.match(e.request, { ignoreSearch: true }) || (e.request.mode === 'navigate' && await c.match('index.html')); if (hit) return hit; const r = await fetch(e.request); if (r.ok) c.put(e.request, r.clone()); return r; })());
+});
