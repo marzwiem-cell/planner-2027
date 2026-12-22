@@ -1496,7 +1496,57 @@
      "course": [
       "occlusion-tumeur-colique"
      ],
-     "plan": null
+     "plan": [
+      [
+       "Évaluer",
+       [
+        "!Scanner : siège, diamètre du cæcum, souffrance, perforation, métastases, tumeur synchrone",
+        "Valvule compétente : perforation diastatique, alerte cæcale de 9 à 12 cm",
+        "Biologie : ionogramme, créatinine, lactates, NFS, albumine, hémostase, groupe, ACE"
+       ]
+      ],
+      [
+       "Réanimer",
+       [
+        "!À jeun, sonde gastrique si vomissements, remplissage, correction ionique",
+        "Antibioprophylaxie ; antibiothérapie curative si perforation ; sites de stomie marqués"
+       ]
+      ],
+      [
+       "Stable et curable, stent exclu : choisir",
+       [
+        "!Colostomie de décompression, puis colectomie programmée après bilan et RCP",
+        "!Ou résection-anastomose en un temps : stable, bien nourri, côlon viable, opérateur colorectal",
+        "!Haut risque et résection imposée : Hartmann"
+       ]
+      ],
+      [
+       "Situations particulières",
+       [
+        "!Perforation, ischémie, péritonite : bloc immédiat, résection carcinologique si possible",
+        "!Cæcum déchiré ou ischémique, tumeur droite synchrone : colectomie subtotale",
+        "Patient instable : damage control",
+        "Tumeur non résécable : stomie"
+       ]
+      ],
+      [
+       "Technique de la résection",
+       [
+        "!Uretère gauche repéré, ligature à l'origine, au moins 12 ganglions",
+        "!Anastomose sans tension, bien vascularisée ; vidange manuelle ou lavage sur table",
+        "Hartmann : moignon rectal fermé, colostomie terminale à travers le muscle droit",
+        "!Pièce en anatomopathologie, avec statut MMR"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "HBPM prolongée 4 semaines, surveillance de l'anastomose ou de la stomie",
+        "!RCP : adjuvant selon le stade, l'occlusion est un facteur de risque au stade II",
+        "Coloscopie complète dans les 3 à 6 mois si le côlon d'amont n'a pas été exploré"
+       ]
+      ]
+     ]
     },
     {
      "q": "Décrire la technique chirurgicale de la duodénopancréatectomie céphalique par voie classique pour adénocarcinome de la tête du pancréas.",

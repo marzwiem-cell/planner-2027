@@ -8,11 +8,15 @@
  "contusion-splenique",
  "dilatation-kystique",
  "ictere-retentionnel",
+ "ileus-biliaire",
  "infection-collections",
  "lvbp",
+ "occlusion-aigue",
+ "occlusion-tumeur-colique",
  "pancreatite-aigue",
  "plaie-voie-biliaire",
  "trauma-duodenopancreatique",
  "trauma-hepatique",
- "tumeurs-kystiques-pancreas"
+ "tumeurs-kystiques-pancreas",
+ "volvulus"
 ]
