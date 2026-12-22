@@ -88,20 +88,81 @@ Indication classique : tumeur différenciée, intramuqueuse, sans ulcération. L
 - **Splénectomie ou pancréatectomie** : seulement si envahissement direct permettant une résection complète.
 
 ## Principes opératoires
-1. Nutrition préopératoire, vitamine B12 et fer si besoin, antibioprophylaxie.
-2. Médiane ou cœlioscopie selon stade et expertise. **Exploration du foie et du péritoine**, cytologie si non faite.
-3. Omentectomie pour les tumeurs avancées. Ligature des vaisseaux gastroépiploïques droits à l'origine.
-4. Section duodénale à distance du pylore, moignon sécurisé.
-5. **Artère gastrique droite, puis artère gastrique gauche liée à son origine**.
-6. Curage et section proximale avec extemporané si marge douteuse ou forme diffuse.
-7. **Reconstruction** : anse en Y. Après gastrectomie totale, œsojéjunostomie avec anse de 60 à 70 cm environ, pour éviter le reflux biliaire.
-8. **Pièce orientée en anatomopathologie** : ypTNM, marges, ganglions, HER2, PD-L1, MMR.
+### Avant l'incision
+Nutrition préopératoire, fer et vitamine B12 si besoin, préhabilitation, antibioprophylaxie. Endoscopie relue : siège, distance au cardia et au pylore.
 
 ### Curage selon le Japon 2021 [3]
 | Gastrectomie | D1 | D2, ajouter |
 |---|---|---|
 | **Totale** | Groupes 1 à 7 | 8a, 9, 11p, 11d, 12a |
 | **Distale** | 1, 3, 4sb, 4d, 5, 6, 7 | 8a, 9, 11p, 12a |
+
+**Se repérer** : 1 et 2 cardia, 3 petite courbure, 4 grande courbure, 5 sus-pylorique, 6 sous-pylorique, 7 gastrique gauche, 8a hépatique commune, 9 tronc cœliaque, 11 splénique, 12a pédicule hépatique.
+
+### Gastrectomie des 4/5 par laparotomie, étape par étape [3, 4, 5]
+1. Décubitus dorsal, **médiane sus-ombilicale**, écarteur fixe relevant les côtes.
+2. **Explorer** : foie, péritoine, Douglas, ovaires, racine du mésentère. Extemporané d'un nodule suspect. **M1 : pas de gastrectomie à visée curative.**
+3. **Décoller le grand épiploon** du côlon transverse dans le plan avasculaire. Entrer dans l'arrière-cavité : tumeur mobile sur le pancréas ?
+4. **Groupe 6** : lier la **veine puis l'artère gastroépiploïques droites à leur origine**. Attention aux petites veines du pancréas.
+5. **Groupes 4d et 4sb** : libérer la grande courbure, lier la gastroépiploïque gauche. **Garder les vaisseaux courts** : ils nourriront le moignon.
+6. **Groupe 5** : ouvrir le petit épiploon près du foie, lier l'**artère gastrique droite à son origine**. Chercher une **artère hépatique gauche** née de la gastrique gauche : la garder si elle est grosse.
+7. **Couper le duodénum** environ 2 cm après le pylore, à l'agrafeuse. Enfouir selon l'équipe.
+8. **Groupes 8a et 12a** : suivre l'artère hépatique commune au bord supérieur du pancréas, puis le bord gauche du pédicule.
+9. **Groupes 9, 7 et 11p** : aller au tronc cœliaque. **Lier la veine puis l'artère gastriques gauches à leur origine.** Nettoyer les premiers centimètres de l'artère splénique.
+10. **Groupes 1 et 3** : remonter la petite courbure jusqu'au cardia.
+11. **Couper l'estomac** avec la marge voulue : **3 cm** si forme expansive, **5 cm** si forme infiltrante [3]. Extemporané au doute.
+12. **Rétablir** : anse en Y ou Billroth II (voir plus bas).
+13. Hémostase, drain selon l'équipe, fermeture.
+14. **Pièce orientée en anatomopathologie** : ypTNM, marges, ganglions, HER2, PD-L1, CLDN18.2, MMR.
+
+**Moignon duodénal** : c'est la suture dangereuse. Pas de tension, pas d'ischémie, duodénum bien vascularisé.
+
+### Gastrectomie totale par laparotomie : ce qui change
+1. Mêmes étapes 1 à 9.
+2. **Couper les vaisseaux courts** jusqu'au pilier gauche, au ras de l'estomac. **Garder la rate** si la grande courbure n'est pas envahie [3].
+3. Nettoyer l'artère splénique jusqu'au hile (11p et 11d).
+4. **Groupes 1 et 2** : dégager les deux piliers, couper les deux nerfs vagues, abaisser l'œsophage.
+5. **Couper l'œsophage** avec extemporané de la tranche.
+6. **Anse en Y** montée au hiatus. Œsojéjunostomie à la pince circulaire ou manuelle.
+7. Anastomose au pied de l'anse, **55 à 60 cm** plus bas pour éviter le reflux de bile [4, 6].
+8. **Fermer les brèches mésentériques** : risque de hernie interne.
+9. Jéjunostomie d'alimentation si dénutrition.
+
+### Gastrectomie totale cœlioscopique avec D2, étape par étape [4]
+1. Jambes écartées, tête relevée de 5 à 10 degrés, **opérateur entre les jambes**.
+2. **Six trocarts** : quatre de 10 mm, deux sur la ligne xipho-ombilicale et un sur chaque ligne médioclaviculaire ; deux de 5 mm dans les hypocondres.
+3. Explorer foie et péritoine.
+4. **Séparer l'estomac de l'épiploon** : ouvrir 2 cm sous l'arcade gastroépiploïque, aller jusqu'au ligament gastrophrénique (groupe 4).
+5. Relever l'antre, lier veine et artère gastroépiploïques droites à l'origine (6).
+6. Lier l'artère gastrique droite (5). **Couper le duodénum 2 cm après le pylore.** Ouvrir le petit épiploon (3).
+7. Estomac placé dans l'hypocondre gauche. Suivre l'artère hépatique jusqu'au tronc cœliaque (8, 9), les 3 premiers centimètres de l'artère splénique. **Clipper et couper veine et artère gastriques gauches** (7).
+8. Remonter le long de l'aorte jusqu'aux piliers (1, 2).
+9. Abaisser l'œsophage, le couper à l'agrafeuse 2 cm au-dessus du cardia. **Extemporané.**
+10. Curage 12a, plus facile une fois l'estomac retiré. Puis omentectomie.
+11. **Anse en Y** : couper le jéjunum à 20 à 40 cm du Treitz, là où il monte sans tension. Anse de **60 cm**, anastomose latéro-latérale au pied, brèche fermée.
+12. Passer l'anse à travers le mésocôlon ou devant le côlon. Fermer l'orifice.
+13. **Œsojéjunostomie** : manuelle en deux surjets, ou mécanique linéaire latéro-latérale (« overlap ») [6].
+14. Fixer l'anse au pilier, drain derrière l'anastomose.
+15. **Extraction protégée** par une incision sus-pubienne.
+
+**Résultat de cette équipe** : fistule < 5 %, sans décès [4].
+
+### Gastrectomie distale cœlioscopique
+1. Cinq trocarts en V, opérateur à gauche ou entre les jambes.
+2. Mêmes temps ganglionnaires : 6, 4, 5, duodénum, 8a, 9, 7, 11p, 12a, puis 1 et 3.
+3. Section gastrique à l'agrafeuse, anastomose dans le ventre ou par une courte incision.
+4. L'essai CLASS-01 ne trouve pas de différence de complications ni de survie avec la voie ouverte dans les formes avancées [6].
+
+**Convertir** : saignement, envahissement d'un organe, marge ou anatomie douteuse.
+
+### Rétablissement après gastrectomie des 4/5
+| Montage | Pour | Contre |
+|---|---|---|
+| **Anse en Y** | Peu de reflux biliaire | Deux anastomoses, vidange parfois lente |
+| **Billroth II** | Simple, rapide | Reflux biliaire, anse afférente |
+| **Billroth I** | Passage par le duodénum | Tension, peu adapté à une grande résection |
+
+**Anse en Y** : jéjunum coupé à environ 30 cm du Treitz, anse d'au moins 40 cm [7].
 
 ## Suites postopératoires
 - Lever précoce, HBPM 4 semaines, CRP à J3 et J5, alimentation fractionnée.
@@ -132,8 +193,12 @@ Indication classique : tumeur différenciée, intramuqueuse, sans ulcération. L
 1. ESMO 2026, cancer gastrique et œsophagien. [Synthèse](https://oncodaily.com/gastrointestinal-oncology/gastric-cr-esmo-26-guide)
 2. MATTERHORN, survie finale. [ASCO Post](https://ascopost.com/articles/2025/12-december/final-overall-survival-confirms-benefit-of-durvalumab-plus-flot-in-resectable-gastric-and-gastroesophageal-junction-adenocarcinomas/)
 3. Recommandations japonaises 2021, 6e édition. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC9813208)
+4. Gastrectomie totale cœlioscopique avec curage D2, technique, Gastroenterology Report, 2013. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC3938005), [DOI](https://doi.org/10.1093/gastro/got005)
+5. Antrectomy and Billroth 1 Reconstruction, Open Manual of Surgery, Vanderbilt. [PDF](https://www.vumc.org/global-surgical-atlas/sites/default/files/public_files/PDF/Antrectomy%20and%20Billroth%201%20Reconstruction.pdf)
+6. Gastrectomie totale, anastomose « overlap », protocole d'essai, Cancer Management and Research, 2021. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC7837541), [DOI](https://doi.org/10.2147/CMAR.S285598)
+7. Hudnall et al., EAST, antrectomie et anse en Y, 2022. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC9233136), [DOI](https://doi.org/10.1097/TA.0000000000003636)
 
-Les étapes techniques, les délais de suites et les complications relèvent de l'enseignement classique.
+**Sans source ouverte à ce jour** : l'ordre du curage par laparotomie est celui décrit en cœlioscopie [4]. La comparaison des montages, les délais de suites et la prise en charge des complications viennent de l'enseignement classique.
 
 ## Questions d'oral
 ? Bilan d'un adénocarcinome antral ?
