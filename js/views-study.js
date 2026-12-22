@@ -19,10 +19,17 @@ export const taskRow = (t, date) => `<div class="task ${t.status === 'done' ? 'd
 
 export function replan(from, tasks = S.tasks) {
   const r = buildPlan({ courses: COURSES, settings: S.settings, events: S.events, tasks, progress: S.courses, from });
-  S.tasks = r.tasks; S.unplaced = r.unplaced; save();
+  S.tasks = r.tasks; S.unplaced = r.unplaced; S.planV = PLAN; save();
 }
 export const planFrom = () => U.today() > S.settings.studyStart ? U.today() : S.settings.studyStart;
-export function ensurePlan() { if (!S.tasks.length && examNow()) replan(planFrom()); }
+// Raised when the order of courses changes: an existing plan is rebuilt once, from tomorrow at the earliest. Finished, moved and added sessions stay.
+const PLAN = 2;
+export function ensurePlan() {
+  if (!examNow()) return;
+  if (!S.tasks.length) return replan(planFrom());
+  if (S.planV >= PLAN) return;
+  const next = U.addDays(U.today(), 1); replan(next > S.settings.studyStart ? next : S.settings.studyStart);
+}
 export function redistribute() {
   const t = U.today(), before = S.tasks, moved = missed();
   // Unfinished work leaves its old date and goes back into the queue; finished work stays where it was done.

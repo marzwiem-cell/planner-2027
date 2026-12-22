@@ -24,11 +24,14 @@ const LEARN = { 3: 180, 2: 120, 1: 60 }, DEEP = { 3: 120, 2: 60, 1: 30 };
 /** @returns {{tasks: object[], unplaced: {course:string, mins:number, phase:string}[]}} new tasks from `from`, never touching completed, pinned or earlier ones. */
 export function buildPlan(input) {
   // When time is short, new courses borrow up to 90 minutes from the afternoon revision block before anything is left out.
-  let best;
+  // First choice: every course finished on the day it starts, one major course a day at most. If days are missing, courses may be split and packed closer.
+  // After missed days, one or two hours of the afternoon go to courses before that rule is given up.
+  for (const spare of [0, 60, 120]) { const r = attempt({ ...input, squeeze: 0, whole: true, spare }); if (!r.unplaced.length) return r; }
+  let best = null;
   for (let squeeze = 0; squeeze <= 3; squeeze++) { const r = attempt({ ...input, squeeze }); if (!best || r.unplaced.length < best.unplaced.length) best = r; if (!r.unplaced.length) break; }
   return best;
 }
-function attempt({ courses, settings: s, events = [], tasks = [], progress = {}, from, squeeze }) {
+function attempt({ courses, settings: s, events = [], tasks = [], progress = {}, from, squeeze, whole, spare = 0 }) {
   const keep = tasks.filter(t => t.status === 'done' || t.pinned || t.date < from);
   const out = [], unplaced = [];
   let seq = 0;
@@ -72,11 +75,28 @@ function attempt({ courses, settings: s, events = [], tasks = [], progress = {},
       while (slot.left >= 30 && cap >= 30) { const q = queue.find(q => q.left > 0); if (!q) break; const m = Math.min(slot.left, q.left, 120, cap); cap -= m; put(d, slot, kind, m, q.c.id); q.left -= m; touched.push(q.c.id); if (q.left <= 0) learnt[q.c.id] = d; }
       return touched;
     };
+    const major = second ? DEEP[3] : LEARN[3];
+    const learnDay = (d, slots, extra) => {
+      const touched = [], free = x => x === extra ? Math.min(x.left, spare - used) : x.left; let used = 0, room = slots.reduce((a, x) => a + free(x), 0), heavy = false;
+      for (;;) {
+        const big = q => need[tierOf(q.c)] >= major, fits = q => q.left <= room && !(big(q) && heavy), open = queue.filter(q => q.left > 0);
+        // When catching up, a nearby course that fits may come a little earlier.
+        const q = spare && touched.length ? open.slice(0, 8).find(fits) : open[0]; if (!q || room < 30) break;
+        // A course longer than the whole day is still started, so short days never block the plan.
+        if (touched.length && !fits(q)) break;
+        for (const sl of slots) while (free(sl) >= 30 && q.left > 0) { const m = Math.min(free(sl), q.left, 120); put(d, sl, kind, m, q.c.id); if (sl === extra) used += m; q.left -= m; room -= m; }
+        touched.push(q.c.id); heavy ||= big(q);
+        if (q.left <= 0) learnt[q.c.id] = d; else break;
+      }
+      return touched;
+    };
     const hadWeek = keep.filter(t => mine(t) && t.type === kind && t.date >= addDays(days[0].d, -6)).map(t => t.course);
     const weight = c => (c.ep ? 2 : 0) + tierOf(c) + (progress[c.id]?.flag ? 3 : 0) + (progress[c.id]?.mastery && progress[c.id].mastery <= 2 ? 2 : 0);
     const nextPractice = (filter = () => true) => courses.filter(c => (second || learnt[c.id]) && !progress[c.id]?.skip && filter(c)).sort((a, b) => (practised[a.id] - weight(a) / 8) - (practised[b.id] - weight(b) / 8))[0];
     const practice = (d, slot, type, mins, filter) => { const c = nextPractice(filter); if (!c || slot.left < mins) return false; practised[c.id]++; put(d, slot, type, mins, c.id); return true; };
-    const recallInto = (d, slot, max) => { let n = 0; for (const x of courses.map(c => [dueDate(c.id), c.id]).filter(x => x[0] && x[0] <= d).sort((a, b) => a[0] < b[0] ? -1 : 1)) { if (n >= max || slot.left < 30) break; put(d, slot, 'recall', 30, x[1]); reviews[x[1]].n++; reviews[x[1]].last = d; n++; } return n; };
+    // Courses marked difficult or weakly known go first when a day is full.
+    const hardOne = id => !!(progress[id]?.flag || (progress[id]?.mastery && progress[id].mastery <= 2));
+    const recallInto = (d, slot, max) => { let n = 0; for (const x of courses.map(c => [dueDate(c.id), c.id]).filter(x => x[0] && x[0] <= d).sort((a, b) => hardOne(b[1]) - hardOne(a[1]) || (a[0] < b[0] ? -1 : 1))) { if (n >= max || slot.left < 30) break; put(d, slot, 'recall', 30, x[1]); reviews[x[1]].n++; reviews[x[1]].last = d; n++; } return n; };
     let rot = 0, finalIx = 0;
     const finalCourses = [...courses].sort((a, b) => weight(b) - weight(a));
     days.forEach((x, di) => {
@@ -94,7 +114,7 @@ function attempt({ courses, settings: s, events = [], tasks = [], progress = {},
       const learnSlots = second ? rest.slice(0, 1) : rest.slice(0, Math.max(1, rest.length - 1));
       const other = rest.filter(r => !learnSlots.includes(r));
       if (mocks.has(d)) { rest.forEach(sl => { recallInto(d, sl, 4); while (practice(d, sl, 'mcq', 30)); }); return; }
-      const now = learnSlots.flatMap(sl => learnInto(d, sl)); hadWeek.push(...now);
+      const now = whole ? learnDay(d, spare && other.length && !closing ? [...learnSlots, other[0]] : learnSlots, other[0]) : learnSlots.flatMap(sl => learnInto(d, sl)); hadWeek.push(...now);
       for (const sl of other) {
         if (closing && sl === lastSlot && sl.left >= 60) { put(d, sl, 'weekly', sl.left, '', { list: [...new Set(hadWeek)] }); hadWeek.length = 0; continue; }
         if (second) {
@@ -108,7 +128,7 @@ function attempt({ courses, settings: s, events = [], tasks = [], progress = {},
           const k = ['written', 'oral', 'written', 'case', 'written', 'mcq'];
           while (sl.left >= 30 && practice(d, sl, k[rot++ % k.length], 30));
         }
-        if (sl.left >= 30) learnInto(d, sl);
+        if (sl.left >= 30 && !whole) learnInto(d, sl);
       }
       // Once every course is covered, free learning time becomes extra practice.
       for (const sl of learnSlots) { recallInto(d, sl, 4); while (practice(d, sl, second ? 'case' : ['written', 'case', 'oral'][rot++ % 3], 30)); }

@@ -17,7 +17,7 @@ export const defaults = () => ({
     weights: { study: 3, prayers: 2, quran: 1, adhkar: 1, water: 1, walk: 1, beauty: 1, top3: 1, meals: 1 },
     showWellbeing: false,
   },
-  days: {}, courses: {}, tasks: [], unplaced: [], events: [], weeks: {}, mocks: [], lastBackup: '',
+  days: {}, courses: {}, tasks: [], planV: 0, unplaced: [], events: [], weeks: {}, mocks: [], lastBackup: '',
   fin: { on: false, currency: 'TND', fx: {}, tx: [], cats: ['Housing', 'Food', 'Transport', 'Healthcare', 'Beauty and personal care', 'Shopping', 'Family support', 'Gifts', 'Travel', 'Education', 'Other'], income: ['Monthly salary', 'Additional income', 'Other sources'], goals: [['emergency', 'Emergency fund', 0], ['family', 'Family support', 0], ['car', 'Car savings', 0], ['travel', 'Travel fund', 0], ['long', 'Long-term savings', 0]].map(([id, name, target]) => ({ id, name, target })) },
 });
 const obj = x => x && typeof x === 'object' && !Array.isArray(x);
