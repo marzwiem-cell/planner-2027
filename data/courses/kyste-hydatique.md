@@ -106,7 +106,7 @@ Communication biliaire, CE2 ou CE3b, CE4 ou CE5, trajet inaccessible, kyste supe
 10. **Membranes, périkyste et prélèvements suspects adressés en anatomopathologie et parasitologie.**
 
 ### Large fistule biliokystique
-Suture, déconnexion kystobiliaire de Perdromo, drainage interne transfistulaire (DITFO), drainage bipolaire ou résection. Dans une série de Sfax, 54 larges fistules : morbidité spécifique globale de 31,5 % ; séjour le plus court avec le DITFO, sans différence significative de morbidité entre techniques [7]. Voir la fiche sur l'angiocholite hydatique.
+Suture, déconnexion kystobiliaire de Perdromo, drainage interne transfistulo-oddien (DITFO), drainage bipolaire ou résection. Dans une série de Sfax, 54 larges fistules : morbidité spécifique globale de 31,5 % ; séjour le plus court avec le DITFO, sans différence significative de morbidité entre techniques [7]. Voir la fiche sur l'angiocholite hydatique.
 
 ## Suites postopératoires
 - Surveiller allergie, hémorragie, bile dans le drain, fièvre et bilan hépatique.

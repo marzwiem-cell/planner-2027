@@ -21,7 +21,7 @@
 
 ### Ce qui est récent
 - La **CPRE première** est prometteuse pour contrôler le sepsis, puis opérer à froid. L'étude disponible est petite et rétrospective : les groupes ne sont pas forcément comparables.
-- Les données tunisiennes de 2021 soutiennent le **drainage interne transfistulaire oddien (DITFO)** quand il est réalisable.
+- Les données tunisiennes de 2021 soutiennent le **drainage interne transfistulo-oddien (DITFO)** quand il est réalisable.
 
 ## Classifications et scores
 ### Type de communication
@@ -64,7 +64,7 @@ Il faut répondre à trois questions :
 | Fistule | Options |
 |---|---|
 | Petite, périphérique | Suture simple et drain externe |
-| Large, latérale, accessible | **DITFO** ou déconnexion kystobiliaire |
+| Large, latérale | **DITFO**, ou déconnexion kystobiliaire si contre-indiqué |
 | Large, terminale | Ligature si petit territoire, drainage bipolaire ou résection |
 | Territoire hépatique détruit | Hépatectomie réglée dans des cas choisis |
 
@@ -78,9 +78,9 @@ Autour du traitement et ensuite, avec contrôle de NFS et du bilan hépatique. E
 
 ## Indications et contre-indications
 - **Suture simple** : fistule de moins de 5 mm environ, tissu souple, VBP libre.
-- **DITFO** : large fistule latérale, périkyste assez souple, trajet vers le duodénum réalisable, papille franchissable.
-- **Perdromo** : large fistule accessible, si DITFO contre-indiqué. Périkyste et vaisseaux doivent permettre la déconnexion.
-- **Drainage bipolaire** : solution simple chez un patient fragile, si fistule terminale ou autre technique difficile.
+- **DITFO** : premier choix de l'équipe de Sfax si, après résection du dôme, la cavité mesure moins de 15 cm avec un périkyste souple, et dans les kystes centraux détruisant la convergence [4]. VBP et papille libres.
+- **Perdromo** : si le DITFO est contre-indiqué, c'est-à-dire cavité de plus de 15 cm ou périkyste épais, ou si la suture en tissu sain est impossible [4].
+- **Drainage bipolaire** : avec ligature si la fistule est terminale et suturable en tissu sain ; sans ligature seulement si les autres techniques sont impossibles [4].
 - **Résection radicale** : patient stable, kyste périphérique, équipe entraînée. À éviter près des vaisseaux et en plein sepsis.
 - **Contre-indications communes** : scolicide, injection d'eau oxygénée ou manipulation sous pression.
 
@@ -94,9 +94,9 @@ Autour du traitement et ensuite, avec contrôle de NFS et du bilan hépatique. E
 
 ### Techniques
 - **Suture** : points fins résorbables, transversaux si possible, sans sténoser le canal.
-- **Déconnexion kystobiliaire de Perdromo** : ouverture transhépaticocholédocienne ; la fistule reste drainée vers l'extérieur par un drain dirigé dans la cavité, tandis qu'un drainage biliaire séparé protège la voie principale.
-- **DITFO** : drain passant par la fistule, puis la VBP et l'ampoule jusqu'au duodénum ; fermeture du périkyste autour ou au-dessus selon la technique, afin de dériver la bile vers l'intestin.
-- **Drainage bipolaire** : un drain dans la cavité et un drain de Kehr dans la VBP.
+- **DITFO**, drainage interne transfistulo-oddien : la large fistule est **conservée**. La cavité résiduelle, fermée sur elle-même, se vide par la voie naturelle : fistule, VBP, puis papille. La VBP doit donc être parfaitement libre [4].
+- **Déconnexion kystobiliaire de Perdromo**, écrite aussi Perdomo : la fistule est intubée par un drain à sa taille, qui sort à la peau à travers le foie sain. Selon l'équipe de Sfax : 2 cm au plus dans la cavité et au moins 3 cm de trajet transhépatique [4]. La bile ne passe plus par la cavité, que l'on draine séparément.
+- **Drainage bipolaire** : un drain dans la cavité et un drain dans la VBP, le plus souvent un Kehr. La fistule est suturée ou, par nécessité, laissée en place [4].
 
 7. Épiplooplastie, drainage de la cavité. Drain de Kehr après cholédochotomie selon le geste.
 8. **Vésicule, périkyste et membranes en anatomopathologie ; bile et pus en bactériologie.**
@@ -137,7 +137,7 @@ Autour du traitement et ensuite, avec contrôle de NFS et du bilan hépatique. E
 6. Toumi et al., angiocholite hydatique, 2019. [Résumé](https://link.springer.com/article/10.1007/s00068-018-0995-7)
 7. Jiang et al., CPRE et angiocholite hydatique, 2023. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC10695320)
 
-La description des techniques relève de l'enseignement chirurgical classique. Les variantes du service, surtout pour le DITFO et la déconnexion, sont à confirmer avec tes seniors.
+Le reste de la technique relève de l'enseignement classique. Les détails varient selon les services.
 
 ## Questions d'oral
 ? Quelles sont les priorités devant une angiocholite hydatique grave ?
