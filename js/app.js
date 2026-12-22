@@ -3,6 +3,7 @@ import { S, load, storageOk, onOtherTab } from './store.js';
 import { icon } from './icons.js';
 import { actions, on, toast, A } from './ui.js';
 import { applyLight } from './scene.js';
+import { season } from './motifs.js';
 import * as H from './views-home.js';
 import * as St from './views-study.js';
 import * as C from './views-calendar.js';
@@ -16,17 +17,19 @@ const VIEWS = { home: ['Home', 'home', H.home], study: ['Study', 'study', St.stu
 // Reading pages that belong to the Spiritual view.
 const READ = { mesbaha: ['Mesbaha', Q.mesbahaPage], quran: ['Quran', Q.quranPage], 'adhkar-sabah': ['Adhkar Sabah', () => Q.adhkarPage('sabah')], 'adhkar-masaa': ['Adhkar Masaa', () => Q.adhkarPage('masaa')] };
 const INPUTS = { ...H.inputs, ...St.inputs, ...K.inputs, ...F.inputs, ...R.inputs, ...Q.inputs, ...Se.inputs };
-const LIVE = ['cq', 'notes', 'cnotes', 'well', 'rev'];   // saved while typing, without redrawing the page
+const LIVE = ['cq', 'notes', 'cnotes', 'well', 'rev', 'reflect'];   // saved while typing, without redrawing the page
 const $ = id => document.getElementById(id);
 const route = () => { const h = location.hash.slice(1) || 'home'; return h.startsWith('course-') ? ['study', h.slice(7)] : h === 'focus' || h.startsWith('read-') ? ['study', h] : READ[h] ? ['spiritual', h] : [VIEWS[h] ? h : 'home']; };
-let last = '', levels = {}, updated = false;
+let last = '', levels = {}, updated = false, bars = [], pressed = '';
+const opened2 = new Set();   // folded days the user has opened on this page
 function draw() {
   const [v, id] = route(), key = v + (id || ''), same = key === last, y = scrollY, f = document.activeElement, fid = same && f?.id, selr = fid && f.selectionStart !== undefined ? (() => { try { return [f.selectionStart, f.selectionEnd]; } catch { return null; } })() : null;
   const fa = same && f?.dataset?.a ? [f.dataset.a, f.dataset.p] : null;
-  applyLight(+U.nowTime().slice(0, 2), S.settings.evening);
+  applyLight(+U.nowTime().slice(0, 2), S.settings.evening, season(U.today()));
   document.body.classList.toggle('full', id === 'focus' || !!id?.startsWith('read-'));
   if (!same) { K.resetDay(); Q.leaveAdhkar(); }
-  const m = $('main'); m.innerHTML = (updated ? `<div class="note"><p><b>New course pages and improvements are ready.</b></p><button class="btn s" ${A('update')}>Update now</button></div>` : '') + (storageOk ? '' : '<div class="note"><p><b>This browser is not saving your data.</b> Private browsing or full storage can cause this. Save a backup in Settings before closing.</p></div>') + (READ[id] ? READ[id][1]() : id === 'focus' ? Fo.focusPage() : id?.startsWith('read-') ? Fo.readPage(id.slice(5)) : id ? St.coursePage(id) : VIEWS[v][2]());
+  const m = $('main'); bars = same ? [...m.querySelectorAll('.bar i')].map(x => x.style.width) : []; if (!same) opened2.clear(); m.classList.toggle('enter', !same);
+  m.innerHTML = (updated ? `<div class="note"><p><b>New course pages and improvements are ready.</b></p><button class="btn s" ${A('update')}>Update now</button></div>` : '') + (storageOk ? '' : '<div class="note"><p><b>This browser is not saving your data.</b> Private browsing or full storage can cause this. Save a backup in Settings before closing.</p></div>') + (READ[id] ? READ[id][1]() : id === 'focus' ? Fo.focusPage() : id?.startsWith('read-') ? Fo.readPage(id.slice(5)) : id ? St.coursePage(id) : VIEWS[v][2]());
   document.title = (READ[id]?.[0] || VIEWS[v][0]) + ' · Planner 2027';
   $('side').innerHTML = `<div class="brand">Planner<i>2027</i></div>` + Object.entries(VIEWS).map(([k, x]) => `<a href="#${k}" ${k === v ? 'aria-current="page"' : ''}>${icon(x[1])}${x[0]}</a>`).join('');
   const main4 = ['home', 'study', 'calendar', 'spiritual'];
@@ -34,7 +37,11 @@ function draw() {
   // Water and wreath move from where they were to where they are now.
   const lv = m.querySelector('.lvl'), wr = m.querySelector('.wreath');
   if (lv) { const to = lv.style.transform; if (levels.w && levels.w !== to) { lv.style.transform = levels.w; lv.getBoundingClientRect(); lv.style.transform = to; } levels.w = to; }
-  if (wr && id !== 'focus') { const lf = [...wr.querySelectorAll('.lf')], n = lf.filter(x => x.classList.contains('on')).length, was = levels.r ?? 0; if (was !== n) { lf.forEach((x, i) => x.classList.toggle('on', i < was)); wr.getBoundingClientRect(); lf.forEach((x, i) => x.classList.toggle('on', i < n)); } levels.r = n; }
+  if (wr && id !== 'focus') { const lf = [...wr.querySelectorAll('.lf')], arc = wr.querySelector('.arc'), to = arc.getAttribute('stroke-dasharray'), n = lf.filter(x => x.classList.contains('on')).length, [was, from] = levels.r ?? [0, '0 500']; if (from !== to) { lf.forEach((x, i) => x.classList.toggle('on', i < was)); arc.setAttribute('stroke-dasharray', from); wr.getBoundingClientRect(); arc.setAttribute('stroke-dasharray', to); lf.forEach((x, i) => x.classList.toggle('on', i < n)); } levels.r = [n, to]; }
+  const nb = [...m.querySelectorAll('.bar i')]; if (nb.length === bars.length) nb.forEach((x, i) => { const to = x.style.width; if (to !== bars[i]) { x.style.width = bars[i]; x.getBoundingClientRect(); x.style.width = to; } });
+  m.querySelectorAll('details.day').forEach(x => { if (opened2.has(x.dataset.k)) x.open = true; x.addEventListener('toggle', () => opened2[x.open ? 'add' : 'delete'](x.dataset.k)); });
+  // A small answer to the thing just ticked, once.
+  if (pressed) { const e = [...m.querySelectorAll('[aria-pressed=true]')].find(x => x.dataset.a + ' ' + x.dataset.p === pressed); if (e?.matches('.tick,.sy')) e.classList.add('pop'); pressed = ''; }
   if (same) { scrollTo(0, y); const e = fid ? $(fid) : fa ? [...m.querySelectorAll(`[data-a="${fa[0]}"]`)].find(x => x.dataset.p === fa[1]) : null; if (e) { e.focus({ preventScroll: true }); if (selr) try { e.setSelectionRange(...selr); } catch { /* not a text field */ } } } else scrollTo(0, 0);
   last = key; St.afterDraw(); Q.strandDraw(); Fo.afterDraw();
 }
@@ -42,9 +49,10 @@ document.addEventListener('click', async e => {
   const b = e.target.closest('[data-a]'); if (!b || b.disabled) { if (e.target.closest('dialog a[href^="#"]')) $('dlg').close(); return; }
   if (b.type !== 'submit') e.preventDefault();
   // A click elsewhere commits the field being typed in first.
+  pressed = b.dataset.a + ' ' + b.dataset.p;
   const r = await actions[b.dataset.a]?.(b.dataset.p, b, e); if (r !== false) draw();
 });
-const commit = (el, live) => { const k = el.dataset?.i; if (!k || !INPUTS[k]) return; const r = INPUTS[k](el.dataset.p, el.value, el); if (!live && !['cq', 'notes', 'cnotes', 'well', 'rev'].includes(k) && r !== false) setTimeout(draw); };
+const commit = (el, live) => { const k = el.dataset?.i; if (!k || !INPUTS[k]) return; const r = INPUTS[k](el.dataset.p, el.value, el); if (!live && !LIVE.includes(k) && r !== false) setTimeout(draw); };
 document.addEventListener('change', e => commit(e.target));
 document.addEventListener('input', e => { if (LIVE.includes(e.target.dataset?.i)) commit(e.target, true); });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input.bare')) e.target.blur(); });
@@ -55,6 +63,7 @@ addEventListener('hashchange', draw); addEventListener('planner:draw', draw); on
 let seen = U.today() + U.nowTime().slice(0, 2);
 const fresh = () => { const n = U.today() + U.nowTime().slice(0, 2); if (n !== seen && !$('dlg').open && !document.activeElement?.matches('input,textarea,select')) { seen = n; draw(); } };
 document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && fresh()); setInterval(fresh, 60000);
+matchMedia('(min-width:861px)').addEventListener('change', draw);
 load(); St.ensurePlan(); draw();
 navigator.storage?.persist?.().catch(() => {});
 // A new version takes over by itself. Reload at once when nothing is in progress, otherwise offer a button.

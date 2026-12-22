@@ -1,5 +1,6 @@
 import { esc } from './util.js';
 import { icon } from './icons.js';
+import { motif } from './motifs.js';
 export const actions = {};            // name -> (arg, element, event)
 export const on = (name, fn) => { actions[name] = fn; };
 export const A = (name, arg = '') => `data-a="${name}" data-p="${esc(arg)}"`;
@@ -7,7 +8,7 @@ export const tick = (onn, name, arg, label) => `<button class="tick" aria-presse
 export const bar = (r, c = '') => `<div class="bar ${c}"><i style="width:${Math.min(100, Math.round(r * 100))}%"></i></div>`;
 export const opts = (list, val) => list.map(([v, l]) => `<option value="${esc(v)}" ${String(v) === String(val) ? 'selected' : ''}>${esc(l)}</option>`).join('');
 export const field = (label, html) => `<label class="f"><span style="font-size:14px;color:var(--soft)">${label}</span>${html}</label>`;
-export const head = (t, p = '', right = '') => `<header class="head"><div><h1>${t}</h1>${p ? `<p>${p}</p>` : ''}</div>${right}</header>`;
+export const head = (t, p = '', right = '', m = '') => `<header class="head ${m ? 'mo' : ''}"><div><h1>${t}</h1>${p ? `<p>${p}</p>` : ''}</div>${m ? motif(m) : ''}${right}</header>`;
 let toastT;
 export function toast(msg, undo) {
   const t = document.getElementById('toast');

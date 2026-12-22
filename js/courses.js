@@ -84,6 +84,6 @@ export const COURSES = [
 ];
 export const GROUPS = [O, B, P, U, T, M, H];
 // One muted colour for each theme, readable on ivory and on the evening brown.
-export const TONE = { [O]: '#9A7294', [B]: '#87954F', [P]: '#4F9189', [U]: '#BD6B55', [T]: '#6A8CA3', [M]: '#C78E93', [H]: '#C39A52' };
+export const TONE = { [O]: '#8E7287', [B]: '#85905A', [P]: '#5F8A80', [U]: '#B0765C', [T]: '#708999', [M]: '#BC9490', [H]: '#BC9A58' };
 export const tone = id => TONE[byId[id]?.group] || '';
 export const byId = Object.fromEntries(COURSES.map(c => [c.id, c]));

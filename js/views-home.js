@@ -1,11 +1,12 @@
 import * as U from './util.js';
 import { S, save, day, editDay, score, PRAYERS, quranPages, quranPer, beautyOf, tasksOn, studyOf, course } from './store.js';
-import { icon, wreath, glass, EVENT_CATS } from './icons.js';
+import { icon, wreath, glass, cat } from './icons.js';
+import { empty } from './motifs.js';
 import { A, tick, bar, head, sheet, on, toast, field, opts } from './ui.js';
 import { TYPES, restReason, inRamadan } from './plan.js';
 import { byId } from './courses.js';
 import { focusLink } from './views-focus.js';
-import { taskRow, missed, examNow } from './views-study.js';
+import { taskRow, missed } from './views-study.js';
 const { esc } = U;
 export const eventsOn = d => S.events.filter(e => U.occursOn(e, d)).sort((a, b) => (a.time || '') < (b.time || '') ? -1 : 1);
 export const allEvents = () => [...S.events, ...S.settings.exams.map(x => ({ id: 'x-' + x.id, title: x.name + ' examination', date: x.date, cat: 'exam', fixed: true, major: true }))];
@@ -13,10 +14,10 @@ export function upcoming(from, n = 60) {
   return allEvents().map(e => ({ e, d: U.nextOccurrence(e, from) })).filter(x => x.d && U.diff(from, x.d) <= n).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
 }
 export const inDays = n => n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `In ${n} days`;
-export const evRow = (e, d, from) => `<button class="task" style="width:100%" ${e.fixed ? 'data-a="go" data-p="settings"' : A('ev-edit', e.id)}><span style="width:10px;height:10px;border-radius:50%;background:${(EVENT_CATS[e.cat] || EVENT_CATS.personal)[1]}"></span><span><span class="t">${esc(e.title)}</span><span class="m">${U.short(d)}${e.time ? ', ' + esc(e.time) : ''}</span></span><span class="tag">${inDays(U.diff(from, d))}</span></button>`;
+export const evRow = (e, d, from) => `<button class="task" style="width:100%" ${e.fixed ? 'data-a="go" data-p="settings"' : A('ev-edit', e.id)}><span class="dot" style="--c:${cat(e)[1]}">${icon(cat(e)[2])}</span><span><span class="t">${esc(e.title)}</span><span class="m">${U.short(d)}${e.time ? ', ' + esc(e.time) : ''}${+e.remind > 0 ? `<span aria-label="Reminder set">${icon('bell')}</span>` : ''}</span></span><span class="tag">${inDays(U.diff(from, d))}</span></button>`;
 
-export const prayerCards = (d, quran = true) => { const D = day(d); return `<div class="sym">${PRAYERS.map(([k, n]) => `<button class="sy" aria-pressed="${!!D.prayers[k]}" ${A('pray', d + ',' + k)}>${icon(k)}${n}</button>`).join('')}${quran ? PRAYERS.map(([k, n]) => `<button class="sy qr" aria-pressed="${!!D.quran[k]}" ${A('quran', d + ',' + k)} aria-label="${quranPer(d)} Quran pages with ${n}">${icon('quran')}${quranPer(d)} p.</button>`).join('') : ''}</div>`; };
-export const adhkar = d => { const D = day(d); return `<div class="sym" style="--n:2;margin-top:9px">${[['sabah', 'Adhkar Sabah'], ['masaa', 'Adhkar Masaa']].map(([k, n]) => `<button class="sy" style="grid-template-columns:auto auto;justify-content:center;align-items:center" aria-pressed="${!!D.adhkar[k]}" ${A('adhkar', d + ',' + k)}>${icon(k)}${n}</button>`).join('')}${[['sabah', 'Read sabah'], ['masaa', 'Read masaa']].map(([k, n]) => `<a class="lk" style="justify-content:center" href="#adhkar-${k}">${n}${icon('right')}</a>`).join('')}</div>`; };
+export const prayerCards = (d, quran = true) => { const D = day(d); return `<div class="sym arch">${PRAYERS.map(([k, n]) => `<button class="sy" aria-pressed="${!!D.prayers[k]}" ${A('pray', d + ',' + k)}>${icon(k)}${n}</button>`).join('')}${quran ? PRAYERS.map(([k, n]) => `<button class="sy qr" aria-pressed="${!!D.quran[k]}" ${A('quran', d + ',' + k)} aria-label="${quranPer(d)} Quran pages with ${n}">${icon('quran')}${quranPer(d)} p.</button>`).join('') : ''}</div>`; };
+export const adhkar = d => { const D = day(d); return `<div class="sym wide" style="--n:2;margin-top:9px">${[['sabah', 'Sabah'], ['masaa', 'Masaa']].map(([k, n]) => `<button class="sy" aria-pressed="${!!D.adhkar[k]}" ${A('adhkar', d + ',' + k)} aria-label="Adhkar ${n}">${icon(k)}<span>Adhkar<br>${n}</span></button>`).join('')}${[['sabah', 'Read sabah'], ['masaa', 'Read masaa']].map(([k, n]) => `<a class="lk" style="justify-content:center" href="#adhkar-${k}">${n}${icon('right')}</a>`).join('')}</div>`; };
 const beadsLink = `<a class="lk" href="#mesbaha">${icon('mesbaha')}Mesbaha</a>`;
 export const waterCard = d => {
   const D = day(d), ml = U.sum(D.water.map(w => w.ml)), s = S.settings;
@@ -27,11 +28,13 @@ export const walkCard = d => {
   return `<div class="ch"><h2>${D.min ? 'Gentle movement' : 'Walking'}</h2>${icon('walk')}</div><p style="margin-bottom:9px"><span class="num big">${m}</span> <span class="soft">of ${goal} minutes</span></p>${bar(m / goal, 'go')}<div class="chips" style="margin-top:14px">${[5, 10, 20, 30].map(n => `<button class="chip" ${A('walk', d + ',' + n)}>+${n} min</button>`).join('')}<button class="chip" ${A('walk-custom', d)}>Other</button>${D.walks.length ? `<button class="lk" ${A('walk-undo', d)}>${icon('undo')}Undo</button>` : ''}</div>`;
 };
 const ICONS = ['cleanser', 'serum', 'moisturizer', 'sunscreen', 'exfoliant'];
-export const beautyCard = (d, which) => {
-  const b = beautyOf(d), D = day(d), blk = (k, t, list) => list.length ? `<h3 style="margin:14px 0 9px">${t}</h3><div class="sym" style="--n:${k === 'weekly' ? 2 : 4}">${list.map(i => `<button class="sy" aria-pressed="${!!D[k][i[0]]}" ${A('care', [d, k, i[0]].join())}>${icon(ICONS.includes(i[0]) ? i[0] : i[0].startsWith('exf') ? 'exfoliant' : 'care')}${esc(i[1])}</button>`).join('')}</div>` : '';
+const careIcon = i => icon(ICONS.includes(i[0]) ? i[0] : i[0].startsWith('exf') ? 'exfoliant' : 'care');
+export const careTiles = (d, k, list, n) => `<div class="sym" style="--n:${n}">${list.map(i => `<button class="sy" aria-pressed="${!!day(d)[k][i[0]]}" ${A('care', [d, k, i[0]].join())}>${careIcon(i)}${esc(i[1])}</button>`).join('')}</div>`;
+export const beautyCard = d => {
+  const b = beautyOf(d), blk = (k, t, list) => list.length ? `<h3 style="margin:14px 0 9px">${t}</h3>${careTiles(d, k, list, k === 'weekly' ? 2 : 4)}` : '';
   return blk('am', 'Morning', b.am) + blk('pm', 'Evening', b.pm) + blk('weekly', 'This evening, once a week', b.weekly);
 };
-export const minToggle = d => { const m = day(d).min; return `<button class="btn o" aria-pressed="${m}" ${A('minday', d)}>${icon('leaf')}${m ? 'Return to a full day' : 'Minimum Day'}</button>`; };
+export const minToggle = d => { const m = day(d).min; return `<button class="btn o s" aria-pressed="${m}" ${A('minday', d)}>${icon('leaf')}${m ? 'Return to a full day' : 'Minimum Day'}</button>`; };
 
 export function mealsRow(d) { const D = day(d); return `<div class="sym" style="--n:3">${[['b', 'Breakfast'], ['l', 'Lunch'], ['d', 'Dinner']].map(([k, n]) => `<button class="sy qr" aria-pressed="${!!D.meals[k]}" ${A('meal', d + ',' + k)}>${n}</button>`).join('')}</div>`; }
 
@@ -43,29 +46,33 @@ function reminders(d) {
 export function home() {
   const d = U.today(), D = day(d), s = S.settings, sc = score(d), st = studyOf(d), h = +U.nowTime().slice(0, 2);
   const greet = h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
-  const ex = examNow(), rest = restReason(s, S.events, d), tk = tasksOn(d), miss = missed(), up = upcoming(d, 120), ev = eventsOn(d), rem = reminders(d);
+  const rest = restReason(s, S.events, d), tk = tasksOn(d), miss = missed(), up = upcoming(d, 120), ev = eventsOn(d), rem = reminders(d);
   const line = D.min ? 'A gentle day. These few things are enough.' : rest ? `${esc(rest)}. No study is planned today.` : d < s.studyStart ? `Your study plan opens ${U.short(s.studyStart)}.` : st.planned ? `${U.hm(st.planned)} of study planned${st.done ? `, ${U.hm(st.done)} completed` : ''}.` : 'Nothing is scheduled for study today.';
   const nx = tk.length ? '' : S.tasks.filter(t => t.status !== 'done' && t.date > d).map(t => t.date).sort()[0];
-  const t3 = [0, 1, 2].map(i => D.top3[i] || { t: '', done: false });
-  return `<section class="hero"><p class="date">${U.fmt(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p><div><h1>${greet}${s.name ? ',<br>' + esc(s.name) : ''}</h1><p style="max-width:40ch">${line}</p></div>
-  <button class="ringb" ${A('score', d)} aria-label="Today ${sc.pct}%. See how it is calculated">${wreath(sc.pct)}<span><span class="num">${sc.pct}%</span><small>of today</small></span></button>
-  <div class="acts row wrap">${minToggle(d)}${ex ? `<span class="cd2">${esc(ex.name)} in <b>${U.diff(d, ex.date)}</b> days</span>` : ''}</div></section>
+  const t3 = [0, 1, 2].map(i => D.top3[i] || { t: '', done: false }), wide = matchMedia('(min-width:861px)').matches;
+  const top3 = `<section class="card"><div class="ch"><h2>Three priorities</h2></div>${t3.map((t, i) => `<div class="task ${t.done ? 'done' : ''}">${tick(t.done, 'top3', d + ',' + i, 'Priority ' + (i + 1) + ' done')}<input class="bare" id="top${i}" data-i="top3" data-p="${d},${i}" value="${esc(t.t)}" placeholder="${['What matters most today?', 'And then?', 'If there is room'][i]}" maxlength="120" aria-label="Priority ${i + 1}"></div>`).join('')}</section>`;
+  const study = `<section class="card gild"><div class="ch"><h2>${tk.length ? "Today's study" : 'Next study day'}</h2><a href="#study">Open planner</a></div>${tk.length ? `<div>${sessions(d, tk, D.min)}</div>` : `<p class="soft">${nx ? `${U.fmt(nx, { weekday: 'long', day: 'numeric', month: 'long' })}. ${rest ? 'Enjoy the time off until then.' : ''}` : 'No sessions planned.'}</p>${nx ? tasksOn(nx).slice(0, 3).map(t => taskRow(t)).join('') : ''}`}${tk.length || S.focus ? `<div style="margin-top:14px">${focusLink()}</div>` : ''}</section>`;
+  const coming = `<section class="card"><div class="ch"><h2>Coming up</h2><a href="#calendar">Calendar</a></div>${ev.map(e => evRow(e, d, d)).join('')}${up.filter(x => x.d > d && x.e.cat !== 'exam').slice(0, wide ? 5 : 3).map(x => evRow(x.e, x.d, d)).join('') || (ev.length ? '' : empty('No dates yet. Birthdays and appointments will appear here.', 'cup'))}<button class="lk" ${A('ev-new', d)}>${icon('plus')}Add a date</button></section>`;
+  const prayer = `<section class="card anchor" id="h-prayer"><div class="ch"><h2>Prayer and Quran</h2><a href="#spiritual">${quranPages(d)} of ${5 * quranPer(d)} pages</a></div>${prayerCards(d)}<div class="row sp"><a class="lk" href="#quran">Read the Quran, page ${S.read.page}${icon('right')}</a>${beadsLink}</div>${D.min ? '' : adhkar(d)}</section>`;
+  const care = `<section class="card anchor" id="h-care"><div class="ch"><h2>${D.min ? 'Basic care' : 'Care ritual'}</h2><a href="#care">Open</a></div>${beautyCard(d)}</section>`;
+  const water = `<section class="card anchor" id="h-water">${waterCard(d)}</section>`, walk = `<section class="card anchor" id="h-walk">${walkCard(d)}</section>`, meals = D.min ? `<section class="card"><div class="ch"><h2>Regular meals</h2></div>${mealsRow(d)}</section>` : '';
+  const notes = `<section class="card"><div class="ch"><h2>Journal</h2></div>${s.reflect ? field(promptOf(d), `<textarea id="reflect" data-i="reflect" data-p="${d}" style="min-height:76px">${esc(D.reflect)}</textarea>`) + '<div style="height:14px"></div>' : ''}${field('Notes', `<textarea id="notes" data-i="notes" data-p="${d}" placeholder="A thought, a detail, something to remember">${esc(D.notes)}</textarea>`)}</section>`;
+  const over = strip(d) + glance(d, sc);
+  return `<section class="hero"><p class="date">${U.fmt(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p><h1>${greet}${s.name ? ',<br>' + esc(s.name) : ''}</h1><i class="bouquet" aria-hidden="true"></i>
+  <div class="hb"><button class="ringb" ${A('score', d)} aria-label="Today ${sc.pct}%. See how it is calculated">${wreath(sc.pct)}<span><span class="num">${sc.pct}%</span><small>of today</small></span></button><div><p>${line}</p>${minToggle(d)}</div></div></section>
   ${!s.welcomed ? `<div class="note"><p><b>Welcome.</b> Import your starter file to add your name and important dates, or begin with an empty planner.</p><span class="row wrap"><button class="btn s" ${A('import')}>Import a file</button><button class="btn o s" ${A('welcome')}>Set up by hand</button></span></div>` : ''}
-  ${miss.length ? `<div class="note"><p><b>${U.hm(U.sum(miss.map(t => t.mins)))} of earlier study is still open.</b> The planner can spread it over the coming days, keeping each day at its normal length.</p><span class="row wrap"><button class="btn s" ${A('redistribute')}>Spread it out</button><button class="btn o s" ${A('go', 'study')}>See it first</button></span></div>` : ''}
+  <div class="over">${over}</div>
   ${rem.map(([e, o]) => `<div class="note"><p>${icon('bell')} <b>${esc(e.title)}</b> is ${inDays(U.diff(d, o)).toLowerCase()}, ${U.short(o)}.</p></div>`).join('')}
-  <div class="g g2"><div class="stack">
-    <section class="card gild"><div class="ch"><h2>${tk.length ? "Today's study" : 'Next study day'}</h2><a href="#study">Open planner</a></div>${tk.length ? sessions(d, tk, D.min) : `<p class="soft">${nx ? `${U.fmt(nx, { weekday: 'long', day: 'numeric', month: 'long' })}. ${rest ? 'Enjoy the time off until then.' : ''}` : 'No sessions planned.'}</p>${nx ? tasksOn(nx).slice(0, 3).map(t => taskRow(t)).join('') : ''}`}${tk.length || S.focus ? `<div style="margin-top:14px">${focusLink()}</div>` : ''}</section>
-    <section class="card"><div class="ch"><h2>Three priorities</h2></div>${t3.map((t, i) => `<div class="task ${t.done ? 'done' : ''}">${tick(t.done, 'top3', d + ',' + i, 'Priority ' + (i + 1) + ' done')}<input class="bare" id="top${i}" data-i="top3" data-p="${d},${i}" value="${esc(t.t)}" placeholder="${['What matters most today?', 'And then?', 'If there is room'][i]}" maxlength="120" aria-label="Priority ${i + 1}"></div>`).join('')}</section>
-    <section class="card"><div class="ch"><h2>Prayer and Quran</h2><a href="#spiritual">${quranPages(d)} of ${5 * quranPer(d)} pages</a></div>${prayerCards(d)}<div class="row sp"><a class="lk" href="#quran">Read the Quran, page ${S.read.page}${icon('right')}</a>${beadsLink}</div>${D.min ? '' : adhkar(d)}</section>
-    <section class="card"><div class="ch"><h2>${D.min ? 'Basic care' : 'Care routine'}</h2><a href="#care">Edit</a></div>${beautyCard(d)}</section>
-  </div><div class="stack">
-    <section class="card">${waterCard(d)}</section>
-    <section class="card">${walkCard(d)}</section>
-    ${D.min ? `<section class="card"><div class="ch"><h2>Regular meals</h2></div>${mealsRow(d)}</section>` : ''}
-    <section class="card"><div class="ch"><h2>Coming up</h2><a href="#calendar">Calendar</a></div>${ev.length ? ev.map(e => evRow(e, d, d)).join('') : ''}${up.filter(x => x.d > d).slice(0, 5).map(x => evRow(x.e, x.d, d)).join('') || (ev.length ? '' : '<p class="soft">No dates yet.</p>')}<button class="lk" ${A('ev-new', d)}>${icon('plus')}Add a date</button></section>
-    <section class="card"><div class="ch"><h2>Notes</h2></div><textarea id="notes" data-i="notes" data-p="${d}" placeholder="A thought, a detail, something to remember" aria-label="Notes for today">${esc(D.notes)}</textarea></section>
-  </div></div>`;
+  ${miss.length ? `<div class="note"><p><b>${U.hm(U.sum(miss.map(t => t.mins)))} of earlier study is still open.</b> The planner can spread it over the coming days, keeping each day at its normal length.</p><span class="row wrap"><button class="btn s" ${A('redistribute')}>Spread it out</button><button class="btn o s" ${A('go', 'study')}>See it first</button></span></div>` : ''}
+  ${wide ? `<div class="g g2"><div class="stack">${study + prayer + care}</div><div class="stack">${top3 + coming + water + walk + meals + notes}</div></div>` : `<div class="stack">${top3 + study + coming + prayer + water + walk + meals + care + notes}</div>`}`;
 }
+const PROMPTS = ['What went well today?', 'What did I learn?', 'What would I like to improve tomorrow?'];
+export const promptOf = d => PROMPTS[Math.round(Date.parse(d + 'T00:00:00Z') / 864e5) % 3];
+// The exams still ahead, as one quiet line of days.
+export const strip = d => { const l = S.settings.exams.filter(e => e.date >= d).sort((a, b) => a.date < b.date ? -1 : 1).slice(0, 2); return l.length ? `<nav class="strip" aria-label="Examinations">${l.map(e => { const n = U.diff(d, e.date); return `<a href="#study"><span class="num">${n}</span><span><small>${n === 1 ? 'day to' : 'days to'}</small><b>${esc(e.name)}</b></span></a>`; }).join('')}</nav>` : ''; };
+const GL = [['prayers', 'Prayers', 'spiritual', 'h-prayer'], ['quran', 'Quran', 'quran', 'h-prayer'], ['water', 'Water', 'glass', 'h-water'], ['walk', 'Walk', 'walk', 'h-walk'], ['beauty', 'Care', 'care', 'h-care']];
+const glance = (d, sc) => `<div class="glance" role="group" aria-label="Habits at a glance">${GL.map(([k, l, ic, id]) => { const p = sc.parts.find(x => x.k === k), r = p ? p.r : 0; return `<button ${A('glance', id)} aria-label="${l}, ${Math.round(r * 100)}%"><span><svg viewBox="0 0 50 50" width="50" height="50" aria-hidden="true"><circle cx="25" cy="25" r="22"/>${r ? `<circle cx="25" cy="25" r="22" stroke-dasharray="${(138.2 * r).toFixed(1)} 139"/>` : ''}</svg>${icon(ic)}</span>${l}</button>`; }).join('')}</div>`;
+on('glance', id => { document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return false; });
 export function sessions(d, tk, min) {
   const ses = (inRamadan(S.settings, d) ? S.settings.ramadan.sessions : S.settings.sessions), by = {};
   tk.forEach(t => (by[t.slot] ??= []).push(t));
@@ -90,5 +97,5 @@ on('welcome', () => sheet('Your planner', field('Your name', `<input name="name"
 on('score', d => { const sc = score(d); sheet(`${sc.pct}% of today`, `<p class="soft">Each part counts by its weight. Anything not scheduled today is left out, so it never lowers the figure.</p><div class="scroll"><table><thead><tr><th>Part</th><th class="r">Done</th><th class="r">Weight</th></tr></thead><tbody>${sc.parts.map(p => `<tr><td>${p.label}</td><td class="r">${p.unit === 'min' ? U.hm(p.done) + ' of ' + U.hm(p.total) : p.done + ' of ' + p.total + (p.unit ? ' ' + p.unit : '')}</td><td class="r">${p.w}</td></tr>`).join('')}</tbody></table></div><a class="lk" href="#settings">Change the weights in Settings</a>`); });
 export const inputs = {
   top3: (a, v) => { const [d, i] = a.split(','); editDay(d, D => { for (let j = 0; j < 3; j++) D.top3[j] ??= { t: '', done: false }; D.top3[i] = { t: v.trim(), done: v.trim() ? D.top3[i].done : false }; }); },
-  notes: (d, v) => editDay(d, D => { D.notes = v; }),
+  notes: (d, v) => editDay(d, D => { D.notes = v; }), reflect: (d, v) => editDay(d, D => { D.reflect = v; }),
 };

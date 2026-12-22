@@ -30,22 +30,27 @@ const P = {
   sleep: '<path d="M3 18.5V7M3 15h18v3.5M21 15v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11.5" r="1.8"/>', 
   timer: '<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 2.8h5M12 2.8v2.7"/>',
   leaf: '<path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14zM5 19 14 10"/>',
+  cake: '<path d="M4.5 20h15v-7a1.5 1.5 0 0 0-1.5-1.500H6A1.5 1.5 0 0 0 4.5 13zM4.5 15.500c1.5 1.3 2.5 1.3 3.8 0 1.2 1.3 2.5 1.3 3.7 0 1.2 1.3 2.5 1.3 3.7 0 1.3 1.3 2.3 1.3 3.8 0M12 11.500V8M12 5.800c-1-.9-.7-1.9 0-3 .7 1.1 1 2.1 0 3z"/>',
+  rings: '<circle cx="9" cy="14" r="5.2"/><circle cx="15" cy="14" r="5.2"/><path d="m10.5 5 1.5-1.800L13.5 5 12 7z"/>',
+  case: '<rect x="4" y="8" width="16" height="11.5" rx="1.8"/><path d="M9 8V5.500h6V8M4 13h16M12 12v2.2"/>',
+  cross: '<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>',
+  cap: '<path d="M12 5 2.5 9.5 12 14l9.5-4.500zM6.5 11.500V16c1.5 1.4 3.3 2 5.5 2s4-.6 5.5-2v-4.500M21.5 9.500V15"/>',
+  plane: '<path d="M20.5 4.5 3.5 11l6 2.8 2.8 6.200zM9.5 13.800l5-4.3"/>',
+  bookmark: '<path d="M7 4h10v16.500l-5-4-5 4z"/>',
   check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', plus: '<path d="M12 5v14M5 12h14"/>', undo: '<path d="M9 5 4.5 9.5 9 14M4.5 9.5H15a4.5 4.5 0 0 1 0 9h-3"/>',
   left: '<path d="m14.5 5.5-6.5 6.5 6.5 6.5"/>', right: '<path d="m9.5 5.5 6.5 6.5-6.5 6.5"/>', close: '<path d="M6 6l12 12M18 6 6 18"/>', flag: '<path d="M6 21V4M6 5c4-2 7 2 12 0v9c-5 2-8-2-12 0"/>',
   bell: '<path d="M6 17h12c-1.2-1.3-1.5-3-1.5-6a4.5 4.5 0 0 0-9 0c0 3-.3 4.7-1.5 6zM10.5 20h3M12 6.5V4.5"/>', edit: '<path d="M4.5 19.5l1-4L16 5l3 3L8.5 18.5z"/>', trash: '<path d="M5 7h14M9.5 7V4.5h5V7M7 7l.8 13h8.4L17 7"/>',
 };
 export const icon = (n, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || P.leaf}</svg>`;
-export const EVENT_CATS = { birthday: ['Birthday', '#B8965A'], anniversary: ['Anniversary', '#A97C62'], family: ['Family', '#8A9A7B'], professional: ['Professional', '#4C6A78'], medical: ['Medical', '#6E8F8B'], exam: ['Examination', '#23432F'], travel: ['Travel', '#7A7FA0'], deadline: ['Deadline', '#9A5B4B'], personal: ['Personal', '#8C7A5E'] };
+// Name, colour and symbol of each kind of date.
+export const EVENT_CATS = { birthday: ['Birthday', '#A98545', 'cake'], anniversary: ['Anniversary', '#A9705F', 'rings'], family: ['Family', '#71805C', 'home'], professional: ['Professional', '#5D7482', 'case'], medical: ['Medical', '#5C827B', 'cross'], exam: ['Examination', '#385644', 'cap'], travel: ['Travel', '#747694', 'plane'], deadline: ['Deadline', '#9A5B4B', 'flag'], personal: ['Personal', '#857455', 'leaf'] };
+export const cat = e => EVENT_CATS[e.cat] || EVENT_CATS.personal;
 
-// The day's wreath: olive leaves and golden berries that open one by one as the day fills, around a fine golden ring.
+// The day's ring: one fine arc, held by two olive branches whose leaves fill as the day does.
 export function wreath(pct, id = 'w', label = "of today's plan") {
-  const n = 32, on = Math.round(n * pct / 100), arc = 2 * Math.PI * 64; let s = '', dots = '';
-  for (let i = 0; i < n; i++) {
-    const out = i % 2;
-    s += `<g transform="rotate(${Math.floor(i / 2) * 22.5} 100 100)"><path class="lf ${i < on ? 'on' : ''}" style="transition-delay:${i * 18}ms" d="${out ? 'M103 20C107 9 119 3 133 6C129 17 116 25 103 20Z' : 'M103 21C109 17 121 20 129 32C118 36 106 31 103 21Z'}"/>${out ? '<path class="vein" d="M105 19Q117 14 129 8"/>' : ''}</g>`;
-    if (i % 4 === 1) dots += `<circle class="bry ${i < on ? 'on' : ''}" cx="100" cy="17.5" r="3.1" transform="rotate(${Math.floor(i / 2) * 22.5 - 3} 100 100)"/>`;
-  }
-  return `<svg class="wreath" viewBox="-8 -8 216 216" role="img" aria-label="${pct}% ${label}" data-pct="${pct}" id="${id}"><circle cx="100" cy="100" r="80" class="stem"/>${s}${dots}<circle cx="100" cy="100" r="68.5" class="rim"/><circle cx="100" cy="100" r="64" class="trk"/><circle cx="100" cy="100" r="64" class="arc" transform="rotate(-90 100 100)" stroke-dasharray="${(arc * Math.min(100, pct) / 100).toFixed(1)} ${arc.toFixed(1)}" ${pct ? '' : 'stroke-opacity="0"'}/></svg>`;
+  const r = 78, arc = 2 * Math.PI * r, n = 12, on = Math.round(n * pct / 100); let s = '';
+  for (let i = 0; i < n; i++) { const side = i % 2 ? -1 : 1, k = Math.floor(i / 2), a = side * (166 - k * 14); s += `<path class="lf ${i < on ? 'on' : ''}" style="transition-delay:${i * 35}ms" transform="rotate(${a} 100 100) translate(100 10) scale(${side} 1) rotate(${k % 2 ? 18 : -28})" d="M0 0C-4 -7 -12 -9 -19 -5C-15 2 -7 4 0 0Z"/>`; }
+  return `<svg class="wreath" viewBox="-6 -6 212 212" role="img" aria-label="${pct}% ${label}" data-pct="${pct}" id="${id}"><circle cx="100" cy="100" r="${r}" class="trk"/><circle cx="100" cy="100" r="${r}" class="arc" transform="rotate(-90 100 100)" stroke-dasharray="${(arc * Math.min(100, pct) / 100).toFixed(1)} ${arc.toFixed(1)}" ${pct ? '' : 'stroke-opacity="0"'}/><path class="stem" d="M106 190A90 90 0 0 0 187 122M94 190A90 90 0 0 1 13 122"/>${s}</svg>`;
 }
 export function glass(r) {
   const y = 190 - 168 * Math.min(1, r);

@@ -78,14 +78,10 @@ document.addEventListener('touchend', e => { if (x0 === null) return; const t = 
 export const inputs = { qsurah: (_, v) => goto(data.qalun?.surahs[+v]), qjuz: (_, v) => goto(data.qalun?.juz[+v]), qpage: (_, v) => goto(v) };
 
 /* Mesbaha: a counter of its own. It never changes the day's percentage. */
+// Two counters, in the wording asked for. Counts of earlier formulas stay in the saved data under their own names.
 const T = [
-  ['istighfar', 'Istighfar', 'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ', 100, 'Al-Bukhari 6307 and Muslim 2702'],
-  ['tasbih', 'Tasbih', 'سُبْحَانَ اللَّهِ', 33, 'Muslim 597, 33 times after each prayer. Muslim 2698, 100 times'],
-  ['tahmid', 'Tahmid', 'الْحَمْدُ لِلَّهِ', 33, 'Muslim 597, 33 times after each prayer'],
-  ['takbir', 'Takbir', 'اللَّهُ أَكْبَرُ', 33, 'Muslim 597, 33 times after each prayer'],
-  ['bihamdih', 'Subhan Allah wa bihamdih', 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', 100, 'Muslim 2692, 100 times'],
-  ['tahlil', 'Tahlil', 'لاَ إِلَهَ إِلاَّ اللَّهُ، وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ', 100, 'Al-Bukhari 3293 and Muslim 2691, 100 times'],
-  ['salawat', 'Salawat', 'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ', 0, 'No fixed number is set here'],
+  ['istighfar', 'Istighfar', 'أَسْتَغْفِرُ اللَّهَ الَّذِي لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ', 100, 'Abu Dawud 1517'],
+  ['baqiyat', 'Tasbih', 'سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلاَ إِلَهَ إِلاَّ اللَّهُ، وَاللَّهُ أَكْبَرُ', 100, 'Muslim 2695'],
 ];
 const M = () => S.mesbaha, now = () => T.find(t => t[0] === M().cur) || T[0], goal = t => M().goal[t[0]] ?? t[3], N = 33;
 const count = t => M().n[t[0]] || 0, lit = (c, g) => g ? Math.floor(N * c / g + 1e-9) : c ? (c - 1) % N + 1 : 0;
@@ -95,13 +91,13 @@ const strand = `<svg viewBox="0 0 220 286" aria-hidden="true"><defs><radialGradi
 const words = (t, c, g) => [g ? c >= g ? 'Complete' : `of ${g}` : 'counted', `${day(U.today()).tasbih[t[0]] || 0} today`];
 export function mesbahaPage() {
   const t = now(), c = count(t), g = goal(t), [w, d] = words(t, c, g);
-  return head('Mesbaha', 'Tap anywhere on the beads to count.', back) + `<div class="mesb"><div class="chips" role="group" aria-label="Remembrance">${T.map(x => `<button class="chip" aria-pressed="${x === t}" ${A('mes-pick', x[0])}>${x[1]}</button>`).join('')}</div>
+  return head('Mesbaha', 'Tap anywhere on the beads to count.', back) + `<div class="mesb"><div class="seg" role="group" aria-label="Remembrance">${T.map(x => `<button class="chip" aria-pressed="${x === t}" ${A('mes-pick', x[0])}>${x[1]}</button>`).join('')}</div>
   <section class="card gild mcard"><p class="ar" lang="ar" dir="rtl">${t[2]}</p>
   <button class="mbtn" id="mbtn" ${A('mes-tap')} aria-label="Count, ${c}">${strand}<span class="mnum"><b class="num" id="mn">${c}</b><small id="mw">${w}</small></span></button>
   <p class="soft" id="md" role="status" aria-live="off">${d}</p>
   <div class="row" style="justify-content:center"><button class="btn o s" ${A('mes-back')}>${icon('undo')}One back</button><button class="btn o s" ${A('mes-zero')}>Start again</button></div></section>
   <div class="chips" style="justify-content:center;margin:18px 0 10px" role="group" aria-label="Round">${[33, 100, 0].map(n => `<button class="chip" aria-pressed="${g === n}" ${A('mes-goal', n)}>${n || 'No limit'}</button>`).join('')}</div>
-  <p class="soft sm" style="text-align:center">${t[4]}. This counter does not change your daily percentage.</p></div>`;
+  <p class="soft sm" style="text-align:center">${t[4]}. The length of a round is your choice. This counter does not change your daily percentage.</p></div>`;
 }
 // Counting updates the beads directly, so quick taps stay quick.
 export function strandDraw() {

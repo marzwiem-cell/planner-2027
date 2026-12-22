@@ -15,7 +15,7 @@ export const defaults = () => ({
     pm: [['cleanser', 'Cleanser'], ['serum', 'Serum'], ['moisturizer', 'Moisturizer']],
     weekly: [['exfoliant', 'Gentle exfoliation', 6]],
     weights: { study: 3, prayers: 2, quran: 1, adhkar: 1, water: 1, walk: 1, beauty: 1, top3: 1, meals: 1 },
-    showWellbeing: false, evening: 'auto',
+    showWellbeing: false, evening: 'auto', garden: true, reflect: true,
   },
   days: {}, courses: {}, tasks: [], planV: 0, read: { page: 1, size: 28, text: 18 }, mesbaha: { cur: 'istighfar', n: {}, goal: {} }, focus: null, unplaced: [], events: [], weeks: {}, mocks: [], lastBackup: '',
   fin: { on: false, currency: 'TND', fx: {}, tx: [], cats: ['Housing', 'Food', 'Transport', 'Healthcare', 'Beauty and personal care', 'Shopping', 'Family support', 'Gifts', 'Travel', 'Education', 'Other'], income: ['Monthly salary', 'Additional income', 'Other sources'], goals: [['emergency', 'Emergency fund', 0], ['family', 'Family support', 0], ['car', 'Car savings', 0], ['travel', 'Travel fund', 0], ['long', 'Long-term savings', 0]].map(([id, name, target]) => ({ id, name, target })) },
@@ -77,7 +77,7 @@ function snapshot() {
 export async function snapshots() {
   try { const db = await idb(); return await new Promise(ok => { const st = db.transaction('snap').objectStore('snap'), out = []; const c = st.openCursor(); c.onsuccess = () => { const r = c.result; if (r) { out.push([r.key, r.value]); r.continue(); } else { db.close(); ok(out.reverse()); } }; c.onerror = () => ok([]); }); } catch { return []; }
 }
-export const blankDay = () => ({ min: false, prayers: {}, quran: {}, adhkar: {}, dhikr: {}, tasbih: {}, focus: {}, water: [], walks: [], am: {}, pm: {}, weekly: {}, top3: [], notes: '', meals: {}, sleep: '', energy: 0, well: '' });
+export const blankDay = () => ({ min: false, prayers: {}, quran: {}, adhkar: {}, dhikr: {}, tasbih: {}, focus: {}, water: [], walks: [], am: {}, pm: {}, weekly: {}, top3: [], notes: '', reflect: '', meals: {}, sleep: '', energy: 0, well: '' });
 export const day = d => ({ ...blankDay(), ...(S.days[d] || {}) });
 export const editDay = (d, fn) => { const x = structuredClone(day(d)); fn(x); S.days[d] = x; save(); };
 
@@ -115,5 +115,5 @@ export function beautyOf(d) {
   const s = S.settings, m = day(d).min, wd = new Date(d + 'T00:00:00Z').getUTCDay();
   return { am: m ? s.am.filter(i => s.min.am.includes(i[0])) : s.am, pm: m ? s.pm.filter(i => s.min.pm.includes(i[0])) : s.pm, weekly: m ? [] : s.weekly.filter(i => +i[2] === wd) };
 }
-export const hasData = d => { const D = S.days[d]; return !!D && (D.water?.length || D.walks?.length || ['prayers', 'quran', 'adhkar', 'am', 'pm', 'weekly'].some(k => Object.values(D[k] || {}).some(Boolean)) || D.notes) || S.tasks.some(t => t.date === d && t.status === 'done'); };
+export const hasData = d => { const D = S.days[d]; return !!D && (D.water?.length || D.walks?.length || ['prayers', 'quran', 'adhkar', 'am', 'pm', 'weekly'].some(k => Object.values(D[k] || {}).some(Boolean)) || D.notes || D.reflect) || S.tasks.some(t => t.date === d && t.status === 'done'); };
 export const course = id => ({ status: 'new', mastery: 0, notes: '', flag: false, studied: '', tier: 0, ...(S.courses[id] || {}) });
