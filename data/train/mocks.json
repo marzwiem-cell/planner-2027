@@ -3107,6 +3107,154 @@
    ]
   },
   {
+   "id": "blanc-a7",
+   "kind": "blanc",
+   "exam": "assist",
+   "title": "Assistanat practice paper 7",
+   "qs": [
+    {
+     "q": "Kyste hydatique du foie non compliqué : classification et traitement.",
+     "course": [
+      "kyste-hydatique"
+     ],
+     "plan": [
+      [
+       "Confirmer",
+       [
+        "!Zone d'élevage, contact avec des chiens ; souvent asymptomatique",
+        "!Échographie : stade, taille, nombre, rapports avec vaisseaux et voies biliaires",
+        "Scanner thoraco-abdominal : cartographie, kystes associés ; bili-IRM si doute de fistule",
+        "Sérologie : une négative n'exclut pas le diagnostic"
+       ]
+      ],
+      [
+       "Classer selon l'OMS",
+       [
+        "!CE1 et CE2 actifs, CE3a et CE3b transitionnels, CE4 et CE5 inactifs",
+        "Correspondance avec Gharbi, types I à V"
+       ]
+      ],
+      [
+       "Indications, OMS 2025",
+       [
+        "!CE1 et CE3a : albendazole sous 5 cm, PAIR et albendazole de 5 à 10 cm, percutané en centre équipé au-delà",
+        "!CE2 et CE3b : albendazole jusqu'à 5 cm, chirurgie et albendazole au-delà",
+        "!CE4 et CE5 : surveillance",
+        "Albendazole : 10 à 15 mg/kg/jour en deux prises",
+        "!PAIR contre-indiquée si communication biliaire"
+       ]
+      ],
+      [
+       "Prévenir les accidents",
+       [
+        "!Anaphylaxie : adrénaline prête, deux voies veineuses",
+        "!Champ protégé, kyste ponctionné et vidé avant d'être ouvert",
+        "!Sérum salé à 20 % au moins 15 minutes si le liquide est clair ; jamais si bile"
+       ]
+      ],
+      [
+       "Résection du dôme saillant",
+       [
+        "!Évacuer membranes et vésicules filles, explorer les logettes",
+        "!Réséquer le dôme à la limite du foie sain",
+        "!Chercher les fistules, les suturer, refaire le test",
+        "Épiplooplastie ou capitonnage",
+        "Cœlioscopie : kyste antérieur accessible, équipe entraînée, sac d'extraction"
+       ]
+      ],
+      [
+       "Périkystectomie",
+       [
+        "!Plan entre l'adventice et le foie sain ; pastille laissée au contact d'un gros vaisseau",
+        "Moins de récidives et de fistules en méta-analyse, opération plus longue"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "!Pièces en anatomopathologie et parasitologie",
+        "Fistule biliaire, abcès de cavité, hémorragie",
+        "!Échographie à 6 et 12 mois, puis chaque année pendant au moins 5 ans",
+        "Prévention : hygiène, vermifuge des chiens, dépistage de la famille"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Kyste hydatique du foie ouvert dans les voies biliaires : traitement chirurgical des larges fistules.",
+     "course": [
+      "angiocholite-hydatique",
+      "kyste-hydatique"
+     ],
+     "plan": [
+      [
+       "Définir",
+       [
+        "!Large fistule : 5 mm ou plus ; latérale ou terminale"
+       ]
+      ],
+      [
+       "Avant d'opérer",
+       [
+        "!Angiocholite : réanimation, antibiotiques, désobstruction par CPRE",
+        "!Chirurgie après contrôle du sepsis ; d'emblée si CPRE impossible ou en échec",
+        "Bili-IRM : siège de la fistule, matériel dans la voie biliaire"
+       ]
+      ],
+      [
+       "Aborder le kyste",
+       [
+        "!Voie ouverte, sous-costale droite : la référence",
+        "!Ponction : la bile confirme la fistule ; aucun scolicide dans la cavité",
+        "!Évacuation, résection du dôme, souplesse du périkyste, taille de la cavité",
+        "!Fistule mesurée avec une sonde CH 16"
+       ]
+      ],
+      [
+       "Vider la voie biliaire principale",
+       [
+        "!Cholécystectomie et cholangiographie",
+        "!Membranes : cholédochotomie, extraction, lavage, cholédochoscopie, drain de Kehr"
+       ]
+      ],
+      [
+       "DITFO",
+       [
+        "!Conditions : périkyste fin et souple, voie biliaire libre, cavité réduite",
+        "!Fistule laissée ouverte, cavité refermée sur elle-même, sans drain ni épiploon",
+        "Cavité de moins de 15 cm pour Sfax, de moins de 9 cm pour La Tunisie Médicale",
+        "Cholangiographie vers J9, retrait du Kehr vers la 3e ou 4e semaine"
+       ]
+      ],
+      [
+       "Si le DITFO est impossible",
+       [
+        "!Déconnexion de Perdromo : 2 cm au plus dans la cavité, au moins 3 cm de foie sain, cavité drainée à part",
+        "!Fistule terminale en tissu sain : suture et drainage bipolaire",
+        "Territoire détruit : hépatectomie dans des cas choisis"
+       ]
+      ],
+      [
+       "Résultats",
+       [
+        "Pas de consensus sur la meilleure technique",
+        "50 DITFO : mortalité nulle, morbidité spécifique de 16 %",
+        "Sfax, 54 larges fistules : morbidité spécifique de 31,5 %"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "!Cholangiographie de contrôle avant le retrait des drains",
+        "Fistule biliaire externe persistante : CPRE avec sphinctérotomie",
+        "!Pièces en anatomopathologie, albendazole, suivi échographique prolongé"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
    "id": "board-2020",
    "kind": "annale",
    "exam": "board",
@@ -4496,7 +4644,8 @@
        "Traiter la fistule",
        [
         "!Petite : suture et drainage",
-        "!Large, latérale : DITFO si la voie biliaire est libre et la cavité souple de moins de 15 cm",
+        "!Large, latérale : DITFO si la voie biliaire est libre, le périkyste souple et la cavité réduite",
+        "Cavité de moins de 15 cm pour Sfax, de moins de 9 cm pour La Tunisie Médicale",
         "!Déconnexion de Perdromo si le DITFO est contre-indiqué",
         "Drainage bipolaire : fistule terminale suturable",
         "Pas de consensus sur la meilleure technique des larges fistules"
@@ -4520,7 +4669,7 @@
      ],
      "src": [
       [
-       "Antibiotiques, cholédochotomie, drain de Kehr et complications des drains : enseignement classique, sans source ouverte à ce jour",
+       "Traitement des complications : enseignement classique, sans source ouverte à ce jour",
        ""
       ]
      ]
