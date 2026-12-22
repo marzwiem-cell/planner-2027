@@ -1,5 +1,5 @@
 // Offline copy of the app. Raise VERSION with every release so devices pick up the new files together.
-const VERSION = 'v25';
+const VERSION = 'v26';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', ...['app', 'util', 'store', 'plan', 'courses', 'icons', 'motifs', 'cycle', 'bloom', 'vase', 'words', 'scene', 'ui', 'views-home', 'views-study', 'views-calendar', 'views-care', 'views-finance', 'views-review', 'views-read', 'views-focus', 'views-cycle', 'views-settings'].map(f => `js/${f}.js`), ...['cormorant-garamond-latin-500-normal', 'cormorant-garamond-latin-500-italic', 'cormorant-garamond-latin-600-normal', 'figtree-latin-wght-normal'].map(f => `fonts/${f}.woff2`), 'icons/planner-bloom-192.png', 'icons/planner-bloom-512.png', 'icons/favicon.svg', 'data/courses/index.json', 'data/adhkar.json', 'fonts/amiri-arabic-400-normal.woff2'];
 // The Quran text and its fonts never change with a release, so they keep their own copy and are downloaded once.
 const QURAN = 'quran-1', QFILES = ['data/quran/qalun.json', 'fonts/UthmanicQaloun.ttf'];

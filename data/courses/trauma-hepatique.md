@@ -69,7 +69,7 @@ Lésions multiples : ajouter un grade, jusqu'au grade III.
 - Scanner de contrôle non systématique : fièvre, douleur, ictère, déglobulisation.
 
 ### Résultats du TNO
-- C'est le traitement de la grande majorité des traumatismes fermés chez le patient stable. Le taux de succès publié dépasse en général 85 à 90 % ; il baisse avec le grade et les lésions associées.
+- C'est le traitement de la grande majorité des traumatismes fermés chez le patient stable. Succès jusqu'à 85 % dans les lésions mineures à modérées [10]. Environ un tiers des lésions sévères peut aussi être traité ainsi [1].
 - Complications après traumatisme de haut grade : 12 à 14 %. Resaignement : 1,7 à 5,9 % ; 69 % des hémorragies retardées restent traitables sans chirurgie [1].
 - **Échec** : instabilité, transfusion croissante, péritonite. Il impose la chirurgie ou l'embolisation.
 
@@ -79,18 +79,69 @@ Lésions multiples : ajouter un grade, jusqu'au grade III.
 - L'âge, le grade élevé, l'abondance de l'hémopéritoine ou un traumatisme crânien ne sont pas des contre-indications absolues.
 
 ## Principes opératoires
-1. Champ du menton aux genoux. **Laparotomie médiane** xipho-pubienne, prolongeable en sternotomie ou à droite.
-2. Compression manuelle bimanuelle du foie et tamponnement des quatre quadrants. Laisser l'anesthésiste rattraper.
-3. **Manœuvre de Pringle** : clampage du pédicule hépatique, idéalement intermittent. Si le saignement persiste sous clampage : penser aux **veines hépatiques ou à la veine cave**.
-4. **Tamponnement périhépatique** : compresses au-dessus et au-dessous du foie, pour rapprocher les berges. Ne pas mettre de compresse dans la fracture. Éviter la compression cave excessive.
-5. Hémostase complémentaire si facile : ligature élective, suture, coagulation, épiplooplastie, ballonnet dans un trajet pénétrant.
-6. **Artère hépatique** : réparer si possible ; sinon ligature sélective. La ligature de l'artère droite ou commune impose une cholécystectomie [1].
-7. **Veine porte** : réparation ; éviter la ligature du tronc [1].
-8. Lésion cave rétro-hépatique : le tamponnement est la solution la moins risquée [1].
-9. **Laparostomie** si risque de syndrome du compartiment abdominal.
-10. **Reprise à 24 à 72 heures**, après correction de l'hypothermie, de l'acidose et de la coagulopathie. Embolisation postopératoire si besoin.
+**Deux règles** : le patient instable s'opère par **laparotomie**, jamais par cœlioscopie. Le but du premier temps est d'arrêter le saignement, pas de réparer le foie.
 
-À ne pas faire en urgence : hépatectomie réglée d'emblée, exploration large d'un hématome non expansif, mobilisation du foie devant une suspicion de lésion cave.
+### Laparotomie, étape par étape
+1. **Champ du menton aux genoux. Médiane** xipho-pubienne. Prolongement sous-costal droit pour une lésion postérolatérale, sternotomie pour un geste cave. Éviter une incision de plus si l'on compte sur le packing [4].
+2. **Évacuer l'hémopéritoine, tamponner les quatre quadrants.** Dépaqueter en finissant par l'hypocondre droit [5].
+3. **Compression bimanuelle** : rapprocher les deux berges entre les mains pendant que l'anesthésiste remplit. Lésion superficielle sans saignement actif : compression, électrocoagulation, hémostatique local ou suture suffisent [4, 5].
+4. **Packing périhépatique** : technique ci-dessous.
+5. **Saignement qui persiste : manœuvre de Pringle.** Passer un doigt ou un lacs par le hiatus de Winslow, clamper le pédicule hépatique avec un clamp atraumatique ou un tourniquet.
+   - Durée : les auteurs divergent. Pas plus de **30 minutes** en continu puis déclampage pour l'équipe de Cali [5], environ **60 minutes** au maximum pour la revue de 2023 [4].
+   - **Le saignement s'arrête** : origine artérielle ou portale. Ouvrir, lier les vaisseaux et canaux visibles, déclamper, contrôler.
+   - **Le saignement continue** : **veines hépatiques ou veine cave rétro-hépatique**, ou variante de l'artère hépatique.
+6. **Hémostase dans la plaie**, si le patient le permet : voir plus bas.
+7. **Vaisseaux du pédicule** [1] : réparer l'artère si possible, sinon ligature sélective. **Ligature de l'artère droite ou commune : cholécystectomie associée.** Tronc porte : réparer, éviter de le lier.
+8. **Laisser l'abdomen ouvert** si packing ou risque de compartiment. Pression négative.
+9. **Artériographie en sortant du bloc** si un saignement artériel est possible : le packing ne contrôle pas une artère [1, 4].
+
+### Le packing qui marche [4]
+1. Refermer la fracture en redonnant au foie sa forme normale.
+2. Compresses **au-dessus et au-dessous** du foie, en « sandwich », pour rapprocher les berges. Une série en utilise 4 à 6 [6].
+3. **Jamais de compresse dans la fracture** ni en arrière du foie : elles écartent les berges.
+4. Ne pas trop serrer : la veine cave se collabe et le retour veineux chute.
+5. Ne pas mobiliser le foie de principe. **Interdit si l'on suspecte une lésion cave** : les ligaments sont le tamponnement naturel.
+6. Attendre 10 minutes, puis juger.
+7. **Retrait** quand température, acidose et coagulation sont corrigées : 36 à 72 heures pour la revue [4], 24 à 72 heures pour Cali, avec environ trois fois plus de resaignement avant 24 heures [5]. Mouiller les compresses et les retirer une à une.
+
+*Une équipe a décrit un packing direct de la plaie dans les lésions pénétrantes [5]. La majorité des textes le déconseille dans les fractures.*
+
+### Hémostase dans le parenchyme [4]
+- **Suture** : points simples en surface, en U ou en X en profondeur. Fil résorbable 0 ou 2-0, aiguille à bout mousse, entrée perpendiculaire. **Serrer sans couper** : le foie va gonfler.
+- **Hépatotomie et ligature élective** : ouvrir la fracture dans son axe, au doigt ou à l'agrafeuse, lier ou clipper chaque vaisseau et chaque canal. Rester court, car trop couper fait saigner.
+- **Épiplooplastie** : grand épiploon pédiculé sur la gastroépiploïque droite, logé dans la fracture, sans l'étrangler.
+- **Ballonnet** dans un trajet pénétrant : sonde de Blakemore, grosse sonde de Foley ou drain de Penrose. Le retirer à 24 à 48 heures.
+- **Débridement-résection** : retirer le foie mort en suivant la fracture, sans suivre l'anatomie. **Hépatectomie réglée : à éviter chez un instable et au premier temps** [1].
+
+### Lésion des veines hépatiques ou de la veine cave
+1. **Si le packing tient, ne rien faire de plus.** C'est l'option la moins risquée [1].
+2. Sinon : exclusion vasculaire du foie (pédicule, VCI sous-hépatique et sus-hépatique), en prévoyant un contrôle aortique car l'arrêt cardiaque est possible [4].
+3. Ballons aortique et cave (REBOA et REBOVC), puis réparation directe, dans les équipes équipées [5].
+4. Shunt atriocave : presque abandonné. La mortalité de ces lésions est de 52 % dans une revue de 319 patients [7].
+
+### Reprise programmée
+1. Patient chaud, INR < 1,5, sans acidose [6].
+2. Retirer les packs, vérifier l'hémostase, **chercher une fuite de bile**.
+3. Exciser la nécrose, drainer au contact.
+4. Fermer la paroi si elle se ferme sans tension.
+
+### Place de la cœlioscopie
+- **En urgence chez un patient instable : non.**
+- **Lésion associée suspectée chez un patient stable** : exploration, comme dans la fiche contusion abdominale. Aspirer, coaguler ou poser un hémostatique, drainer. Un cas publié de grade IV sans saignement actif a été traité ainsi [8].
+- **Surtout en différé, après TNO** : péritonite biliaire, hémopéritoine infecté. WSES suggère la cœlioscopie comme première approche [1].
+
+**Technique du lavage différé** :
+1. Patient stable, scanner récent, saignement contrôlé, embolisation faite si besoin.
+2. Trocart ombilical de 10 mm en technique ouverte, deux trocarts de 5 mm à adapter à la zone.
+3. Aspirer sang et bile, prélever, laver abondamment au sérum.
+4. Retirer les débris nécrotiques libres. **Ne pas décoller un caillot adhérent.**
+5. Vérifier l'absence de saignement, drains sous-phréniques et sous-hépatique.
+6. Fuite de bile : **CPRE avec prothèse** associée [1].
+7. Convertir si le saignement reprend.
+
+*L'emplacement des trocarts et la consigne sur les caillots relèvent de l'usage : les cas publiés ne les détaillent pas.*
+
+Tout tissu hépatique réséqué part en **anatomopathologie**.
 
 ## Suites postopératoires
 - Réanimation : température, coagulation, calcium, lactates, pression intra-abdominale.
@@ -108,7 +159,7 @@ Lésions multiples : ajouter un grade, jusqu'au grade III.
 | Fistule biliaire | Bile persistante | CPRE avec prothèse, drainage ; approche combinée (2B) |
 | Abcès intrahépatique | Fièvre | Drainage percutané (2A) |
 | Nécrose hépatique | Après embolisation ou ligature | Surveillance, drainage, résection différée si besoin |
-| Syndrome du compartiment | Pression > 20 mmHg et défaillance d'organe | Mesures médicales, puis décompression |
+| Syndrome du compartiment | Pression > 20 mmHg et défaillance d'organe [9] | Mesures médicales, puis décompression |
 
 ## Controverses
 - **Embolisation systématique des hauts grades stables sans fuite** : non recommandée d'emblée. Elle expose à la nécrose hépatique et vésiculaire.
@@ -120,8 +171,16 @@ Lésions multiples : ajouter un grade, jusqu'au grade III.
 1. WSES 2020, traumatisme hépatique. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC7106618)
 2. Recommandation européenne sur l'hémorragie traumatique, 6e édition, 2023. [Crit Care](https://doi.org/10.1186/s13054-023-04327-7)
 3. Échelle AAST du foie, révision 2018. [Radiopaedia](https://radiopaedia.org/articles/aast-liver-injury-scale?lang=us)
+4. Kim, techniques chirurgicales des traumatismes graves du foie, J Acute Care Surg, 2023. [Texte intégral](https://www.jacs.or.kr/journal/view.php?number=278)
+5. Ordoñez et al., damage control des plaies du foie, Colombia Médica, 2020. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC7968427)
+6. Doklestić et al., grades III à V, World J Emerg Surg, 2015. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC4522150)
+7. Zargaran et al., lésions de la veine cave rétro-hépatique, 2020. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC7326178)
+8. Yazici et Verdiyev, cas de cœlioscopie pour grade IV, Cureus, 2023. [Texte intégral](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10122191/)
+9. WSACS 2013, compartiment abdominal. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC3680657)
 
-Le taux global de succès du TNO, les seuils de pression abdominale et les détails de technique relèvent de l'enseignement classique et ne sont pas tirés de ces trois textes.
+10. Kanani et al., traumatismes graves du foie, Scand J Trauma, 2021. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC8278654/)
+
+**Sans source ouverte à ce jour** : la façon de retirer les compresses (mouillées, une à une) et les deux points signalés dans le paragraphe cœlioscopie. Ils relèvent de l'usage.
 
 ## Questions d'oral
 ? Traitement non opératoire de la contusion hépatique : indications et résultats (annale 2024).

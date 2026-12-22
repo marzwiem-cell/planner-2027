@@ -81,17 +81,57 @@ Terrain particulier : anticoagulants, rate pathologique (mononucléose, hémopat
 - **Traumatisme crânien grave** : marge de tolérance réduite pour l'hypotension ; TNO seulement si le recours est immédiat [1].
 
 ## Principes opératoires
-### Splénectomie d'hémostase
-1. **Laparotomie médiane**, tamponnement des quatre quadrants.
-2. Main sur la face diaphragmatique de la rate, traction douce en avant et à droite.
-3. Section du **ligament splénorénal** et mobilisation de la rate avec la queue du pancréas.
-4. Contrôle du hile par compression, puis **ligature séparée de l'artère et de la veine au ras de la rate** pour protéger la queue du pancréas.
-5. Section des **vaisseaux courts** sans léser l'estomac, puis des ligaments splénocolique et phrénicocolique.
-6. Exploration complète. Vérifier hémostase, estomac, pancréas, côlon, diaphragme. Drain seulement si doute pancréatique.
-7. **Rate adressée en anatomopathologie.**
+### Choisir au bloc
+- **WSES** : splénectomie si instabilité ou échec du TNO. Chez l'adulte, la conservation partielle chirurgicale est débattue et non recommandée (2B) [1].
+- **Équipe de Cali** : grades I à IV, packing d'abord, puis embolisation ; splénectomie d'emblée pour le grade V, ou si le saignement persiste [6].
+- **Registre américain** : splénorraphie chez 9 % des adultes opérés, échec dans 3,9 %. À réserver aux petits grades et à éviter dans l'hémorragie sévère [7].
+- **En pratique à l'oral** : patient choqué, rate qui saigne, on fait une **splénectomie**.
 
-### Conservation
-Compression, hémostatiques, suture sur attelles, filet résorbable, splénectomie partielle. Conserver au moins un tiers de la rate vascularisée.
+### Splénectomie d'hémostase par laparotomie, étape par étape
+1. Champ du menton aux genoux. **Médiane** xipho-pubienne. Tamponnement des quatre quadrants et réanimation, comme dans la fiche contusion abdominale.
+2. **Se placer à droite du patient. Passer la main gauche sur la rate** et l'attirer doucement en avant et vers la ligne médiane [8].
+3. **Couper le ligament splénophrénique** et le repli latéral, aux ciseaux ou au bistouri, à distance de la capsule.
+4. **Décoller la rate avec la queue du pancréas** jusqu'à la ligne médiane. La rate est maintenant dans la plaie ; glisser des compresses dans la loge.
+5. **Si le saignement est massif** : pincer le hile entre les doigts, ou le clamper en évitant le pancréas.
+6. **Ligament gastrosplénique et vaisseaux courts** : les lier un par un, **au ras de la rate**, pour ne pas prendre la paroi gastrique [8].
+7. **Ligament splénocolique** : libérer l'angle colique gauche sans toucher au mésocolon.
+8. **Hile en dernier, après mobilisation complète** : lier **l'artère, puis la veine**, séparément, près de la rate. Repérer et protéger la **queue du pancréas** [8].
+9. Retirer la rate. **Hémostase de la loge** : tamponner, puis retirer les compresses une à une en liant chaque point [9].
+10. **Vérifier la queue du pancréas**. Si elle est blessée : suture au fil non résorbable 4-0 et **drain** [9]. Sinon, pas de drain systématique.
+11. **Contrôler** la grande courbure, l'angle colique, le diaphragme gauche, puis terminer l'exploration.
+12. Damage control : laisser des packs dans la loge, abdomen ouvert, reprise à 24 à 72 heures [6].
+13. **Rate adressée en anatomopathologie.**
+
+*Rate de chirurgie réglée : l'ordre change. On ouvre l'arrière-cavité et on lie d'abord l'artère splénique au bord supérieur du pancréas, sans la couper [9].*
+
+### Conservation par laparotomie
+**Conditions** : patient stabilisé, lésion limitée, pas de coagulopathie.
+1. Mobiliser la rate entièrement, comme pour une splénectomie. On ne répare pas une rate restée au fond.
+2. Retirer les caillots et le tissu mort.
+3. **Lésion superficielle** : compression, électrocoagulation, hémostatique local [7].
+4. **Fracture** : points en U appuyés sur attelles, ou sur un lambeau d'épiploon [7].
+5. **Pôle détruit : splénectomie partielle.** Lier la branche polaire de l'artère, attendre la ligne de démarcation, couper à l'agrafeuse, hémostatique sur la tranche [10].
+6. **Filet résorbable** : envelopper toute la rate, resserrer le filet du côté du hile en y laissant une fenêtre pour les vaisseaux [10].
+7. Attendre, contrôler. **Au moindre doute, splénectomie.**
+
+*L'étape 5 et l'étape 6 viennent d'un cas publié. La règle « garder au moins un tiers de la rate » est classique, sans source ouverte à ce jour.*
+
+### Splénectomie cœlioscopique
+**Non recommandée en phase hémorragique** (2A) [1]. Elle se discute chez un patient **stable**, après échec du TNO ou de l'embolisation, ou si l'on suspecte une lésion associée. Dans une revue de 212 cas, tous stables, aucune conversion n'est rapportée : ce sont des patients très sélectionnés [11].
+
+1. **Installation** : décubitus latéral droit. Embolisation préalable possible pour réduire le saignement.
+2. **Trocarts** : deux de 10 à 12 mm et deux de 5 mm, le long du rebord costal gauche [12].
+3. Aspirer l'hémopéritoine, explorer. Le sang gêne la vue : c'est la première difficulté.
+4. **Ligament splénocolique** à la pince ultrasonique : l'angle colique tombe.
+5. **Ligament gastrosplénique et vaisseaux courts**, au ras de la rate.
+6. **Ligament splénorénal** : soulever la rate, voir le hile et la **queue du pancréas**.
+7. **Hile** : artère et veine à l'agrafeuse vasculaire ou séparément, sans mordre le pancréas.
+8. **Ligament splénophrénique en dernier** : il tient la rate suspendue pendant la dissection [8].
+9. Rate dans un **sac**, morcellement dans le sac, extraction. Prévenir le pathologiste du morcellement.
+10. Laver la loge, vérifier l'hémostase, drain selon l'état du pancréas.
+11. **Convertir** si instabilité, saignement non contrôlé ou vue insuffisante.
+
+*La position exacte des trocarts le long du rebord costal relève de l'usage : l'article ne donne que leur nombre et leur taille.*
 
 ## Suites postopératoires
 ### Après TNO
@@ -102,7 +142,7 @@ Compression, hémostatiques, suture sur attelles, filet résorbable, splénectom
 ### Après splénectomie
 - **Vaccins** : pneumocoque, méningocoques ACWY et B, *Haemophilus influenzae* b, grippe chaque année.
 - **Date** : à partir du 14e jour ; avant la sortie si le suivi est incertain [1].
-- **Antibioprophylaxie** : pénicilline V ou amoxicilline selon le protocole national, souvent au moins 2 ans chez l'adulte.
+- **Antibioprophylaxie** : pénicilline V ou amoxicilline selon le protocole national, souvent au moins 2 ans chez l'adulte, durée discutée [1, 9].
 - **Toute fièvre est une urgence** : antibiotique immédiat et consultation. Carte de patient splénectomisé.
 - Prévention du paludisme et conseil en cas de voyage ou morsure de chien.
 - Surveiller les plaquettes et le risque de thrombose portale.
@@ -132,8 +172,15 @@ Compression, hémostatiques, suture sur attelles, filet résorbable, splénectom
 3. Protocole AAST et ACS-COT, 2026. [Synthèse](https://www.omnicuris.com/medshots/daily_updates/aast-acs-cot-protocol-blunt-splenic-injury_23-Sep-26_08-03)
 4. Échelle AAST de la rate, révision 2018. [Radiopaedia](https://radiopaedia.org/articles/aast-spleen-injury-scale?lang=us)
 5. SPLASH, JAMA Surgery, 2020. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC7495330)
+6. Serna et al., damage control de la rate, Colombia Médica, 2021. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC8216056)
+7. Atkins et al., splénorraphie chez l'adulte, American Surgeon, 2023. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC11702913)
+8. Splenectomy, The Operative Review of Surgery. [Page](https://operativereview.com/splenectomy/)
+9. Davis, Elective Splenectomy, Open Manual of Surgery, 2023. [Chapitre, PDF](https://www.vumc.org/global-surgical-atlas/sites/default/files/public_files/PDF/Elective%20splenectomy.pdf)
+10. Zouki et Fry, splénectomie partielle et filet, Cureus, 2024. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC10874609/)
+11. Splénectomie cœlioscopique après traumatisme, revue systématique, recherche jusqu'en 2018. [Texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC8083752)
+12. Prasad et Agarwal, cas de splénectomie cœlioscopique, 2009. [Texte intégral](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2822176/)
 
-La technique opératoire et la durée de l'antibioprophylaxie relèvent de l'enseignement classique. Suivre le calendrier vaccinal tunisien en vigueur.
+**Sans source ouverte à ce jour** : les points signalés en italique et la surveillance de la thrombocytose. Suivre le calendrier vaccinal tunisien en vigueur.
 
 ## Questions d'oral
 ? Quelles sont les conditions du traitement non opératoire ?
