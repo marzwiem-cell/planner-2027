@@ -6,6 +6,8 @@ import { applyLight, isEvening } from './scene.js';
 import { season } from './motifs.js';
 import { lightNow, sunDown } from './sun.js';
 import * as Al from './alive.js';
+import { hang } from './air.js';
+import { quietFor, soundChip } from './views-sound.js';
 import * as H from './views-home.js';
 import * as St from './views-study.js';
 import * as C from './views-calendar.js';
@@ -54,7 +56,9 @@ function draw() {
   if (pressed) { const e = [...m.querySelectorAll('[aria-pressed=true]')].find(x => x.dataset.a + ' ' + x.dataset.p === pressed); if (e?.matches('.tick,.sy,.chip,.cupb,.en button,.feel button') && !e.closest('.seg')) e.classList.add('pop'); pressed = ''; }
   if (same) { scrollTo(0, y); const e = fid ? $(fid) : fa ? [...m.querySelectorAll(`[data-a="${fa[0]}"]`)].find(x => x.dataset.p === fa[1]) : null; if (e) { e.focus({ preventScroll: true }); if (selr) try { e.setSelectionRange(...selr); } catch { /* not a text field */ } } } else scrollTo(0, 0);
   last = key; St.afterDraw(); Q.strandDraw(); Fo.afterDraw(); Lib.afterDraw(id, lib); Tr.afterDraw(); if (v === 'vision') Vi.afterDraw(id);
-  Al.after(m, al, { same, v, id, pressed: act, reading: document.body.classList.contains('full') || v === 'study' && !!id && !tr || v === 'vision' && !!id || ['quran', 'adhkar-sabah', 'adhkar-masaa'].includes(id), pct: +m.querySelector('.day-stem')?.dataset.pct || 0 });
+  if (!same) quietFor(id);
+  const reading = document.body.classList.contains('full') || v === 'study' && !!id && !tr || v === 'vision' && !!id || ['quran', 'adhkar-sabah', 'adhkar-masaa'].includes(id); document.documentElement.dataset.page = reading ? 'still' : '';
+  Al.after(m, al, { same, v, id, pressed: act, reading, pct: +m.querySelector('.day-stem')?.dataset.pct || 0 });
 }
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-a]'); if (!b || b.disabled) { if (e.target.closest('dialog a[href^="#"]')) $('dlg').close(); return; }
@@ -69,7 +73,7 @@ document.addEventListener('input', e => { if (LIVE.includes(e.target.dataset?.i)
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input.bare')) e.target.blur(); });
 $('dlg').addEventListener('close', () => setTimeout(draw));
 on('go', h => { location.hash = h; }); 
-on('more', () => { const d = $('dlg'); d.innerHTML = `<h2>More</h2><div class="sym" style="--n:3;margin-top:16px">${['habits', 'care', 'cycle', 'finances', 'review', ...(Lib.shows('more') ? ['library'] : []), 'vision', 'settings'].map(k => `<a class="sy" style="color:inherit;text-decoration:none" href="#${k}">${icon(VIEWS[k][1])}${VIEWS[k][0]}</a>`).join('')}</div><h3 style="margin:20px 0 9px">Evening colours</h3><div class="chips">${[['auto', 'After sunset'], ['on', 'Always'], ['off', 'Never']].map(([k, l]) => `<button class="chip" aria-pressed="${S.settings.evening === k}" ${A('eve-set', k)}>${l}</button>`).join('')}</div>`; d.onclick = e => { if (e.target === d) d.close(); }; d.showModal(); return false; });
+on('more', () => { const d = $('dlg'); d.innerHTML = `<h2>More</h2><div class="sym" style="--n:3;margin-top:16px">${['habits', 'care', 'cycle', 'finances', 'review', ...(Lib.shows('more') ? ['library'] : []), 'vision', 'settings'].map(k => `<a class="sy" style="color:inherit;text-decoration:none" href="#${k}">${icon(VIEWS[k][1])}${VIEWS[k][0]}</a>`).join('')}</div><div style="margin-top:14px">${soundChip()}</div><h3 style="margin:14px 0 9px">Evening colours</h3><div class="chips">${[['auto', 'After sunset'], ['on', 'Always'], ['off', 'Never']].map(([k, l]) => `<button class="chip" aria-pressed="${S.settings.evening === k}" ${A('eve-set', k)}>${l}</button>`).join('')}</div>`; d.onclick = e => { if (e.target === d) d.close(); }; d.showModal(); return false; });
 addEventListener('hashchange', draw); addEventListener('planner:draw', draw); onOtherTab(draw);
 const nowKey = () => U.today() + U.nowTime().slice(0, 2) + lightNow() + sunDown();
 let seen = nowKey();
@@ -80,7 +84,7 @@ const turn = n => { applyLight(S.settings.evening, season(U.today())); if (n !==
 document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && fresh()); setInterval(fresh, 60000);
 matchMedia('(min-width:861px)').addEventListener('change', draw);
 on('l-on', Lib.turnOn);
-load(); St.ensurePlan(); draw(); Lib.start(); Vi.tidy();
+load(); St.ensurePlan(); hang(); draw(); Lib.start(); Vi.tidy();
 navigator.storage?.persist?.().catch(() => {});
 // A new version takes over by itself. Reload at once when nothing is in progress, otherwise offer a button.
 const opened = Date.now(); let touched = false;

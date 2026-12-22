@@ -21,7 +21,7 @@ export const focusLink = () => { const f = F(); return f ? `<a class="btn s" hre
 export function focusPage() {
   const f = F(), t = f ? task(f.id) : task(pick) || nextTask(), name = f ? f.title : t ? title(t) : 'Free study', left = f ? f.len * 60 - spent() : len * 60;
   if (f && left <= 0) setTimeout(finish);
-  return `<div class="focus"><div class="row sp"><a class="ib" href="#home" aria-label="Back to Home">${icon('left')}</a><button class="ib" ${A('eve')} aria-label="Change between day and evening colours">${icon('isha')}</button></div>
+  return `<div class="focus"><div class="row sp"><a class="ib" href="#home" aria-label="Back to Home">${icon('left')}</a><span class="row" style="gap:2px"><button class="ib" ${A('sound')} aria-label="Nature sounds">${icon('wave')}</button><button class="ib" ${A('eve')} aria-label="Change between day and evening colours">${icon('isha')}</button></span></div>
   <div class="fbody"><p class="soft">${f ? (f.since ? 'Studying' : 'Paused') : 'Next in your plan'}</p><h1 lang="fr">${esc(name)}</h1>
   <div class="ringb big">${wreath(f ? Math.round(100 * spent() / (f.len * 60)) : 0, 'fw', 'Time studied')}<span><span class="num" id="ftime" role="timer">${clock(left)}</span><small>${f ? 'left' : 'of quiet study'}</small></span></div>
   ${f ? `<div class="row wrap" style="justify-content:center"><button class="btn" ${A(f.since ? 'f-pause' : 'f-go')}>${f.since ? 'Pause' : 'Continue'}</button><button class="btn o" ${A('f-end')}>Finish</button></div>${byId[t?.course] ? `<a class="lk" href="#read-${t.course}">${icon('study')}Read the course</a>` : ''}`

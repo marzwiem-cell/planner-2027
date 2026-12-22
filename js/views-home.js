@@ -15,6 +15,7 @@ import { openPaper } from './train-mock.js';
 import { backupNote, libraryFiles } from './train-backup.js';
 import { wordOf, cheer, reached } from './words.js';
 import { quarterNote } from './views-quarter.js';
+import { soundChip } from './views-sound.js';
 import { sunDown } from './sun.js';
 import { homeLibrary } from './lib-views.js';
 import { homeVision } from './vision.js';
@@ -79,6 +80,7 @@ export function home() {
   ${!s.welcomed ? `<div class="note"><p><b>Welcome.</b> Import your starter file to add your name and important dates, or begin with an empty planner.</p><span class="row wrap"><button class="btn s" ${A('import')}>Import a file</button><button class="btn o s" ${A('welcome')}>Set up by hand</button></span></div>` : ''}
   <div class="over">${over}</div>
   ${s.kind || homeWord(d) ? `<div class="word"><p>${esc(homeWord(d) || wordOf(d, !!rest))}</p>${homeLink(d)}</div>` : ''}
+  <div class="snd-row">${soundChip()}</div>
   ${rem.map(([e, o]) => `<div class="note"><p>${icon('bell')} <b>${esc(e.title)}</b> is ${inDays(U.diff(d, o)).toLowerCase()}, ${U.short(o)}.</p></div>`).join('')}
   ${miss.length ? `<div class="note"><p><b>${U.hm(U.sum(miss.map(t => t.mins)))} of earlier study is still open.</b> The planner can spread it over the coming days, keeping each day at its normal length.</p><span class="row wrap"><button class="btn s" ${A('redistribute')}>Spread it out</button><button class="btn o s" ${A('go', 'train-behind')}>See it first</button></span></div>` : ''}
   ${openPaper()}${quarterNote(d)}${backupNote(d, libraryFiles())}${stillGoing(d)}${wide ? `<div class="g g2"><div class="stack">${study + prayer + care}</div><div class="stack">${top3 + coming + reading + water + walk + meals + notes + homeVision(d)}</div></div>` : `<div class="stack">${top3 + study + coming + reading + prayer + water + walk + meals + care + notes + homeVision(d)}</div>`}`;
