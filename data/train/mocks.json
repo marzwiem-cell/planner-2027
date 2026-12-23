@@ -3115,7 +3115,7 @@
     {
      "q": "Kyste hydatique du foie non compliqué : classification et traitement.",
      "course": [
-      "kyste-hydatique"
+      "kyste-hydatique-foie"
      ],
      "plan": [
       [
@@ -4132,6 +4132,294 @@
        [
         "!Fuite et sepsis pelvien, déshydratation, pochite",
         "Baisse de la fertilité, à dire avant l'opération"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blanc-a9",
+   "kind": "blanc",
+   "exam": "assist",
+   "title": "Assistanat practice paper 9",
+   "qs": [
+    {
+     "q": "Sténoses biliaires après cholécystectomie : diagnostic et traitement.",
+     "course": [
+      "stenose-voie-biliaire"
+     ],
+     "plan": [
+      [
+       "Reconnaître",
+       [
+        "!Des semaines à des années après : ictère, prurit, fièvre et frissons répétés",
+        "Parfois simple élévation des PAL et des GGT",
+        "!Compte rendu opératoire relu"
+       ]
+      ],
+      [
+       "Explorer",
+       [
+        "Bilan hépatique, TP, albumine, plaquettes, CRP, hémocultures",
+        "!Bili-IRM : niveau, longueur, convergence, canaux séparés",
+        "!Scanner avec temps artériel : artère hépatique droite, atrophie, veine porte, masse",
+        "CPRE surtout pour traiter, si la voie est continue",
+        "!Cancer éliminé avant de conclure à une sténose cicatricielle"
+       ]
+      ],
+      [
+       "Classer",
+       [
+        "!Bismuth I à V, selon le moignon et la convergence",
+        "Sténose en général un niveau plus haut que la plaie"
+       ]
+      ],
+      [
+       "Préparer",
+       [
+        "!Angiocholite traitée : antibiotiques, drainage",
+        "Nutrition, vitamine K, décision commune"
+       ]
+      ],
+      [
+       "Voie continue",
+       [
+        "!Endoscopie : plusieurs prothèses plastiques, pendant près d'un an",
+        "Prothèse métallique couverte possible à plus de 2 cm de la convergence",
+        "Récidive de 9,4 % après 11 ans dans une série"
+       ]
+      ],
+      [
+       "Voie interrompue ou échec",
+       [
+        "!Hépaticojéjunostomie en Y, en centre spécialisé",
+        "!Plaque hilaire abaissée, canal gauche ouvert, muqueuse saine, anastomose large",
+        "Suture bout à bout à éviter"
+       ]
+      ],
+      [
+       "Formes compliquées",
+       [
+        "Anastomose rétrécie : dilatation percutanée, puis réfection",
+        "Cirrhose biliaire décompensée : transplantation"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "!Tissu cicatriciel en anatomopathologie",
+        "!Bilan hépatique tous les 6 mois pendant 3 à 5 ans, bili-IRM si cholestase"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Cancer du rectum avec métastases hépatiques synchrones : stratégie thérapeutique.",
+     "course": [
+      "rectum-metastases"
+     ],
+     "plan": [
+      [
+       "Bilan",
+       [
+        "!Toucher rectal, coloscopie, IRM du rectum",
+        "!Scanner thoraco-abdomino-pelvien, IRM du foie avant toute chimiothérapie",
+        "!RAS, BRAF, MMR ou MSI, HER2 ; ACE"
+       ]
+      ],
+      [
+       "Poser deux questions",
+       [
+        "!Foie : résécable, résécable après réponse ou non résécable",
+        "!Rectum : marge libre ou menacée, symptômes",
+        "!RCP avec un chirurgien du foie dès le départ"
+       ]
+      ],
+      [
+       "Traitement avant chirurgie",
+       [
+        "!Marge menacée : 5 × 5 Gy, puis chimiothérapie",
+        "Radiothérapie omise si la marge est large",
+        "Immunothérapie d'abord si dMMR ou MSI"
+       ]
+      ],
+      [
+       "Ordre des chirurgies",
+       [
+        "!Rectum d'abord : symptômes ou tumeur menaçante",
+        "!Foie d'abord : maladie hépatique limitante, rectum peu symptomatique",
+        "!Un seul temps : foie simple, rectum simple, bon état",
+        "!Éviter hépatectomie majeure et anastomose basse ensemble"
+       ]
+      ],
+      [
+       "Principes opératoires",
+       [
+        "!Échographie de tout le foie, épargne du foie, foie restant suffisant",
+        "Ablation des lésions de 3 cm ou moins",
+        "!Exérèse du mésorectum adaptée au niveau, iléostomie si anastomose basse",
+        "S'arrêter après le premier geste si hémorragie ou instabilité"
+       ]
+      ],
+      [
+       "Non résécable",
+       [
+        "!Rectum peu symptomatique : chimiothérapie, pas de résection du rectum",
+        "Transplantation du foie : maladie seulement hépatique et très choisie"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "!Pièces séparées et orientées en anatomopathologie",
+        "Fuite, insuffisance hépatique, progression entre deux temps",
+        "!Récidive hépatique isolée : nouveau geste possible"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blanc-a10",
+   "kind": "blanc",
+   "exam": "assist",
+   "title": "Assistanat practice paper 10",
+   "qs": [
+    {
+     "q": "Décrire la résection du dôme saillant d'un kyste hydatique du foie, par voie ouverte et par cœlioscopie.",
+     "course": [
+      "kyste-hydatique-foie"
+     ],
+     "plan": [
+      [
+       "Avant d'inciser",
+       [
+        "!Adrénaline prête, deux voies veineuses, albendazole commencé",
+        "!Scanner relu : veines sus-hépatiques, pédicule ; GGT élevée, fistule possible",
+        "Deux aspirations, échographe au bloc"
+       ]
+      ],
+      [
+       "Voie ouverte : aborder",
+       [
+        "!Sous-costale droite, exploration, échographie du foie",
+        "!Foie libéré sans appuyer sur le kyste",
+        "!Compresses de sérum salé hypertonique autour du kyste"
+       ]
+      ],
+      [
+       "Vider",
+       [
+        "!Ponction au sommet du dôme, liquide aspiré et regardé",
+        "!Clair : sérum salé à 20 % au moins 15 minutes ; bile : pas de scolicide",
+        "!Membrane et vésicules filles retirées, logettes explorées"
+       ]
+      ],
+      [
+       "Réséquer",
+       [
+        "!Dôme réséqué jusqu'à la limite du foie sain, surjet hémostatique"
+       ]
+      ],
+      [
+       "Chercher la bile",
+       [
+        "!Compresse blanche, puis bleu de méthylène ou cholangiographie si doute",
+        "!Petite fistule : point en X fin résorbable, test refait"
+       ]
+      ],
+      [
+       "Cavité résiduelle",
+       [
+        "!Épiplooplastie, préférée au drainage externe seul",
+        "Capitonnage : attention aux vaisseaux et canaux du fond"
+       ]
+      ],
+      [
+       "Cœlioscopie",
+       [
+        "!Kyste antérieur, superficiel, unique, équipe entraînée",
+        "!Seconde aspiration au point de ponction, sac déjà dans le ventre",
+        "Trocart de 10 mm dans le kyste, optique dans la cavité",
+        "!Convertir : fuite de liquide, hémorragie, fistule large, mauvaise vue"
+       ]
+      ],
+      [
+       "Finir et suivre",
+       [
+        "!Dôme et membranes en anatomopathologie, liquide en parasitologie",
+        "Fistule biliaire externe, abcès de cavité, récidive",
+        "!Albendazole, échographie à 6 et 12 mois puis chaque année"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Décrire l'hépaticojéjunostomie sur anse en Y pour sténose biliaire haute.",
+     "course": [
+      "stenose-voie-biliaire"
+     ],
+     "plan": [
+      [
+       "Conditions",
+       [
+        "!Sepsis contrôlé, bili-IRM et scanner affichés, canaux comptés",
+        "Centre spécialisé, sang disponible ; éviter la période de 2 à 6 semaines après une plaie"
+       ]
+      ],
+      [
+       "Aborder",
+       [
+        "!Sous-costale droite élargie ou incision en J, adhérences libérées",
+        "!Bord antérieur du foie décollé, segment IV relevé",
+        "!Artère repérée, sans dissection derrière la voie biliaire"
+       ]
+      ],
+      [
+       "Préparer le canal",
+       [
+        "!Canal trouvé au-dessus de la sténose",
+        "!Plaque hilaire abaissée au bord inférieur du segment IV",
+        "!Canal hépatique gauche ouvert sur sa face antérieure, selon Hepp-Couinaud",
+        "!Recoupe jusqu'à une muqueuse saine qui saigne, calculs retirés",
+        "Orifices comptés, cholangiographie si doute"
+       ]
+      ],
+      [
+       "Selon Bismuth",
+       [
+        "III : longue bouche sur le canal gauche",
+        "IV : canaux rapprochés ou plusieurs anastomoses ; V : canal droit séparé inclus"
+       ]
+      ],
+      [
+       "Monter l'anse",
+       [
+        "!Jéjunum coupé à 20 à 30 cm de l'angle de Treitz, montée transmésocolique sans tension"
+       ]
+      ],
+      [
+       "Anastomose",
+       [
+        "!Large, muqueuse contre muqueuse, un plan, fil fin résorbable",
+        "!Plan postérieur puis plan antérieur",
+        "Drain transanastomotique non nécessaire si la bouche est large"
+       ]
+      ],
+      [
+       "Finir",
+       [
+        "Pied d'anse, brèches fermées, test, drain sous-hépatique",
+        "!Zone rétrécie en anatomopathologie"
+       ]
+      ],
+      [
+       "Surveiller",
+       [
+        "!Fuite, angiocholite, récidive de la sténose",
+        "!Bilan hépatique tous les 6 mois pendant 3 à 5 ans"
        ]
       ]
      ]
