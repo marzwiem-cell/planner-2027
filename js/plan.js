@@ -21,19 +21,22 @@ export function slotsFor(s, events, d) {
 }
 const LEARN = { 3: 180, 2: 120, 1: 60 }, DEEP = { 3: 120, 2: 60, 1: 30 };
 // Each further volume adds half an hour of first reading, up to the four hours one day can give to new courses.
-export const learnMins = (c, tier = c.tier) => Math.min(240, LEARN[tier] + 30 * Math.max(0, (c.tomes?.length || 0) - 1));
+export const learnMins = (c, tier = c.tier, perTome = 30) => Math.min(240, LEARN[tier] + perTome * Math.max(0, (c.tomes?.length || 0) - 1));
 
 /** @returns {{tasks: object[], unplaced: {course:string, mins:number, phase:string}[]}} new tasks from `from`, never touching completed, pinned or earlier ones. */
 export function buildPlan(input) {
   // When time is short, new courses borrow up to 90 minutes from the afternoon revision block before anything is left out.
   // First choice: every course finished on the day it starts, one major course a day at most. If days are missing, courses may be split and packed closer.
   // After missed days, one or two hours of the afternoon go to courses before that rule is given up.
-  for (const spare of [0, 60, 120]) { const r = attempt({ ...input, squeeze: 0, whole: true, spare }); if (!r.unplaced.length) return r; }
+  // The study days written in courses.js come first, each kept whole. They are given up only when they no longer fit.
+  const byDay = attempt({ ...input, squeeze: 0, whole: true, spare: 60, grouped: true }); if (!byDay.unplaced.length) return byDay;
+  // Then the extra time for several volumes goes, before any course is split or left out.
+  for (const perTome of [30, 0]) for (const spare of [0, 30, 60, 90, 120]) { const r = attempt({ ...input, squeeze: 0, whole: true, spare, perTome }); if (!r.unplaced.length) return r; }
   let best = null;
-  for (let squeeze = 0; squeeze <= 3; squeeze++) { const r = attempt({ ...input, squeeze }); if (!best || r.unplaced.length < best.unplaced.length) best = r; if (!r.unplaced.length) break; }
+  for (let squeeze = 0; squeeze <= 3; squeeze++) { const r = attempt({ ...input, squeeze, perTome: 0 }); if (!best || r.unplaced.length < best.unplaced.length) best = r; if (!r.unplaced.length) break; }
   return best;
 }
-function attempt({ courses, settings: s, events = [], tasks = [], progress = {}, from, squeeze, whole, spare = 0 }) {
+function attempt({ courses, settings: s, events = [], tasks = [], progress = {}, from, squeeze, whole, spare = 0, grouped, perTome = 30 }) {
   const keep = tasks.filter(t => t.status === 'done' || t.pinned || t.date < from);
   const out = [], unplaced = [];
   let seq = 0;
@@ -61,7 +64,7 @@ function attempt({ courses, settings: s, events = [], tasks = [], progress = {},
     const mine = t => t.exam === exam.id;
     const spent = id => keep.filter(t => mine(t) && t.type === kind && t.course === id).reduce((a, t) => a + t.mins, 0);
     // A course can be set aside for one exam only. If it was never learnt, it gets its full first-learning time in the next phase.
-    const off = id => progress[id]?.skip === true || progress[id]?.skip === exam.id, needOf = c => !second || (progress[c.id]?.skip && progress[c.id]?.status !== 'done') ? learnMins(c, tierOf(c)) : DEEP[tierOf(c)];
+    const off = id => progress[id]?.skip === true || progress[id]?.skip === exam.id, needOf = c => !second || (progress[c.id]?.skip && progress[c.id]?.status !== 'done') ? learnMins(c, tierOf(c), perTome) : DEEP[tierOf(c)];
     const queue = courses.filter(c => !off(c.id)).map(c => ({ c, left: !second && progress[c.id]?.status === 'done' ? 0 : Math.max(0, needOf(c) - spent(c.id)) }));
     const learnt = {}, reviews = {}, practised = {};
     for (const q of queue) {
@@ -81,11 +84,12 @@ function attempt({ courses, settings: s, events = [], tasks = [], progress = {},
     };
     const major = second ? DEEP[3] : LEARN[3];
     const learnDay = (d, slots, extra) => {
-      const touched = [], free = x => x === extra ? Math.min(x.left, spare - used) : x.left; let used = 0, room = slots.reduce((a, x) => a + free(x), 0), heavy = false;
+      const touched = [], free = x => x === extra ? Math.min(x.left, spare - used) : x.left; let used = 0, byDay, room = slots.reduce((a, x) => a + free(x), 0), heavy = false;
       for (;;) {
         const big = q => needOf(q.c) >= major, fits = q => q.left <= room && !(big(q) && heavy), open = queue.filter(q => q.left > 0);
         // When catching up, a nearby course that fits may come a little earlier.
-        const q = spare && touched.length ? open.slice(0, 8).find(fits) : open[0]; if (!q || room < 30) break;
+        const q = grouped ? open.find(q => !touched.length || q.c.day === byDay) : spare && touched.length ? open.slice(0, 8).find(fits) : open[0]; if (!q || room < 30) break;
+        byDay = q.c.day;
         // A course longer than the whole day is still started, so short days never block the plan.
         if (touched.length && !fits(q)) break;
         for (const sl of slots) while (free(sl) >= 30 && q.left > 0) { const m = Math.min(free(sl), q.left, 120); put(d, sl, kind, m, q.c.id); if (sl === extra) used += m; q.left -= m; room -= m; }
@@ -118,7 +122,7 @@ function attempt({ courses, settings: s, events = [], tasks = [], progress = {},
       const learnSlots = second ? rest.slice(0, 1) : rest.slice(0, Math.max(1, rest.length - 1));
       const other = rest.filter(r => !learnSlots.includes(r));
       if (mocks.has(d)) { rest.forEach(sl => { recallInto(d, sl, 4); while (practice(d, sl, 'mcq', 30)); }); return; }
-      const now = whole ? learnDay(d, spare && other.length && !closing ? [...learnSlots, other[0]] : learnSlots, other[0]) : learnSlots.flatMap(sl => learnInto(d, sl)); hadWeek.push(...now);
+      const now = whole ? learnDay(d, spare && other.length && (!closing || grouped) ? [...learnSlots, other[0]] : learnSlots, other[0]) : learnSlots.flatMap(sl => learnInto(d, sl)); hadWeek.push(...now);
       for (const sl of other) {
         if (closing && sl === lastSlot && sl.left >= 60) { put(d, sl, 'weekly', sl.left, '', { list: [...new Set(hadWeek)] }); hadWeek.length = 0; continue; }
         if (second) {

@@ -7,7 +7,7 @@ import { buildPlan, learnMins, TYPES, restReason, inRamadan } from './plan.js';
 import { cheer, praise } from './words.js';
 import { shelf, empty } from './motifs.js';
 import * as Tr from './train.js';
-import { COURSES, GROUPS, TONE, tone, byId, tomes } from './courses.js';
+import { COURSES, GROUPS, TONE, tone, byId, tomes, TOMES } from './courses.js';
 const { esc } = U;
 export const examNow = () => [...S.settings.exams].sort((a, b) => a.date < b.date ? -1 : 1).find(e => e.date >= U.today());
 export const missed = () => S.tasks.filter(t => t.status !== 'done' && t.date < U.today());
@@ -32,7 +32,7 @@ export function replan(from, tasks = S.tasks) {
 }
 export const planFrom = () => U.today() > S.settings.studyStart ? U.today() : S.settings.studyStart;
 // Raised when the order of courses changes: an existing plan is rebuilt once, from tomorrow at the earliest. Finished, moved and added sessions stay.
-const PLAN = 2;
+const PLAN = 3;
 export function ensurePlan() {
   if (!examNow()) return;
   if (!S.tasks.length) return replan(planFrom());
@@ -103,12 +103,12 @@ export function coursePage(id) {
   const c = byId[id]; if (!c) return head('Course not found', '', '<a class="btn o" href="#study">Back to Study</a>');
   const x = course(id), sess = S.tasks.filter(t => t.course === id).sort((a, b) => a.date < b.date ? -1 : 1), body = courseBody(id);
   return `<a class="lk" href="#study">${icon('left')}Study</a>` + head(`<span lang="fr">${esc(c.title)}</span>`, `<span lang="fr" class="tone" style="--tc:${tone(id)}">${c.group}</span>${c.ep ? `. Appeared in the ${c.ep} papers.` : ''}${tomes(id) ? ` <span class="tome" lang="fr">${tomes(id)}</span>` : ''}`) +
-  `<div class="g lay" style="grid-template-columns:minmax(0,1fr) 300px;align-items:start"><div class="stack">${body ? `<a class="btn" style="justify-self:start" href="#read-${id}">${icon('study')}${x.place?.i ? `Continue reading${x.place.s ? ': ' + esc(x.place.s) : ''}` : 'Open the reading view'}</a>` : ''}${Tr.courseLinks(id)}<nav class="jump" aria-label="Sections of this course"><button class="chip only-s" ${A('jump', 'track')}>My tracking</button>${body ? body.toc.map((h, i) => `<button class="chip" lang="fr" ${A('jump', 's' + (i + 1))}>${esc(h)}</button>`).join('') : ''}</nav><article class="card md" lang="fr" style="max-width:none">${body ? body.html : body === false ? '<h2>Cours en préparation</h2><p lang="en">The researched page for this course has not been written yet. It will appear here by itself. You can already track it, plan revisions and keep your own notes.</p>' : '<p class="soft">…</p>'}</article></div>
+  `<div class="g lay" style="grid-template-columns:minmax(0,1fr) 300px;align-items:start"><div class="stack">${body ? `<a class="btn" style="justify-self:start" href="#read-${id}">${icon('study')}${x.place?.i ? `Continue reading${x.place.s ? ': ' + esc(x.place.s) : ''}` : 'Open the reading view'}</a>` : ''}${Tr.courseLinks(id)}<nav class="jump" aria-label="Sections of this course"><button class="chip only-s" ${A('jump', 'track')}>My tracking</button>${body ? body.toc.map((h, i) => `<button class="chip" lang="fr" ${A('jump', 's' + (i + 1))}>${esc(h)}</button>`).join('') : ''}</nav>${c.tomes.length ? `<section class="card" lang="fr"><h2>À lire dans mes tomes</h2>${c.tomes.map(n => `<p class="rd"><span class="tome">Tome ${n}</span>${esc(TOMES[id][n])}</p>`).join('')}</section>` : ''}<article class="card md" lang="fr" style="max-width:none">${body ? body.html : body === false ? '<h2>Cours en préparation</h2><p lang="en">The researched page for this course has not been written yet. It will appear here by itself. You can already track it, plan revisions and keep your own notes.</p>' : '<p class="soft">…</p>'}</article></div>
   <aside class="stack" id="track" style="order:0"><section class="card stack"><h2>My tracking</h2><div class="chips" role="group" aria-label="Status">${Object.entries(STATUS).map(([k, l]) => `<button class="chip" aria-pressed="${x.status === k}" ${A('cstatus', id + ',' + k)}>${l}</button>`).join('')}</div>
   ${field('Date studied', `<input type="date" id="cd" data-i="cdate" data-p="${id}" value="${x.studied}">`)}
   <div class="en"><p class="soft sm" style="margin-bottom:6px">Mastery</p><div class="row gap8">${[1, 2, 3, 4, 5].map(n => `<button aria-pressed="${x.mastery >= n}" ${A('mastery', id + ',' + n)} aria-label="Mastery ${n} of 5">${n}</button>`).join('')}</div></div>
   <button class="chip" style="justify-self:start" aria-pressed="${x.flag}" ${A('cflag', id)}>${x.flag ? 'Flagged as difficult' : 'Flag as difficult'}</button>
-  ${field('Priority in the plan', `<select id="ct" data-i="ctier" data-p="${id}">${opts([[1, '1, focused (1 h)'], [2, '2, standard (2 h)'], [3, '3, major (3 h)']], x.tier || c.tier)}</select>`)}${c.tomes.length > 1 ? `<p class="soft sm">${c.tomes.length} volumes to read, so the plan gives it ${U.hm(learnMins(c, x.tier || c.tier))}.</p>` : ''}
+  ${field('Priority in the plan', `<select id="ct" data-i="ctier" data-p="${id}">${opts([[1, '1, focused (1 h)'], [2, '2, standard (2 h)'], [3, '3, major (3 h)']], x.tier || c.tier)}</select>`)}${c.tomes.length > 1 ? `<p class="soft sm">${c.tomes.length} volumes to read, so the plan aims for ${U.hm(learnMins(c, x.tier || c.tier))}.</p>` : ''}
   ${x.skip ? `<p class="soft sm">Set aside for one exam. <a href="#train-behind">Bring it back</a></p>` : ''}<button class="btn o s" ${A('rev-new', id)}>Schedule a revision</button></section>
   <section class="card"><div class="ch"><h2>My notes</h2></div><textarea id="cn" data-i="cnotes" data-p="${id}" style="min-height:140px" aria-label="My notes on this course">${esc(x.notes)}</textarea></section>
   <section class="card"><div class="ch"><h2>In my plan</h2></div>${sess.slice(0, 14).map(t => `<div class="task" style="grid-template-columns:auto 1fr">${tick(t.status === 'done', 'task', t.id, 'Done')}<span><span class="t">${typeLabel(t)}</span><span class="m">${U.short(t.date)}, ${U.hm(t.mins)}</span></span></div>`).join('') || '<p class="soft">Not scheduled yet.</p>'}</section></aside></div>`;
