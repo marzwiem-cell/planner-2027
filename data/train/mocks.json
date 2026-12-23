@@ -3774,6 +3774,371 @@
    ]
   },
   {
+   "id": "blanc-9",
+   "kind": "blanc",
+   "exam": "board",
+   "title": "Practice paper 9",
+   "qs": [
+    {
+     "q": "Lithiase vésiculaire non compliquée : indications et contre-indications de la cholécystectomie.",
+     "course": [
+      "lithiase-vesiculaire"
+     ],
+     "plan": [
+      [
+       "Distinguer",
+       [
+        "!Trois situations : asymptomatique, symptomatique, compliquée",
+        "!Douleur biliaire typique : intensité constante, 30 minutes à quelques heures",
+        "Dyspepsie, ballonnements, douleurs diffuses : pas d'origine biliaire"
+       ]
+      ],
+      [
+       "Explorer",
+       [
+        "!Échographie abdominale en premier, bilan hépatique",
+        "Échographie négative et forte suspicion : écho-endoscopie ou IRM",
+        "Cholestase ou voie dilatée : chercher un calcul de la voie principale"
+       ]
+      ],
+      [
+       "Symptomatique",
+       [
+        "!Cholécystectomie cœlioscopique, le plus tôt possible",
+        "Anti-inflammatoires pendant la crise",
+        "C-GALL : surveillance raisonnable chez certains malades informés"
+       ]
+      ],
+      [
+       "Asymptomatique",
+       [
+        "!Abstention et information",
+        "!Exceptions : polype de 10 mm ou plus, ou de 6 à 9 mm avec facteur de risque",
+        "Vésicule porcelaine à discuter ; sphérocytose ou drépanocytose lors d'une autre intervention",
+        "!Pas d'indication de principe : chirurgie bariatrique, calcul de plus de 3 cm"
+       ]
+      ],
+      [
+       "Contre-indications",
+       [
+        "!Risque anesthésique dépassant le bénéfice",
+        "!Cancer de la vésicule suspecté : pas de cœlioscopie, voie ouverte en milieu spécialisé",
+        "Ni l'âge seul, ni une cirrhose Child A ou B"
+       ]
+      ],
+      [
+       "Informer et suivre",
+       [
+        "Plaie biliaire, conversion, calcul résiduel",
+        "!Troubles digestifs persistants chez environ 10 à 40 % des opérés",
+        "!Vésicule en anatomopathologie"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Fuite biliaire après cholécystectomie cœlioscopique : diagnostic et conduite à tenir.",
+     "course": [
+      "complications-cholecystectomie"
+     ],
+     "plan": [
+      [
+       "Suspecter",
+       [
+        "!Douleur qui persiste, fièvre, tachycardie, iléus ou bile dans le drain",
+        "!Compte rendu relu : vue critique, clips, saignement, cholangiographie"
+       ]
+      ],
+      [
+       "Confirmer",
+       [
+        "Biologie : NFS, CRP, bilan hépatique, lactates",
+        "!Échographie, puis scanner injecté avec temps artériel",
+        "!Bili-IRM : continuité de la voie principale"
+       ]
+      ],
+      [
+       "Classer",
+       [
+        "!Strasberg A : moignon cystique ou petit canal du lit",
+        "Plaie de la voie principale : à reconnaître avant tout geste"
+       ]
+      ],
+      [
+       "Traiter une fuite sans interruption",
+       [
+        "!Antibiotiques si infection, drainage percutané du bilome",
+        "!Sans amélioration : CPRE avec sphinctérotomie et prothèse",
+        "Prothèse 4 à 8 semaines, retrait programmé par écrit"
+       ]
+      ],
+      [
+       "Réopérer",
+       [
+        "!Cholépéritoine diffus, échec ou sepsis non contrôlé",
+        "Lavage, contrôle de la source, drain au contact"
+       ]
+      ],
+      [
+       "Voie principale interrompue",
+       [
+        "!Drainer et transférer en centre spécialisé, sans tentative de réparation",
+        "!La CPRE ne la traite pas"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "Bilan hépatique à 1 mois, suivi prolongé si plaie biliaire",
+        "!Information honnête du malade, histologie de la vésicule récupérée"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Décrire la splénopancréatectomie gauche carcinologique par laparotomie.",
+     "course": [
+      "pancreatectomie-gauche"
+     ],
+     "plan": [
+      [
+       "Avant d'inciser",
+       [
+        "!Vaccins avant l'opération, sang disponible",
+        "Scanner relu : artère splénique, tronc cœliaque, veine mésentérique inférieure"
+       ]
+      ],
+      [
+       "Explorer et exposer",
+       [
+        "!Foie, péritoine, ganglions cœliaques",
+        "!Arrière-cavité ouverte, vaisseaux courts coupés jusqu'au hile",
+        "Angle colique gauche abaissé"
+       ]
+      ],
+      [
+       "Contrôler les vaisseaux",
+       [
+        "!Artère splénique identifiée, clampée en vérifiant le pouls hépatique, puis liée",
+        "!Col décollé de l'axe mésentérico-porte",
+        "Veine splénique coupée après l'artère, jonctions veineuses respectées"
+       ]
+      ],
+      [
+       "Couper le pancréas",
+       [
+        "!Marge macroscopique saine, extemporané de la tranche",
+        "!Agrafeuse serrée lentement, ou section et ligature élective du canal"
+       ]
+      ],
+      [
+       "Libérer",
+       [
+        "!Dissection de droite à gauche, fascia de Gerota emporté",
+        "Surrénale gauche emportée si la marge postérieure est menacée",
+        "!Exérèse en bloc avec rate et ganglions 10, 11 et 18"
+       ]
+      ],
+      [
+       "Finir",
+       [
+        "Hémostase, contrôle de l'estomac, du côlon et de la surrénale",
+        "Drain seulement selon le risque",
+        "!Pièce orientée en anatomopathologie : marge pancréatique, marge postérieure, vaisseaux"
+       ]
+      ],
+      [
+       "Surveiller",
+       [
+        "!Fistule pancréatique, collection, hémorragie tardive",
+        "Diabète, infection grave après splénectomie"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Cancer du bas rectum : comment choisir entre conservation sphinctérienne et amputation abdominopérinéale ?",
+     "course": [
+      "resection-rectum"
+     ],
+     "plan": [
+      [
+       "Évaluer",
+       [
+        "!Toucher rectal par l'opérateur : distance, fixité, tonus",
+        "!IRM après le traitement néoadjuvant : marge, sphincter, releveurs",
+        "Coloscopie complète, scanner thoraco-abdomino-pelvien",
+        "!Continence, fonctions urinaire et sexuelle notées avant l'opération"
+       ]
+      ],
+      [
+       "Première question : la marge",
+       [
+        "!Sphincter externe et releveurs libres : conservation possible",
+        "!Sphincter externe ou releveur atteint : amputation",
+        "Sphincter interne seul atteint : résection intersphinctérienne choisie, au moins 1 cm sous la tumeur"
+       ]
+      ],
+      [
+       "Deuxième question : la fonction",
+       [
+        "!Sphincter déjà défaillant : colostomie définitive préférable"
+       ]
+      ],
+      [
+       "Décider en RCP",
+       [
+        "!Avec le malade, après traitement néoadjuvant et information sur la stomie"
+       ]
+      ],
+      [
+       "Conserver",
+       [
+        "!Exérèse totale du mésorectum, anastomose basse ou colo-anale",
+        "!Iléostomie de protection",
+        "Syndrome de résection antérieure : jusqu'à 76 %"
+       ]
+      ],
+      [
+       "Amputer",
+       [
+        "!Colostomie iliaque gauche définitive, temps périnéal",
+        "Forme extralévatorienne si le releveur est envahi",
+        "Plaie périnéale, hernie, troubles sexuels"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "!Pièce entière et orientée en anatomopathologie, qualité du mésorectum et marges"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Décrire l'amputation abdominopérinéale : principaux temps opératoires.",
+     "course": [
+      "resection-rectum"
+     ],
+     "plan": [
+      [
+       "Avant d'inciser",
+       [
+        "!Colostomie repérée, double abord, toucher rectal sous anesthésie",
+        "Points d'appui protégés, sonde urinaire"
+       ]
+      ],
+      [
+       "Temps abdominal",
+       [
+        "!Exploration, résécabilité vérifiée avant de commencer le périnée",
+        "!Uretères vus, artère liée en respectant les nerfs, sigmoïde coupé",
+        "!Exérèse du mésorectum : arrière, côtés, avant",
+        "!Arrêt au-dessus des releveurs, pour éviter une pièce en sablier"
+       ]
+      ],
+      [
+       "Colostomie",
+       [
+        "!Iliaque gauche, à travers le muscle droit, sans tension",
+        "Ouverture admettant deux doigts"
+       ]
+      ],
+      [
+       "Temps périnéal",
+       [
+        "!Anus fermé par une bourse",
+        "!Incision en ellipse, tout le sphincter externe dans la pièce",
+        "!Entrée dans le pelvis devant le coccyx",
+        "Releveurs coupés, à leur insertion pariétale dans la forme large",
+        "!Temps antérieur en dernier, le plus dangereux",
+        "Femme, tumeur antérieure : paroi vaginale postérieure emportée"
+       ]
+      ],
+      [
+       "Fermer",
+       [
+        "Drain présacré, fermeture du périnée, lambeau si grand défaut ou irradiation",
+        "!Pièce cylindrique, non ouverte, orientée, en anatomopathologie"
+       ]
+      ],
+      [
+       "Surveiller",
+       [
+        "Abcès présacré, retard de cicatrisation, éventration parastomiale, troubles sexuels"
+       ]
+      ]
+     ]
+    },
+    {
+     "q": "Anastomose iléoanale avec réservoir en J : indications et principaux temps sous cœlioscopie.",
+     "course": [
+      "aia-coelioscopie"
+     ],
+     "plan": [
+      [
+       "Indications",
+       [
+        "!RCH résistante, corticodépendante ou avec dysplasie ; sphincter compétent",
+        "!PAF avec rectum très atteint"
+       ]
+      ],
+      [
+       "Contre-indications",
+       [
+        "!Incontinence, Crohn du grêle ou de l'anus, cancer envahissant le sphincter",
+        "!Urgence, sepsis ou dénutrition : différer, colectomie subtotale d'abord"
+       ]
+      ],
+      [
+       "Nombre de temps",
+       [
+        "Deux si programmé et bon état ; trois si colite grave, dénutrition ou corticoïdes"
+       ]
+      ],
+      [
+       "Colectomie",
+       [
+        "!Grêle déroulé, trocart de 12 mm au futur site d'iléostomie",
+        "!Uretères et duodénum vus, vaisseaux iléocoliques gardés jusqu'au test de descente"
+       ]
+      ],
+      [
+       "Proctectomie",
+       [
+        "!Plan présacré, nerfs hypogastriques protégés",
+        "!Section à 2 cm au plus au-dessus de la ligne pectinée, après toucher rectal"
+       ]
+      ],
+      [
+       "Réservoir",
+       [
+        "!Test de descente : le sommet dépasse le bord inférieur de la symphyse",
+        "!J de 15 à 20 cm, test au sérum, enclume",
+        "Allonger : racine du mésentère, péritoine, vaisseaux iléocoliques, réservoir en S"
+       ]
+      ],
+      [
+       "Anastomose",
+       [
+        "!Mésentère suivi pour exclure une torsion, vagin ou prostate écartés",
+        "Collerettes complètes, test à l'air",
+        "!Iléostomie latérale",
+        "!Côlon, rectum et collerettes en anatomopathologie"
+       ]
+      ],
+      [
+       "Ensuite",
+       [
+        "!Fuite et sepsis pelvien, déshydratation, pochite",
+        "Baisse de la fertilité, à dire avant l'opération"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
    "id": "board-2020",
    "kind": "annale",
    "exam": "board",
