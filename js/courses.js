@@ -3,6 +3,8 @@
 // neighbouring days on neighbouring subjects. Nearly all past-paper subjects fall in the first half.
 const C = (id, title, group, tier, ep) => ({ id, title, group, tier, ep: ep || '' });
 const O = 'Oncologie', H = 'Œsophage, estomac, obésité', U = 'Urgences', T = 'Traumatologie', B = 'Voies biliaires et hydatidose', P = 'Pancréas', M = 'Côlon et MICI';
+// The numbered volumes that hold each course, e.g. { lvbp: [2, 4] }. All of them are read on the day of the course.
+const TOMES = {};
 export const COURSES = [
   C('cholecystite', 'Cholécystite aiguë', B, 2, '2024'),
   C('angiocholite-lithiasique', 'Angiocholite lithiasique', B, 2, '2020'),
@@ -86,4 +88,6 @@ export const GROUPS = [O, B, P, U, T, M, H];
 // One muted colour for each theme, readable on ivory and on the evening brown.
 export const TONE = { [O]: '#8E7287', [B]: '#85905A', [P]: '#5F8A80', [U]: '#B0765C', [T]: '#708999', [M]: '#BC9490', [H]: '#BC9A58' };
 export const tone = id => TONE[byId[id]?.group] || '';
+for (const c of COURSES) c.tomes = TOMES[c.id] || [];
+export const tomes = id => { const l = byId[id]?.tomes || []; return l.length ? `Tome${l.length > 1 ? 's' : ''} ${l.join(' + ')}` : ''; };
 export const byId = Object.fromEntries(COURSES.map(c => [c.id, c]));

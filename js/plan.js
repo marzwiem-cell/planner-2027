@@ -20,6 +20,8 @@ export function slotsFor(s, events, d) {
   return (inRamadan(s, d) ? s.ramadan.sessions : s.sessions).map(([a, b], i) => ({ i, start: a, end: b, left: toMin(b) - toMin(a) })).filter(x => x.left > 0);
 }
 const LEARN = { 3: 180, 2: 120, 1: 60 }, DEEP = { 3: 120, 2: 60, 1: 30 };
+// Each further volume adds half an hour of first reading, up to the four hours one day can give to new courses.
+export const learnMins = (c, tier = c.tier) => Math.min(240, LEARN[tier] + 30 * Math.max(0, (c.tomes?.length || 0) - 1));
 
 /** @returns {{tasks: object[], unplaced: {course:string, mins:number, phase:string}[]}} new tasks from `from`, never touching completed, pinned or earlier ones. */
 export function buildPlan(input) {
@@ -40,7 +42,7 @@ function attempt({ courses, settings: s, events = [], tasks = [], progress = {},
   exams.forEach((exam, pi) => {
     const start = [from, s.studyStart, pi ? addDays(exams[pi - 1].date, 1) : from].sort().at(-1), end = addDays(exam.date, -1);
     if (start > end) return;
-    const second = pi > 0, kind = second ? 'deepen' : 'learn', need = second ? DEEP : LEARN;
+    const second = pi > 0, kind = second ? 'deepen' : 'learn';
     const days = [];
     for (let d = start; d <= end; d = addDays(d, 1)) {
       const slots = slotsFor(s, events, d);
@@ -59,7 +61,7 @@ function attempt({ courses, settings: s, events = [], tasks = [], progress = {},
     const mine = t => t.exam === exam.id;
     const spent = id => keep.filter(t => mine(t) && t.type === kind && t.course === id).reduce((a, t) => a + t.mins, 0);
     // A course can be set aside for one exam only. If it was never learnt, it gets its full first-learning time in the next phase.
-    const off = id => progress[id]?.skip === true || progress[id]?.skip === exam.id, needOf = c => (second && progress[c.id]?.skip && progress[c.id]?.status !== 'done' ? LEARN : need)[tierOf(c)];
+    const off = id => progress[id]?.skip === true || progress[id]?.skip === exam.id, needOf = c => !second || (progress[c.id]?.skip && progress[c.id]?.status !== 'done') ? learnMins(c, tierOf(c)) : DEEP[tierOf(c)];
     const queue = courses.filter(c => !off(c.id)).map(c => ({ c, left: !second && progress[c.id]?.status === 'done' ? 0 : Math.max(0, needOf(c) - spent(c.id)) }));
     const learnt = {}, reviews = {}, practised = {};
     for (const q of queue) {
@@ -81,7 +83,7 @@ function attempt({ courses, settings: s, events = [], tasks = [], progress = {},
     const learnDay = (d, slots, extra) => {
       const touched = [], free = x => x === extra ? Math.min(x.left, spare - used) : x.left; let used = 0, room = slots.reduce((a, x) => a + free(x), 0), heavy = false;
       for (;;) {
-        const big = q => need[tierOf(q.c)] >= major, fits = q => q.left <= room && !(big(q) && heavy), open = queue.filter(q => q.left > 0);
+        const big = q => needOf(q.c) >= major, fits = q => q.left <= room && !(big(q) && heavy), open = queue.filter(q => q.left > 0);
         // When catching up, a nearby course that fits may come a little earlier.
         const q = spare && touched.length ? open.slice(0, 8).find(fits) : open[0]; if (!q || room < 30) break;
         // A course longer than the whole day is still started, so short days never block the plan.
