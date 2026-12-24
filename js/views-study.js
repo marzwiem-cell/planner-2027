@@ -7,6 +7,7 @@ import { buildPlan, learnMins, slotAt, TYPES, restReason, inRamadan } from './pl
 import { cheer, praise } from './words.js';
 import { shelf, empty } from './motifs.js';
 import * as Tr from './train.js';
+import { isOpen, opened, studyCard } from './views-garden.js';
 import { COURSES, GROUPS, TONE, tone, byId, tomes, TOMES } from './courses.js';
 const { esc } = U;
 export const examNow = () => [...S.settings.exams].sort((a, b) => a.date < b.date ? -1 : 1).find(e => e.date >= U.today());
@@ -60,7 +61,7 @@ export function study() {
   week ??= U.weekStart(d < S.settings.studyStart && ex ? S.settings.studyStart : d);
   const tabs = [['plan', 'Plan'], ['courses', 'Courses'], ['progress', 'Progress'], ['mocks', 'Training']];
   return head('Study library', ex ? `${esc(ex.name)} is on ${U.fmt(ex.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}, ${U.diff(d, ex.date)} days from today.` : 'Your exams are behind you. The course library stays here, and you can add study sessions whenever you like.', '', 'study') +
-  `<section class="card gild lib"><div class="row sp"><p><span class="num big">${p.done.length}</span> <span class="soft">of ${COURSES.length}</span><br><span class="soft">courses ${p.main === 'deepen' ? 'deepened' : 'completed'}</span></p><button class="btn o s" ${A('task-new', d)}>${icon('plus')}Add a session</button></div>${shelf(COURSES.map(c => [c.title, TONE[c.group], p.done.includes(c) ? 2 : p.main === 'learn' && course(c.id).status === 'doing' ? 1 : 0]), `Library: ${p.done.length} of ${COURSES.length} books in colour`)}<div class="two"><p><span class="num">${wait.length}</span>to revise this week</p><p><span class="num">${hard.length}</span>flagged as difficult</p></div></section>
+  `<section class="card gild lib"><div class="row sp wrap"><p><span class="num big">${p.done.length}</span> <span class="soft">of ${COURSES.length}</span><br><span class="soft">courses ${p.main === 'deepen' ? 'deepened' : 'completed'}</span></p><button class="btn o s" ${A('task-new', d)}>${icon('plus')}Add a session</button></div>${studyCard()}${shelf(COURSES.map(c => [c.title, TONE[c.group], p.done.includes(c) ? 2 : p.main === 'learn' && course(c.id).status === 'doing' ? 1 : 0]), `Library: ${p.done.length} of ${COURSES.length} books in colour`)}<div class="two"><p><span class="num">${wait.length}</span>to revise this week</p><p><span class="num">${hard.length}</span>flagged as difficult</p></div></section>
   ${S.unplaced.length ? `<div class="note"><div><b>${S.unplaced.length} course${S.unplaced.length > 1 ? 's do' : ' does'} not fit before the exam at this pace.</b><p>Nothing has been removed. ${S.unplaced.map(u => `<a lang="fr" href="#course-${u.course}">${esc(byId[u.course]?.title)}</a> (${U.hm(u.mins)})`).join(', ')}. You can open a rest day, lengthen sessions in Settings, or lower a course's priority.</p></div><button class="btn o s" ${A('go', 'settings')}>Study settings</button></div>` : ''}
   <div class="seg" style="margin-bottom:20px" role="group" aria-label="Study views">${tabs.map(([k, l]) => `<button class="chip" aria-pressed="${tab === k}" ${A('stab', k)}>${l}</button>`).join('')}</div>` + ({ plan, courses: courseList, progress: prog, mocks }[tab])();
 }
@@ -132,15 +133,15 @@ function mark(t, done) {
 const dayDone = t => { const l = tasksOn(U.today()); return l.length > 1 && l.includes(t) && l.every(x => x.status === 'done'); };
 // One tap for a whole session, whatever it holds.
 on('ses-done', a => {
-  const [d, slot] = a.split(','), l = tasksOn(d).filter(t => t.slot === +slot && t.status !== 'done'); if (!l.length) return; const was = structuredClone(S.courses);
-  l.forEach(t => mark(t, true)); toast(S.settings.kind ? praise(dayDone(l[0]) ? 'studyday' : l.some(t => ['learn', 'deepen'].includes(t.type)) ? 'study' : 'recall') : 'Session done', () => { l.forEach(t => { t.status = 'todo'; delete t.actual; }); S.courses = was; save(); dispatchEvent(new Event('planner:draw')); });
+  const [d, slot] = a.split(','), l = tasksOn(d).filter(t => t.slot === +slot && t.status !== 'done'); if (!l.length) return; const was = structuredClone(S.courses), before = l.filter(t => t.course && !isOpen(t.course)).map(t => t.course);
+  l.forEach(t => mark(t, true)); const bloom = before.find(isOpen); toast(bloom ? `${byId[bloom].title} is in bloom in your garden.` : S.settings.kind ? praise(dayDone(l[0]) ? 'studyday' : l.some(t => ['learn', 'deepen'].includes(t.type)) ? 'study' : 'recall') : 'Session done', () => { l.forEach(t => { t.status = 'todo'; delete t.actual; }); S.courses = was; save(); dispatchEvent(new Event('planner:draw')); });
 });
 on('task', id => {
-  const t = find(id); if (!t) return; mark(t, t.status !== 'done');
+  const t = find(id); if (!t) return; const was = isOpen(t.course); mark(t, t.status !== 'done');
   if (t.status === 'done') { cheer(dayDone(t) ? 'studyday' : ['recall', 'weekly', 'final', 'oral', 'mcq'].includes(t.type) ? 'recall' : ['written', 'long', 'case', 'mock'].includes(t.type) ? 'hard' : 'study'); }
-  if (t.status === 'done' && ['learn', 'recall', 'deepen'].includes(t.type) && !S.tasks.some(x => x !== t && x.course === t.course && x.type === t.type && x.date === t.date && x.status !== 'done')) rate(t.course);
+  if (t.status === 'done' && ['learn', 'recall', 'deepen'].includes(t.type) && !S.tasks.some(x => x !== t && x.course === t.course && x.type === t.type && x.date === t.date && x.status !== 'done')) rate(t.course, !was && isOpen(t.course));
 });
-const rate = id => sheet('How well do you know it now?', `${S.settings.kind ? `<p class="kind">${praise('study')}</p>` : ''}<p class="soft" lang="fr">${esc(byId[id].title)}</p><p>1 means I need to see it again soon. 5 means I could present it tomorrow. Your answer sets how often it returns.</p><div class="en row gap8">${[1, 2, 3, 4, 5].map(n => `<button type="button" ${A('mastery', id + ',' + n + ',close')} aria-pressed="${course(id).mastery === n}">${n}</button>`).join('')}</div>`, null, { extra: `<button type="button" class="lk" ${A('close')}>Not now</button>` });
+const rate = (id, bloom) => sheet('How well do you know it now?', `${bloom ? opened(id) : S.settings.kind ? `<p class="kind">${praise('study')}</p>` : ''}<p class="soft" lang="fr">${esc(byId[id].title)}</p><p>1 means I need to see it again soon. 5 means I could present it tomorrow. Your answer sets how often it returns.</p><div class="en row gap8">${[1, 2, 3, 4, 5].map(n => `<button type="button" ${A('mastery', id + ',' + n + ',close')} aria-pressed="${course(id).mastery === n}">${n}</button>`).join('')}</div>`, null, { extra: `<button type="button" class="lk" ${A('close')}>Not now</button>` });
 on('close', () => document.getElementById('dlg').close());
 on('mastery', a => { const [id, n, c] = a.split(','); setC(id, { mastery: +n }); if (c) document.getElementById('dlg').close(); refit(); });
 // Mastery or difficulty changed: only future days are rearranged, today stays as it is.
