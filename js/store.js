@@ -1,3 +1,4 @@
+import { timesFor } from './plan.js';
 import { today, isDate } from './util.js';
 import { inPeriod } from './cycle.js';
 import { habitDefaults, fixHabits, isOff, ownOn } from './habits.js';
@@ -44,6 +45,8 @@ export function repair(raw, base = defaults()) {
   // Birthdays are announced from seven days before. Those saved with a shorter notice are changed once; a later choice is kept.
   if (!raw.bday7) { s.events.forEach(e => { if (e.cat === 'birthday' && !(+e.remind >= 7)) e.remind = '7'; }); s.bday7 = true; }
   s.tasks = s.tasks.filter(t => obj(t) && isDate(t.date));
+  { const ids = new Set(); s.tasks.forEach((t, i) => { if (ids.has(t.id)) t.id = `${t.id}-r${i}`; ids.add(t.id); }); }
+  for (const t of s.tasks) if ('at' in t && !/^([01]\d|2[0-3]):[0-5]\d$/.test(t.at)) delete t.at;
   fixVision(s.vision); fixWish(s.wish); fixGroc(s.groc); fixHabits(s.habits);
   s.fin.tx = s.fin.tx.filter(t => obj(t) && isDate(t.date) && isFinite(t.amount));
   for (const k in s.days) if (!isDate(k) || !obj(s.days[k])) delete s.days[k];
@@ -117,7 +120,9 @@ export function score(d) {
 }
 export const quranPer = d => day(d).min ? S.settings.min.quran : S.settings.quranPages;
 export const quranPages = d => { const D = day(d); return PRAYERS.reduce((a, [p]) => a + (D.quran[p] ? (D.quran[p] === true ? quranPer(d) : D.quran[p]) : 0), 0); };
-export const tasksOn = d => S.tasks.filter(t => t.date === d).sort((a, b) => (a.slot - b.slot) || (a.n || 0) - (b.n || 0));
+const inOrder = d => S.tasks.filter(t => t.date === d).sort((a, b) => (a.slot - b.slot) || (a.n || 0) - (b.n || 0));
+export const timesOn = d => timesFor(S.settings, d, inOrder(d));
+export const tasksOn = d => { const l = inOrder(d); if (!l.some(t => t.at)) return l; const h = timesOn(d), k = t => h[t.id]?.[0] || '99'; return l.sort((a, b) => (a.slot - b.slot) || (k(a) < k(b) ? -1 : k(a) > k(b) ? 1 : 0)); };
 export function studyOf(d) {
   const all = tasksOn(d), done = all.filter(t => t.status === 'done').reduce((a, t) => a + (t.actual ?? t.mins), 0)
     // Focus time on a session that is still open, or that was finished on another day.

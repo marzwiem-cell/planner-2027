@@ -19,6 +19,21 @@ export function slotsFor(s, events, d) {
   if (restReason(s, events, d)) return [];
   return (inRamadan(s, d) ? s.ramadan.sessions : s.sessions).map(([a, b], i) => ({ i, start: a, end: b, left: toMin(b) - toMin(a) })).filter(x => x.left > 0);
 }
+const toTime = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+export const slotAt = (s, d, at) => Math.max(0, (inRamadan(s, d) ? s.ramadan.sessions : s.sessions).findLastIndex(x => x[0] <= at));
+/** Suggested hours for one day's tasks: each session is filled in order from its first minute, around the times chosen by hand (`at`).
+ *  What does not fit inside its session gets no time. @returns {Record<string, [string, string]>} */
+export function timesFor(s, d, tasks) {
+  const ses = inRamadan(s, d) ? s.ramadan.sessions : s.sessions, out = {}, taken = [];
+  const set = (t, a) => { taken.push([a, a + t.mins]); out[t.id] = [toTime(a), toTime(Math.min(a + t.mins, 1439))]; };
+  for (const t of tasks) if (t.at) set(t, toMin(t.at));
+  for (const t of tasks) {
+    if (t.at || !ses[t.slot]) continue;
+    let a = toMin(ses[t.slot][0]), hit; while ((hit = taken.find(x => a < x[1] && a + t.mins > x[0]))) a = hit[1];
+    if (a + t.mins <= toMin(ses[t.slot][1])) set(t, a);
+  }
+  return out;
+}
 const LEARN = { 3: 180, 2: 120, 1: 60 }, DEEP = { 3: 120, 2: 60, 1: 30 };
 // Each further volume adds half an hour of first reading, up to the four hours one day can give to new courses.
 export const learnMins = (c, tier = c.tier, perTome = 30) => Math.min(240, LEARN[tier] + perTome * Math.max(0, (c.tomes?.length || 0) - 1));
@@ -40,6 +55,8 @@ function attempt({ courses, settings: s, events = [], tasks = [], progress = {},
   const keep = tasks.filter(t => t.status === 'done' || t.pinned || t.date < from);
   const out = [], unplaced = [];
   let seq = 0;
+  // Kept work may come from a plan built the same day, so its names are never given twice.
+  const used = new Set(keep.map(t => t.id)), newId = ex => { let id; do id = `${from}-${ex}-${seq++}`; while (used.has(id)); return id; };
   const tierOf = c => progress[c.id]?.tier || c.tier;
   const exams = [...s.exams].sort((a, b) => a.date < b.date ? -1 : 1);
   exams.forEach((exam, pi) => {
@@ -76,7 +93,7 @@ function attempt({ courses, settings: s, events = [], tasks = [], progress = {},
     }
     const gaps = id => { const m = progress[id]?.mastery || 0; const hard = progress[id]?.flag || (m && m <= 2); return second ? (hard ? [3, 8, 12] : m >= 4 ? [21] : [7, 18]) : (hard ? [1, 4, 8, 12] : m >= 4 ? [6, 14] : [2, 7, 14]); };
     const dueDate = id => { if (!learnt[id]) return null; const r = reviews[id], g = gaps(id); return r.n >= g.length ? null : addDays(r.last && r.last > learnt[id] ? r.last : learnt[id], g[r.n]); };
-    const put = (d, slot, type, mins, course, extra) => { slot.left -= mins; out.push({ id: `${from}-${exam.id}-${seq++}`, date: d, slot: slot.i, n: seq, type, mins, course: course || '', exam: exam.id, status: 'todo', ...extra }); };
+    const put = (d, slot, type, mins, course, extra) => { slot.left -= mins; out.push({ id: newId(exam.id), date: d, slot: slot.i, n: seq, type, mins, course: course || '', exam: exam.id, status: 'todo', ...extra }); };
     const learnInto = (d, slot, cap = 999) => {
       const touched = [];
       while (slot.left >= 30 && cap >= 30) { const q = queue.find(q => q.left > 0); if (!q) break; const m = Math.min(slot.left, q.left, 120, cap); cap -= m; put(d, slot, kind, m, q.c.id); q.left -= m; touched.push(q.c.id); if (q.left <= 0) learnt[q.c.id] = d; }

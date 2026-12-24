@@ -1,9 +1,9 @@
 import * as U from './util.js';
 import { still } from './alive.js';
-import { S, save, course, tasksOn, day } from './store.js';
+import { S, save, course, tasksOn, timesOn, day } from './store.js';
 import { icon } from './icons.js';
 import { A, tick, bar, head, sheet, on, toast, field, opts, md, ask } from './ui.js';
-import { buildPlan, learnMins, TYPES, restReason, inRamadan } from './plan.js';
+import { buildPlan, learnMins, slotAt, TYPES, restReason, inRamadan } from './plan.js';
 import { cheer, praise } from './words.js';
 import { shelf, empty } from './motifs.js';
 import * as Tr from './train.js';
@@ -21,10 +21,12 @@ const typeLabel = t => {
 };
 const kind = t => ['learn', 'deepen'].includes(t.type) ? 'new' : ['recall', 'weekly', 'final'].includes(t.type) ? 'rev' : 'wri';
 const tomeTag = id => tomes(id) ? `<span class="tome" lang="fr">${tomes(id)}</span>` : '';
-export const taskRow = (t, date) => `<div class="task ${t.status === 'done' ? 'done' : ''} ${tone(t.course) ? 'th' : ''}" ${tone(t.course) ? `style="--tc:${tone(t.course)}"` : ''}>${tick(t.status === 'done', 'task', t.id, title(t) + ' done')}<div>${t.course ? `<a class="t" lang="fr" href="#course-${t.course}">${esc(title(t))}</a>` : `<button class="t" ${A('task-info', t.id)}>${esc(title(t))}</button>`}<span class="m">${t.course || t.title ? `<span class="ty ${kind(t)}">${esc(typeLabel(t))}</span>` : ''}${tomeTag(t.course)}${date ? U.short(t.date) + ', ' : ''}${U.hm(t.actual ?? t.mins)}${t.list?.length ? `, ${t.list.length} courses` : ''}${t.type === 'mock' ? `, part ${t.part || 1}` : ''}</span></div><button class="ib" ${A('task-menu', t.id)} aria-label="Options for ${esc(title(t))}">${icon('more')}</button></div>`;
+// The suggested hours stand above the title. Work that no longer fits its session has none until one is chosen.
+const hours = (t, o = {}) => { const h = timesOn(t.date)[t.id]; return h ? `<span class="hrs">${h[0]} to ${h[1]}</span>` : t.status === 'done' || o.quiet ? '' : '<span class="hrs">No set time</span>'; };
+export const taskRow = (t, date) => `<div class="task ${t.status === 'done' ? 'done' : ''} ${tone(t.course) ? 'th' : ''}" ${tone(t.course) ? `style="--tc:${tone(t.course)}"` : ''}>${tick(t.status === 'done', 'task', t.id, title(t) + ' done')}<div>${date ? '' : hours(t)}${t.course ? `<a class="t" lang="fr" href="#course-${t.course}">${esc(title(t))}</a>` : `<button class="t" ${A('task-info', t.id)}>${esc(title(t))}</button>`}<span class="m">${t.course || t.title ? `<span class="ty ${kind(t)}">${esc(typeLabel(t))}</span>` : ''}${tomeTag(t.course)}${date ? U.short(t.date) + ', ' : ''}${U.hm(t.actual ?? t.mins)}${t.list?.length ? `, ${t.list.length} courses` : ''}${t.type === 'mock' ? `, part ${t.part || 1}` : ''}</span></div><button class="ib" ${A('task-menu', t.id)} aria-label="Options for ${esc(title(t))}">${icon('more')}</button></div>`;
 
 // A coming session, to be read and not ticked.
-export const previewRow = t => `<div class="task pre ${tone(t.course) ? 'th' : ''}" ${tone(t.course) ? `style="--tc:${tone(t.course)}"` : ''}><div>${t.course ? `<a class="t" lang="fr" href="#course-${t.course}">${esc(title(t))}</a>` : `<button class="t" ${A('task-info', t.id)}>${esc(title(t))}</button>`}<span class="m">${t.course || t.title ? `<span class="ty ${kind(t)}">${esc(typeLabel(t))}</span>` : ''}${tomeTag(t.course)}${U.hm(t.mins)}</span></div></div>`;
+export const previewRow = t => `<div class="task pre ${tone(t.course) ? 'th' : ''}" ${tone(t.course) ? `style="--tc:${tone(t.course)}"` : ''}><div>${hours(t)}${t.course ? `<a class="t" lang="fr" href="#course-${t.course}">${esc(title(t))}</a>` : `<button class="t" ${A('task-info', t.id)}>${esc(title(t))}</button>`}<span class="m">${t.course || t.title ? `<span class="ty ${kind(t)}">${esc(typeLabel(t))}</span>` : ''}${tomeTag(t.course)}${U.hm(t.mins)}</span></div></div>`;
 
 export function replan(from, tasks = S.tasks) {
   const r = buildPlan({ courses: COURSES, settings: S.settings, events: S.events, tasks, progress: S.courses, from });
@@ -111,7 +113,7 @@ export function coursePage(id) {
   ${field('Priority in the plan', `<select id="ct" data-i="ctier" data-p="${id}">${opts([[1, '1, focused (1 h)'], [2, '2, standard (2 h)'], [3, '3, major (3 h)']], x.tier || c.tier)}</select>`)}${c.tomes.length > 1 ? `<p class="soft sm">${c.tomes.length} volumes to read, so the plan aims for ${U.hm(learnMins(c, x.tier || c.tier))}.</p>` : ''}
   ${x.skip ? `<p class="soft sm">Set aside for one exam. <a href="#train-behind">Bring it back</a></p>` : ''}<button class="btn o s" ${A('rev-new', id)}>Schedule a revision</button></section>
   <section class="card"><div class="ch"><h2>My notes</h2></div><textarea id="cn" data-i="cnotes" data-p="${id}" style="min-height:140px" aria-label="My notes on this course">${esc(x.notes)}</textarea></section>
-  <section class="card"><div class="ch"><h2>In my plan</h2></div>${sess.slice(0, 14).map(t => `<div class="task" style="grid-template-columns:auto 1fr">${tick(t.status === 'done', 'task', t.id, 'Done')}<span><span class="t">${typeLabel(t)}</span><span class="m">${U.short(t.date)}, ${U.hm(t.mins)}</span></span></div>`).join('') || '<p class="soft">Not scheduled yet.</p>'}</section></aside></div>`;
+  <section class="card"><div class="ch"><h2>In my plan</h2></div>${sess.slice(0, 14).map(t => `<div class="task" style="grid-template-columns:auto 1fr">${tick(t.status === 'done', 'task', t.id, 'Done')}<span><span class="t">${typeLabel(t)}</span><span class="m">${U.short(t.date)}, ${timesOn(t.date)[t.id]?.join(' to ') || U.hm(t.mins)}</span></span></div>`).join('') || '<p class="soft">Not scheduled yet.</p>'}</section></aside></div>`;
 }
 const setC = (id, o) => { S.courses[id] = { ...course(id), ...o }; save(); };
 const find = id => S.tasks.find(t => t.id === id);
@@ -150,10 +152,11 @@ on('rev-new', id => sheet('Schedule a revision', dateField(U.addDays(U.today(), 
 const add = t => { S.tasks.push({ id: 'u' + U.uid(), slot: 0, n: 999, status: 'todo', pinned: true, exam: examNow()?.id || '', course: '', ...t }); save(); };
 on('task-new', d => sheet('Add a study session', field('What', `<select name="course"><option value="">Something else</option>${opts(COURSES.map(c => [c.id, c.title]), '')}</select>`) + field('Title, if something else', '<input name="title" maxlength="100">') + field('Type', `<select name="type">${opts(Object.entries(TYPES).filter(([k]) => !['learn', 'deepen', 'final', 'mock', 'weekly'].includes(k)), 'custom')}</select>`) + dateField(d || U.today()) + field('Session', `<select name="slot">${opts([[0, 'First'], [1, 'Second'], [2, 'Third']], 0)}</select>`) + field('Minutes', '<input type="number" name="mins" min="10" max="360" value="60" required>'), f => { if (!f.course && !f.title.trim()) return 'Choose a course or type a title.'; if (!U.isDate(f.date)) return 'Choose a date.'; add({ ...f, slot: +f.slot, mins: +f.mins, title: f.title.trim() }); }));
 on('task-info', id => { const t = find(id); if (!t) return; sheet(esc(title(t)), t.list?.length ? `<p class="soft">Courses to go through:</p><div>${t.list.map(c => `<a class="crs" lang="fr" href="#course-${c}">${esc(byId[c]?.title)}</a>`).join('')}</div>${t.type === 'final' ? '<a class="btn" href="#train-sums">Open the one-page summaries</a>' : ''}` : t.type === 'mock' ? '<p>Parts one and two together make a three-hour paper followed by one hour of correction. Write by hand, without notes.</p><a class="btn" href="#train-mocks">Choose a paper</a>' : `<p>${U.hm(t.mins)}</p>`); });
-on('task-menu', id => { const t = find(id); if (!t) return; const over = d => U.sum(tasksOn(d).filter(x => x.id !== id).map(x => x.mins)) + t.mins;
-  sheet(esc(title(t)), dateField(t.date) + field('Minutes planned', `<input type="number" name="mins" min="10" max="360" value="${t.mins}">`) + field('Minutes really studied, once done', `<input type="number" name="actual" min="0" max="600" value="${t.actual ?? ''}" placeholder="Same as planned">`), f => {
+on('task-menu', id => { const t = find(id); if (!t) return; const was = timesOn(t.date)[id]?.[0] || '', over = d => U.sum(tasksOn(d).filter(x => x.id !== id).map(x => x.mins)) + t.mins;
+  sheet(esc(title(t)), dateField(t.date) + field('Starts at', `<input type="time" name="at" value="${was}">`) + '<p class="soft sm">Only a suggestion. Choose the hour you prefer, or empty it to return to the suggested one.</p>' + field('Minutes planned', `<input type="number" name="mins" min="10" max="360" value="${t.mins}">`) + field('Minutes really studied, once done', `<input type="number" name="actual" min="0" max="600" value="${t.actual ?? ''}" placeholder="Same as planned">`), f => {
     if (!U.isDate(f.date)) return 'Choose a date.';
-    if (f.date !== t.date) { t.pinned = true; t.date = f.date; const n = over(f.date); toast(n > 400 ? `Moved. ${U.short(f.date)} now holds ${U.hm(n)}.` : 'Moved to ' + U.short(f.date)); }
+    if (f.date !== t.date) { t.pinned = true; t.date = f.date; if (f.at === was) delete t.at; const n = over(f.date); toast(n > 400 ? `Moved. ${U.short(f.date)} now holds ${U.hm(n)}.` : 'Moved to ' + U.short(f.date)); }
+    if (!f.at) delete t.at; else if (f.at !== was) { t.at = f.at; t.slot = slotAt(S.settings, t.date, f.at); t.pinned = true; }
     t.mins = U.clamp(+f.mins || t.mins, 5, 600); if (f.actual !== '') { t.actual = +f.actual; t.status = 'done'; } save();
   }, { extra: `<button type="button" class="btn o" ${A('focus-on', id)}>Focus on this</button>${t.pinned ? `<button type="button" class="btn q" ${A('task-del', id)}>Remove</button>` : `<button type="button" class="btn o" ${A('task-later', id)}>Find me another day</button>`}` }); });
 on('task-del', id => { const b = S.tasks; S.tasks = S.tasks.filter(t => t.id !== id); save(); document.getElementById('dlg').close(); toast('Session removed', () => { S.tasks = b; save(); dispatchEvent(new Event('planner:draw')); }); });
