@@ -1,5 +1,6 @@
 // Where the sun and the moon are, worked out here from the date and the chosen city. Nothing is asked of any service, and no location is read.
 import { S } from './store.js';
+import { skyIn } from './themes.js';
 export const CITIES = { tunis: ['Tunis', 36.81, 10.18], bizerte: ['Bizerte', 37.27, 9.87], nabeul: ['Nabeul', 36.45, 10.73], sousse: ['Sousse', 35.83, 10.64], monastir: ['Monastir', 35.78, 10.83], mahdia: ['Mahdia', 35.5, 11.06], kairouan: ['Kairouan', 35.68, 10.1], kef: ['Le Kef', 36.18, 8.71], kasserine: ['Kasserine', 35.17, 8.83], sfax: ['Sfax', 34.74, 10.76], gafsa: ['Gafsa', 34.42, 8.78], tozeur: ['Tozeur', 33.92, 8.13], gabes: ['Gabès', 33.88, 10.1], djerba: ['Djerba', 33.81, 10.85], medenine: ['Médenine', 33.35, 10.5], tataouine: ['Tataouine', 32.93, 10.45] };
 const RAD = Math.PI / 180, DAY = 864e5, sin = a => Math.sin(a * RAD), cos = a => Math.cos(a * RAD);
 const place = () => CITIES[S.settings.city] || CITIES.tunis;
@@ -42,7 +43,7 @@ let was = '';
 // Sets the colours of the sky and the place of the sun or moon. Called every minute; the style sheet makes each step a slow fade.
 export function paintSky(eve, ms = Date.now()) {
   const { alt, rising } = sunNow(ms), r = document.documentElement.style, { rise, set } = sunTimes(ms), up = !eve;
-  const [a, b] = eve ? along(NIGHT, Math.min(alt, -4)) : along(rising ? AM : PM, Math.max(alt, -4));
+  const [a, b] = skyIn(eve ? along(NIGHT, Math.min(alt, -4)) : along(rising ? AM : PM, Math.max(alt, -4)), eve);
   // Day: from the left at sunrise to the right at sunset. Night: the same path, from one sunset to the next sunrise.
   const len = up ? set - rise : DAY - (set - rise), from = up ? rise : ms > set ? set : set - DAY, q = Math.max(0, Math.min(1, (ms - from) / len)), arc = Math.sin(Math.PI * q);
   const key = [a, b, q.toFixed(3), eve].join(); if (key === was) return; was = key;

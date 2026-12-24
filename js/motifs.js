@@ -14,6 +14,7 @@ const M = {
   cinema: '<path d="M10 30h50v36H10zM10 30 7 19l50-10 3 11zM19 17l6 10M33 14l6 10M46 11l6 10"/><path class="f" d="M28 40l16 8-16 8z"/><path d="M28 40l16 8-16 8z"/><path class="g" d="M66 66c2-16 6-28 18-38M70 50c-6-1-9-5-9-10 6 0 9 4 9 10zM76 39c7 0 10-3 11-8-6-1-10 2-11 8z"/>',
   wishlist: '<path d="M20 30h40l4 38H16zM30 36V24a10 10 0 0 1 20 0v12"/><path class="f" d="M40 60c-7-5-10-8-10-12a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 12z"/><path d="M40 60c-7-5-10-8-10-12a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 12z"/><path class="g" d="M60 30c2-10 8-17 20-20M66 20c-5-1-8-4-8-9 6 0 9 4 8 9zM74 13c4 3 9 2 12-2-5-3-9-2-12 2z"/>',
   groceries: '<path d="M12 38h64l-7 30H19zM26 38l12-20M62 38 50 18M32 46v14M44 46v14M56 46v14"/><path class="f" d="M20 38c0-9 5-14 12-14s12 5 12 14z"/><path class="g" d="M54 38c0-12 4-20 14-27M58 26c-5 0-8-3-9-8 6 0 9 3 9 8zM64 17c6 1 10-1 12-6-6-2-10 0-12 6z"/>',
+  modes: '<path d="M46 12a29 29 0 1 0 0 58c5 0 7-3 7-6 0-5-4-6-4-10 0-3 3-5 6-5h9a11 11 0 0 0 11-11C75 23 62 12 46 12z"/><circle class="f" cx="31" cy="40" r="5"/><circle cx="31" cy="40" r="5"/><circle cx="40" cy="26" r="5"/><circle class="f" cx="57" cy="27" r="5"/><circle cx="57" cy="27" r="5"/><path class="g" d="M66 72c0-10 5-18 16-22M70 60c-5-1-8-4-8-8 5 0 8 3 8 8z"/>',
   settings: '<path d="M14 24h64M14 40h64M14 56h64"/><circle cx="58" cy="24" r="5" class="f"/><circle cx="58" cy="24" r="5"/><circle cx="30" cy="40" r="5"/><circle cx="46" cy="56" r="5"/>',
 };
 // Every line gets the same length on paper, so the drawing can trace itself when a page opens.

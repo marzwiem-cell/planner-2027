@@ -21,6 +21,7 @@ import { homeLibrary } from './lib-views.js';
 import { homeCinema } from './cine-views.js';
 import { homeVision } from './vision.js';
 import { homeHabits } from './views-habits.js';
+import { modesNote } from './views-modes.js';
 const { esc } = U;
 export const eventsOn = d => S.events.filter(e => U.occursOn(e, d)).sort((a, b) => (a.time || '') < (b.time || '') ? -1 : 1);
 export const allEvents = () => [...S.events, ...S.settings.exams.map(x => ({ id: 'x-' + x.id, title: x.name + ' examination', date: x.date, cat: 'exam', fixed: true, major: true }))];
@@ -81,7 +82,7 @@ export function home() {
   return `<section class="hero"><i class="sky" aria-hidden="true"><i class="orb"></i></i><p class="date">${U.fmt(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p><h1>${greet}${s.name ? ',<br>' + esc(s.name) : ''}</h1><i class="bouquet" aria-hidden="true"></i>
   <div class="hb ${D.min ? 'min' : ''}"><button class="pct" ${A('score', d)} aria-label="Today ${sc.pct}%. See how it is calculated"><span class="num">${sc.pct}%</span><small>of today</small></button>${minToggle(d)}${stem(sc.pct)}<p>${line}</p></div></section>
   ${!s.welcomed ? `<div class="note"><p><b>Welcome.</b> Import your starter file to add your name and important dates, or begin with an empty planner.</p><span class="row wrap"><button class="btn s" ${A('import')}>Import a file</button><button class="btn o s" ${A('welcome')}>Set up by hand</button></span></div>` : ''}
-  <div class="over">${over}</div>
+  ${modesNote()}<div class="over">${over}</div>
   ${s.kind || homeWord(d) ? `<div class="word"><p>${esc(homeWord(d) || wordOf(d, !!rest))}</p>${homeLink(d)}</div>` : ''}
   <div class="snd-row">${soundChip()}</div>
   ${rem.map(([e, o]) => `<div class="note"><p>${icon('bell')} <b>${esc(e.title)}</b> is ${inDays(U.diff(d, o)).toLowerCase()}, ${U.short(o)}.</p></div>`).join('')}

@@ -25,7 +25,8 @@ import * as Qu from './views-quarter.js';
 import * as Vi from './vision.js';
 import * as Wi from './wish.js';
 import * as Gr from './groceries.js';
-const VIEWS = { home: ['Home', 'home', H.home], study: ['Study', 'study', St.study], calendar: ['Calendar', 'calendar', C.calendar], habits: ['Habits', 'habits', K.habits], spiritual: ['Spiritual', 'spiritual', K.spiritual], care: ['Health and beauty', 'health', K.care], cycle: ['My cycle', 'cycle', Cy.cycle], finances: ['Finances', 'finance', F.finance], review: ['Weekly review', 'review', R.review], library: ['Library', 'library', Lib.page], cinema: ['Cinematic Corner', 'cinema', Cine.page], vision: ['Vision Board', 'vision', () => Vi.visionPage('')], wishlist: ['Wishlist', 'wishlist', Wi.wishlist], groceries: ['Groceries', 'groceries', Gr.groceries], settings: ['Settings', 'settings', Se.settings] };
+import * as Mo from './views-modes.js';
+const VIEWS = { home: ['Home', 'home', H.home], study: ['Study', 'study', St.study], calendar: ['Calendar', 'calendar', C.calendar], habits: ['Habits', 'habits', K.habits], spiritual: ['Spiritual', 'spiritual', K.spiritual], care: ['Health and beauty', 'health', K.care], cycle: ['My cycle', 'cycle', Cy.cycle], finances: ['Finances', 'finance', F.finance], review: ['Weekly review', 'review', R.review], library: ['Library', 'library', Lib.page], cinema: ['Cinematic Corner', 'cinema', Cine.page], vision: ['Vision Board', 'vision', () => Vi.visionPage('')], wishlist: ['Wishlist', 'wishlist', Wi.wishlist], groceries: ['Groceries', 'groceries', Gr.groceries], modes: ['Modes', 'modes', Mo.modes], settings: ['Settings', 'settings', Se.settings] };
 // Reading pages that belong to the Spiritual view.
 const READ = { mesbaha: ['Mesbaha', Q.mesbahaPage], quran: ['Quran', Q.quranPage], 'adhkar-sabah': ['Adhkar Sabah', () => Q.adhkarPage('sabah')], 'adhkar-masaa': ['Adhkar Masaa', () => Q.adhkarPage('masaa')] };
 const INPUTS = { ...H.inputs, ...St.inputs, ...K.inputs, ...F.inputs, ...R.inputs, ...Q.inputs, ...Cy.inputs, ...Se.inputs, ...Lib.inputs, ...Cine.inputs, ...Tr.inputs, ...Qu.inputs, ...Vi.inputs, ...Wi.inputs, ...Gr.inputs };
@@ -38,7 +39,7 @@ function draw() {
   const [v, id] = route(), lib = v === 'library'; if (lib && Lib.holds(id)) return;   // an open book is never redrawn
   const key = v + (id || ''), same = key === last, y = scrollY, f = document.activeElement, fid = same && f?.id, selr = fid && f.selectionStart !== undefined ? (() => { try { return [f.selectionStart, f.selectionEnd]; } catch { return null; } })() : null;
   const fa = same && f?.dataset?.a ? [f.dataset.a, f.dataset.p] : null;
-  applyLight(S.settings.evening, season(U.today()));
+  applyLight(S.settings.evening, season(U.today()), S.settings.theme);
   const tr = !lib && id?.startsWith('train-') ? id.slice(6) : ''; if (tr !== 'cards') Tr.leaveCards();
   document.body.classList.toggle('full', id === 'focus' || !!id?.startsWith('read-') || lib && Lib.isReader(id) || !!Tr.full(tr));
   if (!same) { K.resetDay(); Q.leaveAdhkar(); }
@@ -76,14 +77,14 @@ document.addEventListener('input', e => { if (LIVE.includes(e.target.dataset?.i)
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input.bare')) e.target.blur(); });
 $('dlg').addEventListener('close', () => setTimeout(draw));
 on('go', h => { location.hash = h; }); 
-on('more', () => { const d = $('dlg'); d.innerHTML = `<h2>More</h2><div class="sym" style="--n:3;margin-top:16px">${['habits', 'care', 'cycle', 'finances', 'review', ...(Lib.shows('more') ? ['library'] : []), ...(Cine.isOn() ? ['cinema'] : []), 'vision', 'wishlist', 'groceries', 'settings'].map(k => `<a class="sy" style="color:inherit;text-decoration:none" href="#${k}">${icon(VIEWS[k][1])}${VIEWS[k][0]}</a>`).join('')}</div><div style="margin-top:14px">${soundChip()}</div><h3 style="margin:14px 0 9px">Evening colours</h3><div class="chips">${[['auto', 'After sunset'], ['on', 'Always'], ['off', 'Never']].map(([k, l]) => `<button class="chip" aria-pressed="${S.settings.evening === k}" ${A('eve-set', k)}>${l}</button>`).join('')}</div>`; d.onclick = e => { if (e.target === d) d.close(); }; d.showModal(); return false; });
+on('more', () => { const d = $('dlg'); d.innerHTML = `<h2>More</h2><div class="sym" style="--n:3;margin-top:16px">${['habits', 'care', 'cycle', 'finances', 'review', ...(Lib.shows('more') ? ['library'] : []), ...(Cine.isOn() ? ['cinema'] : []), 'vision', 'wishlist', 'groceries', 'modes', 'settings'].map(k => `<a class="sy" style="color:inherit;text-decoration:none" href="#${k}">${icon(VIEWS[k][1])}${VIEWS[k][0]}</a>`).join('')}</div><div style="margin-top:14px">${soundChip()}</div><h3 style="margin:14px 0 9px">Evening colours</h3><div class="chips">${[['auto', 'After sunset'], ['on', 'Always'], ['off', 'Never']].map(([k, l]) => `<button class="chip" aria-pressed="${S.settings.evening === k}" ${A('eve-set', k)}>${l}</button>`).join('')}</div>`; d.onclick = e => { if (e.target === d) d.close(); }; d.showModal(); return false; });
 addEventListener('hashchange', draw); addEventListener('planner:draw', draw); onOtherTab(draw);
 const nowKey = () => U.today() + U.nowTime().slice(0, 2) + lightNow() + sunDown();
 let seen = nowKey();
 // The sky moves on every minute without touching the page; the page is drawn again when the hour or the light changes.
 const fresh = () => { const n = nowKey(), dusk = n !== seen && isEvening(S.settings.evening) !== document.documentElement.hasAttribute('data-eve') && !Al.still() && document.visibilityState === 'visible';
   if (dusk && document.startViewTransition) { document.startViewTransition(() => turn(n)); return; } turn(n); };
-const turn = n => { applyLight(S.settings.evening, season(U.today())); if (n !== seen && !$('dlg').open && !document.activeElement?.matches('input,textarea,select')) { seen = n; draw(); } };
+const turn = n => { applyLight(S.settings.evening, season(U.today()), S.settings.theme); if (n !== seen && !$('dlg').open && !document.activeElement?.matches('input,textarea,select')) { seen = n; draw(); } };
 document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && fresh()); setInterval(fresh, 60000);
 matchMedia('(min-width:861px)').addEventListener('change', draw);
 on('l-on', Lib.turnOn); on('cn-on', Cine.turnOn);

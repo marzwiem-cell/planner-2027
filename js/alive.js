@@ -1,5 +1,6 @@
 // The planner's movement. Every page is complete and usable the moment it is drawn; what happens here only plays on top, so no tap ever waits.
 import { S } from './store.js';
+import { current } from './themes.js';
 const quiet = matchMedia('(prefers-reduced-motion:reduce)'), root = document.documentElement;
 const level = () => quiet.matches || S.settings.motion === 'off' ? 'off' : S.settings.motion === 'calm' ? 'calm' : 'full';
 export const still = () => level() === 'off';
@@ -29,7 +30,7 @@ function roll(e, was) {
 /* Petals: a few around something just done, a slow fall when a day is full. */
 const HUES = { winter: ['#DDB9AC', '#E9D5BF', '#C2A66B'], spring: ['#E6AFA8', '#F1CFC8', '#B9C3A5'], summer: ['#EDC58A', '#E8AF92', '#B9C3A5'], autumn: ['#C68A5E', '#D7AB68', '#A3805A'] };
 function petal(box, x, y, frames, time, delay = 0, size = 9) {
-  const p = document.createElement('i'), h = HUES[root.dataset.season] || HUES.winter; p.className = 'petal'; p.style.cssText = `left:${x}px;top:${y}px;width:${size}px;height:${size * .72}px;background:${h[Math.floor(Math.random() * h.length)]}`;
+  const p = document.createElement('i'), h = current().hues || HUES[root.dataset.season] || HUES.winter; p.className = 'petal'; p.style.cssText = `left:${x}px;top:${y}px;width:${size}px;height:${size * .72}px;background:${h[Math.floor(Math.random() * h.length)]}`;
   box.append(p); const a = p.animate(frames, { duration: time, delay, easing: 'ease-out', fill: 'both' }); a.onfinish = a.oncancel = () => p.remove();
 }
 function burst(e) {
@@ -41,7 +42,7 @@ function fall(box, n, w, h) {
     petal(box, x, -14, [{ transform: `translate(0,0) rotate(${r}deg)`, opacity: 0 }, { opacity: .85, offset: .12 }, { transform: `translate(${s * d}px,${h * .36}px) rotate(${r + 110}deg) scaleY(.6)`, offset: .36 }, { transform: `translate(${-s * d * .5}px,${h * .7}px) rotate(${r + 200}deg)`, opacity: .8, offset: .7 }, { transform: `translate(${s * d * .6}px,${h + 26}px) rotate(${r + 330}deg) scaleY(.7)`, opacity: 0 }], 4200 + Math.random() * 2400, i * 170, 8 + Math.random() * 5); }
 }
 
-const ORDER = ['home', 'study', 'calendar', 'spiritual', 'library', 'habits', 'care', 'cycle', 'finances', 'review', 'vision', 'wishlist', 'groceries', 'settings'];
+const ORDER = ['home', 'study', 'calendar', 'spiritual', 'library', 'habits', 'care', 'cycle', 'finances', 'review', 'vision', 'wishlist', 'groceries', 'modes', 'settings'];
 let lastV = '', lastId = '', fell = -1e9, full = null;
 // What the page looked like just before it is drawn again.
 export function before(m, same) {
