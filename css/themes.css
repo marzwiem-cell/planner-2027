@@ -41,7 +41,7 @@ html[data-theme=sidi] #air .shade{display:block;background:var(--tex) 100% 0/con
 html[data-theme=sidi]:not([data-eve]) #air .fly{width:14px;height:14px;border-radius:0;background:var(--m0) center/contain no-repeat}html[data-theme=sidi]:not([data-eve]) #air .fly:nth-of-type(3n){background:var(--m1) center/contain no-repeat}html[data-theme=sidi]:not([data-eve]) #air .fly:nth-of-type(3n+1){background:var(--m2) center/contain no-repeat}
 @media(max-width:860px){html[data-theme=sidi] .hero .bouquet{top:45px;right:16px;width:112px}}@media(max-width:359px){html[data-theme=sidi] .hero .bouquet{right:28px;width:84px}}@media(min-width:861px){html[data-theme=sidi] .hero .bouquet{right:-4px}}
 html[data-theme=sidi] .snd-row .snd{background:var(--card);border-radius:99px;padding:4px 16px}
-.mhalf[data-theme=sidi]{background:var(--terrace) calc(50% - 532px) calc(100% + 10px)/1200px 100px no-repeat var(--hero)}
+.mhalf[data-theme=sidi]{background:var(--terrace) 100% calc(100% + 10px)/1200px 100px no-repeat var(--hero)}.mhalf[data-theme=sidi] .mart{left:calc(100% - 136px)}
 
 /* Choosing a mode */
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:16px}
