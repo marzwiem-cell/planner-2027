@@ -5,12 +5,12 @@ import { A, head, on, toast } from './ui.js';
 import { icon } from './icons.js';
 import { still } from './alive.js';
 import { bouquet } from './scene.js';
-import { MODES, modeOf, trim } from './themes.js';
+import { MODES, modeOf, trim, village } from './themes.js';
 import { season } from './motifs.js';
 const nameOf = id => MODES.find(m => m.id === id).name;
 export const modeName = () => S.settings.theme === 'daily' ? `A different one each day, today ${nameOf(modeOf('daily'))}` : nameOf(modeOf(S.settings.theme));
 const q = s => s.replace(/"/g, '&quot;');
-const half = (id, eve) => `<span class="mhalf" data-theme="${id}" ${eve ? 'data-eve' : ''} style="--trim:${q(trim(id, eve))}"><i class="mart" style="background-image:${q(bouquet(season(U.today()), eve, id))}"></i><span class="mdots"><i style="background:var(--green)"></i><i style="background:var(--prog)"></i><i style="background:var(--gold)"></i><i style="background:var(--card)"></i></span></span>`;
+const half = (id, eve) => `<span class="mhalf" data-theme="${id}" ${eve ? 'data-eve' : ''} style="--trim:${q(trim(id, eve))}${id === 'sidi' ? ';--village:' + q(village(eve)) : ''}"><i class="mart" style="background-image:${q(bouquet(season(U.today()), eve, id))}"></i><span class="mdots"><i style="background:var(--green)"></i><i style="background:var(--prog)"></i><i style="background:var(--gold)"></i><i style="background:var(--card)"></i></span></span>`;
 export function modes() {
   if (!S.settings.modesSeen) { S.settings.modesSeen = true; save(); }
   const c = S.settings.theme, sel = c === 'daily' ? c : modeOf(c);
