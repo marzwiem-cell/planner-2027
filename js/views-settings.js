@@ -39,8 +39,10 @@ export const inputs = {
 };
 on('exam-new', () => sheet('Add an exam', field('Name', '<input name="name" required maxlength="60">') + field('Date', '<input type="date" name="date" required>'), f => { if (!f.name.trim() || !U.isDate(f.date)) return 'Give a name and a date.'; S.settings.exams.push({ id: U.uid(), name: f.name.trim(), date: f.date }); save(); }));
 on('exam-del', i => { const [x] = S.settings.exams.splice(i, 1); save(); toast('Exam removed', () => { S.settings.exams.splice(i, 0, x); save(); dispatchEvent(new Event('planner:draw')); }); });
-on('block', () => sheet('Add a day off', field('Date', `<input type="date" name="d" required value="${U.today()}">`), f => { if (!U.isDate(f.d)) return 'Choose a date.'; if (!S.settings.blocked.includes(f.d)) S.settings.blocked.push(f.d); S.settings.blocked.sort(); replan(planFrom()); toast('Day off added and study rearranged'); }));
-on('unblock', d => { S.settings.blocked = S.settings.blocked.filter(x => x !== d); replan(planFrom()); toast('Day off removed and study rearranged'); });
+// The days before a day off keep their sessions.
+const fromDay = d => d > planFrom() ? d : planFrom();
+on('block', () => sheet('Add a day off', field('Date', `<input type="date" name="d" required value="${U.today()}">`), f => { if (!U.isDate(f.d)) return 'Choose a date.'; if (!S.settings.blocked.includes(f.d)) S.settings.blocked.push(f.d); S.settings.blocked.sort(); replan(fromDay(f.d)); toast('Day off added. Study is rearranged from that day on.'); }));
+on('unblock', d => { S.settings.blocked = S.settings.blocked.filter(x => x !== d); replan(fromDay(d)); toast('Day off removed. Study is rearranged from that day on.'); });
 on('rebuild', () => { redistribute(); });
 const backupText = async () => { const b = await Vision.forBackup(); return [JSON.stringify({ app: 'planner2027', ...S, ...forBackup(), ...Cine.forBackup(), ...b.part }), b.lost ? `, but ${b.lost === 1 ? 'one picture' : b.lost + ' pictures'} could not be read` : '']; };
 on('backup', async () => { S.lastBackup = U.today(); save(); const [txt, but] = await backupText(); download(`planner-backup-${U.today()}.json`, txt, 'application/json'); toast('Backup saved to your downloads' + but); });

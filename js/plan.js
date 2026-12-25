@@ -44,14 +44,15 @@ export function buildPlan(input) {
   // First choice: every course finished on the day it starts, one major course a day at most. If days are missing, courses may be split and packed closer.
   // After missed days, one or two hours of the afternoon go to courses before that rule is given up.
   // The study days written in courses.js come first, each kept whole. They are given up only when they no longer fit.
-  const byDay = attempt({ ...input, squeeze: 0, whole: true, spare: 60, grouped: true }); if (!byDay.unplaced.length) return byDay;
+  // When one day is lost, the final revision gives up its first day, so the order and the grouping stay as written.
+  for (const finalDays of [4, 3]) { const r = attempt({ ...input, squeeze: 0, whole: true, spare: 60, grouped: true, finalDays }); if (!r.unplaced.length) return r; }
   // Then the extra time for several volumes goes, before any course is split or left out.
   for (const perTome of [30, 0]) for (const spare of [0, 30, 60, 90, 120]) { const r = attempt({ ...input, squeeze: 0, whole: true, spare, perTome }); if (!r.unplaced.length) return r; }
   let best = null;
   for (let squeeze = 0; squeeze <= 3; squeeze++) { const r = attempt({ ...input, squeeze, perTome: 0 }); if (!best || r.unplaced.length < best.unplaced.length) best = r; if (!r.unplaced.length) break; }
   return best;
 }
-function attempt({ courses, settings: s, events = [], tasks = [], progress = {}, from, squeeze, whole, spare = 0, grouped, perTome = 30 }) {
+function attempt({ courses, settings: s, events = [], tasks = [], progress = {}, from, squeeze, whole, spare = 0, grouped, perTome = 30, finalDays = squeeze > 1 ? 3 : 4 }) {
   const keep = tasks.filter(t => t.status === 'done' || t.pinned || t.date < from);
   const out = [], unplaced = [];
   let seq = 0;
@@ -71,7 +72,7 @@ function attempt({ courses, settings: s, events = [], tasks = [], progress = {},
       if (slots.length) days.push({ d, slots });
     }
     if (!days.length) return;
-    const finals = new Set(days.filter(x => diff(x.d, exam.date) <= (second ? 3 : squeeze > 1 ? 3 : 4)).map(x => x.d));
+    const finals = new Set(days.filter(x => diff(x.d, exam.date) <= (second ? 3 : finalDays)).map(x => x.d));
     const mocks = new Set();
     for (const back of second ? [7, 14, 21, 28] : [7, 14, 21]) {
       const target = addDays(exam.date, -back); if (target < start) continue;
@@ -134,7 +135,7 @@ function attempt({ courses, settings: s, events = [], tasks = [], progress = {},
       let rest = [...slots];
       if (mocks.has(d)) { put(d, slots[0], 'mock', 120, '', { part: 1 }); put(d, slots[1], 'mock', 120, '', { part: 2 }); rest = slots.slice(2); }
       // The study day before the weekly rest day closes with a revision of the week.
-      const closing = dow(addDays(d, 1)) === +s.restDay && days.some(y => y.d < d) && !mocks.has(d);
+      const closing = dow(addDays(d, 1)) === +s.restDay && (days.some(y => y.d < d) || hadWeek.length > 0) && !mocks.has(d);
       const lastSlot = rest.at(-1);
       const learnSlots = second ? rest.slice(0, 1) : rest.slice(0, Math.max(1, rest.length - 1));
       const other = rest.filter(r => !learnSlots.includes(r));
