@@ -4,6 +4,7 @@ import { icon, wreath } from './icons.js';
 import { A, on, head, sheet, toast, actions } from './ui.js';
 import { byId } from './courses.js';
 import { title, courseBody } from './views-study.js';
+import { isWork, workCard, keep, hasAnswer } from './train-work.js';
 import { isEvening } from './scene.js';
 const { esc } = U;
 const redraw = () => dispatchEvent(new Event('planner:draw'));
@@ -14,7 +15,8 @@ const LEN = [120, 60, 45, 25], RUN = 50, REST = 10, RECALL = 5;
 let lock = null, ring = false, goal = '', was = '';
 const chosen = () => LEN.includes(S.settings.focusLen) ? S.settings.focusLen : 0;
 const roundsOf = t => t ? t.mins < RUN ? 0 : U.clamp(Math.round(t.mins / 60), 1, 3) : 2;
-const planOf = t => { const n = chosen(); if (n) return { len: n, rounds: 0 }; const r = roundsOf(t); return r ? { len: r * (RUN + REST), rounds: r } : { len: t.mins, rounds: 0 }; };
+// A practice session keeps its own length: it is an answer against the clock, without a break.
+const planOf = t => { if (isWork(t)) return { len: t.mins, rounds: 0 }; const n = chosen(); if (n) return { len: n, rounds: 0 }; const r = roundsOf(t); return r ? { len: r * (RUN + REST), rounds: r } : { len: t.mins, rounds: 0 }; };
 // Where the session is now: studying, the last minutes with the book closed, or resting.
 function phase(f, s = spent()) {
   if (!f.rounds) return { k: 'study', left: f.len * 60 - s, of: f.len * 60, n: 0 };
@@ -30,13 +32,13 @@ const task = id => S.tasks.find(t => t.id === id);
 const awake = async want => { try { if (want && !lock) { lock = await navigator.wakeLock?.request('screen'); lock?.addEventListener('release', () => { lock = null; }); } else if (!want && lock) { await lock.release(); lock = null; } } catch { lock = null; } };
 export const focusLink = () => { const f = F(); return f ? `<a class="btn s" href="#focus">${icon('timer')}${f.since ? 'Focus is running' : 'Focus is paused'}</a>` : nextTask() ? `<a class="btn s" href="#focus">${icon('timer')}Start a focus session</a>` : ''; };
 export function focusPage() {
-  const f = F(), t = f ? task(f.id) : task(pick) || nextTask(), name = f ? f.title : t ? title(t) : 'Free study', p = planOf(t), ph = f && phase(f), left = f ? ph.left : (p.rounds ? RUN : p.len) * 60, len = chosen();
+  const f = F(), t = f ? task(f.id) : task(pick) || nextTask(), name = f ? f.title : t ? title(t) : 'Free study', p = planOf(t), ph = f && phase(f), left = f ? ph.left : (p.rounds ? RUN : p.len) * 60, len = chosen(), work = isWork(t) ? workCard(t, !!f) : '', wr = work && hasAnswer(t);
   if (f && spent() >= f.len * 60) setTimeout(finish); was = f ? ph.k + ph.n : '';
   return `<div class="focus"><div class="row sp"><a class="ib" href="#home" aria-label="Back to Home">${icon('left')}</a><span class="row" style="gap:2px"><button class="ib" ${A('sound')} aria-label="Nature sounds">${icon('wave')}</button><button class="ib" ${A('eve')} aria-label="Change between day and evening colours">${icon('isha')}</button></span></div>
-  <div class="fbody"><p class="soft">${f ? (!f.since ? 'Paused' : { study: 'Studying', recall: 'Remembering', rest: 'Resting' }[ph.k]) + (f.rounds > 1 ? `, round ${ph.n + 1} of ${f.rounds}` : '') : 'Next in your plan'}</p><h1 lang="fr">${esc(name)}</h1>
-  <div class="ringb big">${wreath(f ? pctOf(ph) : 0, 'fw', ph?.k === 'rest' ? 'Time rested' : 'Time studied')}<span><span class="num" id="ftime" role="timer">${clock(left)}</span><small>${f ? ph.k === 'rest' ? 'of rest' : 'left' : p.rounds ? p.rounds > 1 ? `then 10 to rest, ${['twice', 'three times'][p.rounds - 2]}` : 'then 10 to rest' : 'of quiet study'}</small></span></div>
-  ${f ? `${SAY[ph.k] ? `<p class="kind fnote">${SAY[ph.k]}</p>` : f.goal ? `<p class="fnote"><span class="soft sm">Your goal</span><br>${esc(f.goal)}</p>` : ''}<div class="row wrap" style="justify-content:center">${ph.k === 'rest' ? `<button class="btn o" ${A('f-skip')}>${ph.n + 1 < f.rounds ? 'Start the next round' : 'Finish now'}</button>` : ''}${ph.k === 'rest' && f.since ? '' : `<button class="btn" ${A(f.since ? 'f-pause' : 'f-go')}>${f.since ? 'Pause' : 'Continue'}</button>`}<button class="btn o" ${A('f-end')}>Finish</button></div>${byId[t?.course] ? `<a class="lk" href="#read-${t.course}">${icon('study')}Read the course</a>` : ''}`
-    : `<div class="chips" style="justify-content:center" role="group" aria-label="Length"><button class="chip" aria-pressed="${!len}" ${A('f-len', 0)}>50 + 10</button>${LEN.map(n => `<button class="chip" aria-pressed="${len === n}" ${A('f-len', n)}>${U.hm(n)}</button>`).join('')}</div><label class="f fgoal"><span class="soft sm">One goal for this session, if you like</span><input id="fgoal" data-i="f-goal" maxlength="90" value="${esc(goal)}" placeholder="Indications and technique"></label><p class="soft sm fnote">Phone on silent and out of reach, water beside you.</p><button class="btn" ${A('f-start', t?.id || '')}>Begin</button>${tasksOn(U.today()).filter(x => x.status !== 'done').length > 1 ? `<button class="lk" ${A('f-pick')}>Choose another session</button>` : ''}`}</div><div class="fscene" aria-hidden="true"></div></div>`;
+  <div class="fbody ${work ? wr && t.type !== 'case' ? 'pwork' : 'pwork lw' : ''}"><p class="soft">${f ? (!f.since ? 'Paused' : { study: wr && t.type !== 'case' ? 'Writing' : 'Studying', recall: 'Remembering', rest: 'Resting' }[ph.k]) + (f.rounds > 1 ? `, round ${ph.n + 1} of ${f.rounds}` : '') : 'Next in your plan'}</p><h1 lang="fr">${esc(name)}</h1>
+  <div class="ringb big">${wreath(f ? pctOf(ph) : 0, 'fw', ph?.k === 'rest' ? 'Time rested' : 'Time studied')}<span><span class="num" id="ftime" role="timer">${clock(left)}</span><small>${f ? ph.k === 'rest' ? 'of rest' : 'left' : p.rounds ? p.rounds > 1 ? `then 10 to rest, ${['twice', 'three times'][p.rounds - 2]}` : 'then 10 to rest' : work ? 'against the clock' : 'of quiet study'}</small></span></div>${work}
+  ${f ? `${SAY[ph.k] ? `<p class="kind fnote">${SAY[ph.k]}</p>` : f.goal ? `<p class="fnote"><span class="soft sm">Your goal</span><br>${esc(f.goal)}</p>` : ''}<div class="row wrap" style="justify-content:center">${ph.k === 'rest' ? `<button class="btn o" ${A('f-skip')}>${ph.n + 1 < f.rounds ? 'Start the next round' : 'Finish now'}</button>` : ''}${ph.k === 'rest' && f.since ? '' : `<button class="btn" ${A(f.since ? 'f-pause' : 'f-go')}>${f.since ? 'Pause' : 'Continue'}</button>`}<button class="btn o" ${A('f-end')}>${wr && t.type !== 'case' ? 'I have finished writing' : 'Finish'}</button></div>${byId[t?.course] && !wr ? `<a class="lk" href="#read-${t.course}">${icon('study')}Read the course</a>` : ''}`
+    : `${work ? '' : `<div class="chips" style="justify-content:center" role="group" aria-label="Length"><button class="chip" aria-pressed="${!len}" ${A('f-len', 0)}>50 + 10</button>${LEN.map(n => `<button class="chip" aria-pressed="${len === n}" ${A('f-len', n)}>${U.hm(n)}</button>`).join('')}</div><label class="f fgoal"><span class="soft sm">One goal for this session, if you like</span><input id="fgoal" data-i="f-goal" maxlength="90" value="${esc(goal)}" placeholder="Indications and technique"></label>`}<p class="soft sm fnote">Phone on silent and out of reach, water beside you.</p><button class="btn" ${A('f-start', t?.id || '')}>Begin</button>${tasksOn(U.today()).filter(x => x.status !== 'done').length > 1 ? `<button class="lk" ${A('f-pick')}>Choose another session</button>` : ''}`}</div><div class="fscene" aria-hidden="true"></div></div>`;
 }
 let pick = '';
 on('f-len', n => { S.settings.focusLen = +n; save(); });
@@ -45,8 +47,8 @@ export const inputs = { 'f-goal': (_, v) => { goal = v; } };
 const pctOf = p => Math.round(100 * (1 - p.left / p.of));
 on('f-pick', () => { sheet('What are you studying?', tasksOn(U.today()).filter(x => x.status !== 'done').map(t => `<button type="button" class="btn o" lang="fr" ${A('f-this', t.id)}>${esc(title(t))}</button>`).join('') + `<button type="button" class="btn o" ${A('f-this', 'free')}>Free study</button>`); });
 on('f-this', id => { pick = id; document.getElementById('dlg').close(); });
-on('focus-on', id => { pick = id; document.getElementById('dlg').close(); location.hash = 'focus'; });
-on('f-start', id => { if (pick === 'free') id = ''; const t = task(id); S.focus = { id, title: t ? title(t) : 'Free study', ...planOf(t), goal: goal.trim(), acc: 0, since: Date.now(), date: U.today() }; pick = goal = ''; bell(true); save(); });
+on('focus-on', id => { pick = id; document.getElementById('dlg').close(); if (F() && F().id !== id) toast('Another session is still running. Finish it first.'); location.hash = 'focus'; });
+on('f-start', id => { if (pick === 'free') id = ''; const t = task(id); keep(t); S.focus = { id, title: t ? title(t) : 'Free study', ...planOf(t), goal: goal.trim(), acc: 0, since: Date.now(), date: U.today() }; pick = goal = ''; bell(true); save(); });
 on('f-pause', () => { const f = F(); if (!f) return; f.acc = spent(); f.since = 0; save(); });
 on('f-go', () => { const f = F(); if (!f) return; f.since = Date.now(); bell(true); save(); });
 on('f-end', () => finish());
@@ -64,7 +66,7 @@ function finish(early) {
   ring = false; redraw();
   if (!t || t.status === 'done') { toast(`${U.hm(m)} recorded`); return; }
   const total = day(d).focus[t.id];
-  sheet(`${U.hm(m)} recorded`, `<p lang="fr">${esc(title(t))}</p><p class="soft">${total > m ? `${U.hm(total)} in all today, of ` : 'Out of '}${U.hm(t.mins)} planned. Is this session complete?</p>`, null, { extra: `<button type="button" class="btn" ${A('f-done', t.id + ',' + total)}>Yes, mark it done</button><button type="button" class="btn o" ${A('close')}>Not yet</button>` });
+  sheet(`${U.hm(m)} recorded`, `<p lang="fr">${esc(title(t))}</p><p class="soft">${total > m ? `${U.hm(total)} in all today, of ` : 'Out of '}${U.hm(t.mins)} planned. Is this session complete?</p>`, null, { extra: `${hasAnswer(t) ? `<a class="btn" href="#train-work-${t.id}">${t.type === 'case' ? 'See the proposed answer' : 'Compare with the answer plan'}</a>` : ''}<button type="button" class="btn ${hasAnswer(t) ? 'o' : ''}" ${A('f-done', t.id + ',' + total)}>Yes, mark it done</button><button type="button" class="btn o" ${A('close')}>Not yet</button>` });
 }
 on('f-done', a => { const [id, m] = a.split(','), t = task(id); document.getElementById('dlg').close(); if (!t || t.status === 'done') return; t.actual = +m; actions.task(id); });
 setInterval(() => {

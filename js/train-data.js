@@ -29,7 +29,7 @@ export const ready = (async () => {
   ]);
   loaded = true;
   const h = location.hash, typing = document.activeElement?.matches('input,textarea,select');
-  if (!document.getElementById('dlg')?.open && !typing && (/^#(train|study|course)/.test(h) || h === '#home' || !h)) dispatchEvent(new Event('planner:draw'));
+  if (!document.getElementById('dlg')?.open && !typing && (/^#(train|study|course|focus)/.test(h) || h === '#home' || !h)) dispatchEvent(new Event('planner:draw'));
 })();
 export const allCards = () => COURSES.flatMap(c => DATA[c.id]?.cards || []);
 export const allCases = () => [...FILES, ...COURSES.flatMap(c => DATA[c.id]?.cases || [])];

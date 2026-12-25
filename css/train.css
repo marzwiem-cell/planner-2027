@@ -20,3 +20,10 @@
 /* Full patient files and the sources of an answer */
 .tfile p:not(.pk),.vig>p+p,.tcase>p+p{text-align:left;margin-top:12px;line-height:1.6;font-size:17px}button.crs{width:100%;text-align:left}.seal{margin-top:14px}
 .tsrc{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}.tsrc ul{padding-left:20px;display:grid;gap:6px;font-size:15px;color:var(--soft)}.tsrc a{color:var(--green);overflow-wrap:anywhere}
+/* The question beside the timer */
+.fbody.pwork h1{font-size:25px;line-height:1.15}.fbody.pwork .ringb.big{width:min(196px,52vw);height:min(196px,52vw);margin:0}.fbody.pwork .ringb.big .num{font-size:36px;margin-bottom:2px}.fbody.pwork .ringb.big small{font-size:13px;max-width:7em;line-height:1.2}
+.pwq{width:100%;max-width:620px;text-align:left;display:grid;gap:8px;padding:16px 18px}.pwqt{display:grid;gap:10px;font-size:18px;line-height:1.5}.pwq .lk{justify-self:start;padding-left:0;background:none}
+.pwf{border-top:1px solid var(--line)}.pwf>button{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;width:100%;text-align:left;padding:11px 0;min-height:44px;font-weight:550;line-height:1.4}.pwf .i{width:18px;height:18px;color:var(--gold2)}.pwa{padding:0 0 14px;display:grid;gap:8px;line-height:1.55}.pwa strong{color:var(--green)}
+.pwf .i{transition:transform .2s}.pwf [aria-expanded=true] .i{transform:rotate(90deg)}
+.fbody.lw .pwq{order:2}
+.fbody.pwork .ringb.big .num{line-height:1.1}

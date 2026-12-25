@@ -7,6 +7,7 @@ import { buildPlan, learnMins, slotAt, TYPES, restReason, inRamadan } from './pl
 import { cheer, praise } from './words.js';
 import { shelf, empty } from './motifs.js';
 import * as Tr from './train.js';
+import { isWork } from './train-work.js';
 import { isOpen, opened, studyCard } from './views-garden.js';
 import { COURSES, GROUPS, TONE, tone, byId, tomes, TOMES } from './courses.js';
 const { esc } = U;
@@ -24,10 +25,12 @@ const kind = t => ['learn', 'deepen'].includes(t.type) ? 'new' : ['recall', 'wee
 const tomeTag = id => tomes(id) ? `<span class="tome" lang="fr">${tomes(id)}</span>` : '';
 // The suggested hours stand above the title. Work that no longer fits its session has none until one is chosen.
 const hours = (t, o = {}) => { const h = timesOn(t.date)[t.id]; return h ? `<span class="hrs">${h[0]} to ${h[1]}</span>` : t.status === 'done' || o.quiet ? '' : '<span class="hrs">No set time</span>'; };
-export const taskRow = (t, date) => `<div class="task ${t.status === 'done' ? 'done' : ''} ${tone(t.course) ? 'th' : ''}" ${tone(t.course) ? `style="--tc:${tone(t.course)}"` : ''}>${tick(t.status === 'done', 'task', t.id, title(t) + ' done')}<div>${date ? '' : hours(t)}${t.course ? `<a class="t" lang="fr" href="#course-${t.course}">${esc(title(t))}</a>` : `<button class="t" ${A('task-info', t.id)}>${esc(title(t))}</button>`}<span class="m">${t.course || t.title ? `<span class="ty ${kind(t)}">${esc(typeLabel(t))}</span>` : ''}${tomeTag(t.course)}${date ? U.short(t.date) + ', ' : ''}${U.hm(t.actual ?? t.mins)}${t.list?.length ? `, ${t.list.length} courses` : ''}${t.type === 'mock' ? `, part ${t.part || 1}` : ''}</span></div><button class="ib" ${A('task-menu', t.id)} aria-label="Options for ${esc(title(t))}">${icon('more')}</button></div>`;
+// A practice session opens on its question and the timer, or on its answer once done. The others open the course.
+const name = t => isWork(t) ? t.status === 'done' ? `<a class="t" lang="fr" href="#train-work-${t.id}">${esc(title(t))}</a>` : `<button class="t" lang="fr" ${A('focus-on', t.id)}>${esc(title(t))}</button>` : t.course ? `<a class="t" lang="fr" href="#course-${t.course}">${esc(title(t))}</a>` : `<button class="t" ${A('task-info', t.id)}>${esc(title(t))}</button>`;
+export const taskRow = (t, date) => `<div class="task ${t.status === 'done' ? 'done' : ''} ${tone(t.course) ? 'th' : ''}" ${tone(t.course) ? `style="--tc:${tone(t.course)}"` : ''}>${tick(t.status === 'done', 'task', t.id, title(t) + ' done')}<div>${date ? '' : hours(t)}${name(t)}<span class="m">${t.course || t.title ? `<span class="ty ${kind(t)}">${esc(typeLabel(t))}</span>` : ''}${tomeTag(t.course)}${date ? U.short(t.date) + ', ' : ''}${U.hm(t.actual ?? t.mins)}${t.list?.length ? `, ${t.list.length} courses` : ''}${t.type === 'mock' ? `, part ${t.part || 1}` : ''}</span></div><button class="ib" ${A('task-menu', t.id)} aria-label="Options for ${esc(title(t))}">${icon('more')}</button></div>`;
 
 // A coming session, to be read and not ticked.
-export const previewRow = t => `<div class="task pre ${tone(t.course) ? 'th' : ''}" ${tone(t.course) ? `style="--tc:${tone(t.course)}"` : ''}><div>${hours(t)}${t.course ? `<a class="t" lang="fr" href="#course-${t.course}">${esc(title(t))}</a>` : `<button class="t" ${A('task-info', t.id)}>${esc(title(t))}</button>`}<span class="m">${t.course || t.title ? `<span class="ty ${kind(t)}">${esc(typeLabel(t))}</span>` : ''}${tomeTag(t.course)}${U.hm(t.mins)}</span></div></div>`;
+export const previewRow = t => `<div class="task pre ${tone(t.course) ? 'th' : ''}" ${tone(t.course) ? `style="--tc:${tone(t.course)}"` : ''}><div>${hours(t)}${name(t)}<span class="m">${t.course || t.title ? `<span class="ty ${kind(t)}">${esc(typeLabel(t))}</span>` : ''}${tomeTag(t.course)}${U.hm(t.mins)}</span></div></div>`;
 
 export function replan(from, tasks = S.tasks) {
   const r = buildPlan({ courses: COURSES, settings: S.settings, events: S.events, tasks, progress: S.courses, from });
@@ -99,7 +102,7 @@ function mocks() {
 const cache = {}; let ready = null;
 fetch('data/courses/index.json').then(r => r.json()).then(l => { ready = new Set(l); if (location.hash === '#study') dispatchEvent(new Event('planner:draw')); }).catch(() => {});
 export function courseBody(id) {
-  if (cache[id] === undefined) { cache[id] = null; fetch(`data/courses/${id}.md`).then(r => r.ok ? r.text() : '').then(t => { cache[id] = t.trimStart().startsWith('## ') ? md(t) : false; }).catch(() => { cache[id] = undefined; }).finally(() => { if (['#course-' + id, '#read-' + id].includes(location.hash) && cache[id] !== undefined) dispatchEvent(new Event('planner:draw')); }); }
+  if (cache[id] === undefined) { cache[id] = null; fetch(`data/courses/${id}.md`).then(r => r.ok ? r.text() : '').then(t => { cache[id] = t.trimStart().startsWith('## ') ? md(t) : false; }).catch(() => { cache[id] = undefined; }).finally(() => { if ((['#course-' + id, '#read-' + id, '#focus'].includes(location.hash) || location.hash.startsWith('#train-work-')) && cache[id] !== undefined) dispatchEvent(new Event('planner:draw')); }); }
   return cache[id];
 }
 export function coursePage(id) {
@@ -159,7 +162,7 @@ on('task-menu', id => { const t = find(id); if (!t) return; const was = timesOn(
     if (f.date !== t.date) { t.pinned = true; t.date = f.date; if (f.at === was) delete t.at; const n = over(f.date); toast(n > 400 ? `Moved. ${U.short(f.date)} now holds ${U.hm(n)}.` : 'Moved to ' + U.short(f.date)); }
     if (!f.at) delete t.at; else if (f.at !== was) { t.at = f.at; t.slot = slotAt(S.settings, t.date, f.at); t.pinned = true; }
     t.mins = U.clamp(+f.mins || t.mins, 5, 600); if (f.actual !== '') { t.actual = +f.actual; t.status = 'done'; } save();
-  }, { extra: `<button type="button" class="btn o" ${A('focus-on', id)}>Focus on this</button>${t.pinned ? `<button type="button" class="btn q" ${A('task-del', id)}>Remove</button>` : `<button type="button" class="btn o" ${A('task-later', id)}>Find me another day</button>`}` }); });
+  }, { extra: `<button type="button" class="btn o" ${A('focus-on', id)}>${isWork(t) ? 'Open the question and timer' : 'Focus on this'}</button>${t.pinned ? `<button type="button" class="btn q" ${A('task-del', id)}>Remove</button>` : `<button type="button" class="btn o" ${A('task-later', id)}>Find me another day</button>`}` }); });
 on('task-del', id => { const b = S.tasks; S.tasks = S.tasks.filter(t => t.id !== id); save(); document.getElementById('dlg').close(); toast('Session removed', () => { S.tasks = b; save(); dispatchEvent(new Event('planner:draw')); }); });
 on('task-later', id => { const t = find(id); S.tasks = S.tasks.filter(x => x !== t); const from = U.addDays(t.date > U.today() ? t.date : U.today(), 1); replan(from > S.settings.studyStart ? from : S.settings.studyStart); document.getElementById('dlg').close(); const n = S.tasks.filter(x => x.course === t.course && x.type === t.type && x.status !== 'done' && x.date >= from).map(x => x.date).sort()[0]; toast(n && t.course ? 'Moved to ' + U.short(n) : 'The following days were rearranged.'); });
 on('mock-new', () => sheet('Record a mock result', field('Name', '<input name="name" required maxlength="80" value="Mock examination">') + dateField(U.today()) + `<div class="row">${field('Mark', '<input name="score" type="number" step="0.25" min="0" required>')}${field('Out of', '<input name="outOf" type="number" min="1" value="20" required>')}</div>` + field('What to work on', '<input name="note" maxlength="200">'), f => { if (+f.score > +f.outOf) return 'The mark is higher than the maximum.'; S.mocks.push({ id: U.uid(), ...f, score: +f.score, outOf: +f.outOf }); S.mocks.sort((a, b) => a.date < b.date ? -1 : 1); save(); }));
