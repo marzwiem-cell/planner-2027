@@ -66,7 +66,7 @@ const TEX = {
     return svg(300, 300, `<path d="M306 6C250 20 190 40 60 58M300 10C262 60 250 120 240 230M240 34C222 60 214 74 206 96M176 46C168 66 160 78 146 84" fill="none" stroke="#6F7F4F" stroke-width="2.400" stroke-linecap="round"/>${P.map(([x, y]) => leaf(x + f1(r() * 14 - 7) * 1, y + f1(r() * 14 - 7) * 1, f1(r() * 360), 1.05, '#6E9A72')).join('')}${P.map(([x, y], i) => [0, 1].map(k => at(f1(x + (r() - .5) * 24), f1(y + (r() - .5) * 24), f1(r() * 120), f1(.72 + r() * .3), bract(...m[(i + k) % 3]))).join('')).join('')}${P.filter((_, i) => i % 2).map(([x, y]) => at(f1(x + r() * 24 - 12), f1(y + 12 + r() * 10), f1(r() * 72), 1.05, jasmine)).join('')}`); },
 };
 // Sidi Bou Said, softly: the mountain across the bay, white walls and domes, blue doors, bougainvillea over the terraces. Low on the left, where the greeting stands. Both ends meet, so it can repeat.
-export const village = n => {
+function town(n) {
   const w = n ? '#2F4C62' : '#FFFFFF', sh = n ? '#263F53' : '#DCE8EF', ln = n ? '#48687F' : '#BFD4E0', bl = n ? '#42779B' : '#7DB1D4', dk = n ? '#2F5D7E' : '#5B97C1', lit = n ? '#E3BC73' : '#A9CDE3', gr = n ? '#33594F' : '#A3BFA5', pk = n ? ['#A34A76', '#8A3A63'] : ['#E58DB3', '#D66C9B'], r = rng(8);
   const box = (x, y, W, s = 7) => `<path d="M${x} ${y}h${W}V122h${-W}z" fill="${w}" stroke="${ln}" stroke-width=".7"/><path d="M${x + W - s} ${y}h${s}V122h${-s}z" fill="${sh}"/><path d="M${x - 1.5} ${y}h${W + 3}v3h${-W - 3}z" fill="${w}" stroke="${ln}" stroke-width=".6"/>`;
   const dome = (x, y, q) => `<path d="M${x - q} ${y}a${q} ${q} 0 0 1 ${2 * q} 0z" fill="${w}" stroke="${ln}" stroke-width=".7"/><path d="M${x + q * .3} ${y - q * .95}a${q} ${q} 0 0 1 ${q * .7} ${q * .95}h${-q * .5}z" fill="${sh}"/><path d="M${x} ${y - q}v-5" stroke="${dk}" stroke-width="1"/>`;
@@ -75,11 +75,21 @@ export const village = n => {
   const bay = (x, y, on = 0) => `<path d="M${x} ${y}q7 -6 14 0v15q-7 5 -14 0z" fill="${on ? lit : bl}" stroke="${dk}" stroke-width=".8"/><path d="M${x + 3.5} ${y - 2}v18.500M${x + 7} ${y - 3}v20.500M${x + 10.5} ${y - 2}v18.500M${x} ${y + 5}h14M${x} ${y + 10}h14" stroke="${dk}" stroke-width=".6"/>`;
   const boug = (x, y, W, h) => Array.from({ length: Math.round(W * h / 16) }, () => { const a = r(), b2 = r() * r(); return `<circle cx="${f1(x + a * W)}" cy="${f1(y + b2 * h * (1 - Math.abs(a - .5) * .7))}" r="${f1(1.500 + r() * 1.700)}" fill="${r() < .22 ? gr : pk[r() < .5 ? 0 : 1]}"/>`; }).join('');
   const cyp = (x, y, h) => `<path d="M${x} ${y}C${x - 6} ${y - h * .3} ${x - 3} ${y - h * .8} ${x} ${y - h}C${x + 3} ${y - h * .8} ${x + 6} ${y - h * .3} ${x} ${y}Z" fill="${gr}"/>`;
-  return url(svg(440, 122, `<path d="M0 98C40 92 62 74 82 72C92 71 96 78 104 76C116 72 124 78 140 88C160 96 190 98 230 98H440V122H0z" fill="${n ? '#1F3950' : '#C9DFEB'}" opacity=".8"/><path d="M0 98H440V122H0z" fill="${n ? '#20405A' : '#BBD8E8'}"/><path d="M12 103h22M50 106h18M96 102h26" stroke="${n ? '#4B7492' : '#fff'}" stroke-width="1" opacity=".7"/>
-  ${cyp(206, 100, 40)}${cyp(388, 80, 44)}${box(268, 34, 46)}${dome(290, 34, 13)}${win(277, 47)}${win(294, 47, n)}${box(312, 50, 44)}${win(322, 62, n)}${box(352, 62, 40)}${dome(371, 62, 11)}${win(360, 74)}
+  return { back: `<path d="M0 98C40 92 62 74 82 72C92 71 96 78 104 76C116 72 124 78 140 88C160 96 190 98 230 98H440V122H0z" fill="${n ? '#1F3950' : '#C9DFEB'}" opacity=".8"/><path d="M0 98H440V122H0z" fill="${n ? '#20405A' : '#BBD8E8'}"/><path d="M12 103h22M50 106h18M96 102h26" stroke="${n ? '#4B7492' : '#fff'}" stroke-width="1" opacity=".7"/>`, houses: `${cyp(206, 100, 40)}${cyp(388, 80, 44)}${box(268, 34, 46)}${dome(290, 34, 13)}${win(277, 47)}${win(294, 47, n)}${box(312, 50, 44)}${win(322, 62, n)}${box(352, 62, 40)}${dome(371, 62, 11)}${win(360, 74)}
   ${box(214, 62, 58)}${bay(224, 74, n)}${win(248, 76)}${boug(212, 60, 30, 12)}${box(140, 88, 46)}${dome(158, 88, 9)}${box(182, 78, 42)}${win(192, 87)}${door(207, 122, 10, 19)}${boug(178, 76, 20, 14)}
   ${box(252, 82, 50)}${door(264, 122, 13, 25)}${win(284, 93)}${boug(282, 79, 24, 16)}${box(298, 76, 54)}${bay(308, 88)}${door(330, 122, 12, 23)}${boug(296, 74, 20, 10)}${box(350, 88, 48)}${door(362, 122, 11, 21)}${win(380, 98, n)}${boug(374, 85, 28, 14)}
-  ${box(28, 102, 36, 6)}${win(38, 107)}${box(62, 98, 34, 6)}${door(72, 122, 9, 16)}${box(94, 104, 48, 6)}${dome(112, 104, 8)}${door(124, 122, 8, 13)}${box(396, 100, 32, 6)}${door(406, 122, 9, 15)}${boug(134, 100, 18, 12)}`));
+  ${box(28, 102, 36, 6)}${win(38, 107)}${box(62, 98, 34, 6)}${door(72, 122, 9, 16)}${box(94, 104, 48, 6)}${dome(112, 104, 8)}${door(124, 122, 8, 13)}${box(396, 100, 32, 6)}${door(406, 122, 9, 15)}${boug(134, 100, 18, 12)}`, w, sh, ln, bl, dk, boug };
+}
+export const village = n => { const v = town(n); return url(svg(440, 122, v.back + v.houses)); };
+// The welcome card of that mode: a terrace in front, where the vase stands on its own pillar, then the bay, and the village small and pale on the far side.
+export const terrace = n => {
+  const v = town(n), wall = n ? '#3B5B73' : '#FFFFFF', front = n ? '#2A475D' : '#E9F1F5', top = n ? '#54758C' : '#FBFDFE', deep = n ? '#1D3548' : '#CBDCE6';
+  return url(svg(1200, 100, `<g transform="translate(740 0)"><path d="M0 74C60 72 96 60 118 55C130 52 136 57 146 56C160 53 172 59 192 66C220 73 250 74 280 74H460V90H0z" fill="${n ? '#1F3950' : '#CFE2EC'}"/><path d="M-740 73H460V90H-740z" fill="${n ? '#20405A' : '#C3DDEA'}"/><path d="M96 77h16M128 80h10M330 77h14M444 79h12" stroke="${n ? '#4B7492' : '#fff'}" stroke-width="1" opacity=".8"/>
+  <g transform="translate(146 33) scale(.44)" opacity="${n ? .8 : .85}">${v.houses}</g>
+  <path d="M-740 85H460V100H-740z" fill="${front}"/><path d="M-740 81H460V85.500H-740z" fill="${wall}"/><path d="M-740 81H460M-740 85.500H460" stroke="${v.ln}" stroke-width=".7"/>
+  <path d="M350 80H434V100H350z" fill="${wall}" stroke="${v.ln}" stroke-width=".7"/><path d="M424 80H434V100H424z" fill="${deep}"/>${[357, 370.500, 384, 397.500, 411].map(x => at(x + 5.500, 91, 0, .5, `<path d="M-12 -12H12V12H-12z" fill="${n ? '#24435A' : '#F7FBFD'}" stroke="${v.bl}" stroke-width="1"/><path d="M0 -11 3 -3 11 0 3 3 0 11 -3 3 -11 0 -3 -3Z" fill="${v.dk}"/><circle r="2.600" fill="#E9C06A"/>`)).join('')}
+  <path d="M352 70H432L439 77H345z" fill="${top}" stroke="${v.ln}" stroke-width=".7"/><path d="M345 77H439V81.500H345z" fill="${wall}" stroke="${v.ln}" stroke-width=".7"/><ellipse cx="396" cy="74.500" rx="27" ry="2.500" fill="${n ? '#0F1F2D' : '#8FB0C2'}" opacity=".55"/>
+  ${v.boug(436, 79, 24, 17)}</g>`));
 };
 export const trim = (id, eve) => TRIM[id] ? url(TRIM[id](eve)) : 'none';
 const texture = id => TEX[id] ? url(TEX[id]()) : 'none';
@@ -108,6 +118,6 @@ export const life = (id, night, sprays, lily, bud) => LIFE[id] ? LIFE[id](night,
 // Trim, texture and falling petals of the mode, handed to the style sheet.
 export function dress(id, eve) {
   const m = BY[id], r = document.documentElement, s = r.style; setMode(id); r.dataset.theme = id;
-  s.setProperty('--trim', trim(id, eve)); s.setProperty('--tex', texture(id)); s.setProperty('--village', id === 'sidi' ? village(eve) : 'none');
+  s.setProperty('--trim', trim(id, eve)); s.setProperty('--tex', texture(id)); s.setProperty('--village', id === 'sidi' ? village(eve) : 'none'); s.setProperty('--terrace', id === 'sidi' ? terrace(eve) : 'none');
   (m.hues || ['#DCC59A', '#DDB9AC', '#B9C3A5']).forEach((h, i) => { s.setProperty('--h' + i, h); s.setProperty('--m' + i, id === 'spice' ? mapleFly(h) : id === 'sidi' ? url(svg(40, 40, at(20, 20, 0, i === 2 ? 1.8 : 1, i === 2 ? jasmine : bract(h, '#A93369')))) : 'none'); });
 }

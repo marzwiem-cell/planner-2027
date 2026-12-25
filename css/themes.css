@@ -34,13 +34,14 @@ html:not([data-theme=ivory]) .bloom{--bl:var(--h0)}html:not([data-theme=ivory]) 
 /* Wild Burgundy: a line of satin under the print. */
 html[data-theme=wild]{--th:12px}html[data-theme=wild] .hero::before,.mhalf[data-theme=wild]::before{border-bottom:3px solid #7A2036}html[data-theme=wild] nav.tab::before{inset:-9px 0 auto;border-bottom:2px solid #7A2036}
 /* Sidi Bou Blue: the white village behind the greeting and at the foot of the page, bougainvillea from the corner, jasmine in the air. */
-html[data-theme=sidi] .hero .hb::before{content:"";position:absolute;z-index:-1;left:-21px;right:-21px;bottom:calc(100% + 1px);height:112px;background:var(--village) 50% 100%/auto 100% no-repeat;pointer-events:none}
-@media(min-width:861px){html[data-theme=sidi] .hero .hb::before{display:none}html[data-theme=sidi] .hero::after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:150px;background:var(--village) 0 100%/auto 100% repeat-x;opacity:.7;pointer-events:none}}
-html[data-theme=sidi] #air .grass{left:0;right:0;height:150px;bottom:62px;background:var(--village) 50% 100%/auto 100% repeat-x;opacity:.75;animation:none}@media(min-width:861px){html[data-theme=sidi] #air .grass{bottom:0;height:190px}}
+html[data-theme=sidi] .hero .hb::before{content:"";position:absolute;z-index:-1;left:-21px;right:-21px;bottom:calc(100% + 1px);height:100px;background:var(--terrace) 100% 100%/1200px 100px no-repeat;pointer-events:none}
+@media(min-width:861px){html[data-theme=sidi] .hero .hb::before{display:none}html[data-theme=sidi] .hero::after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:100px;background:var(--terrace) 100% 100%/1200px 100px no-repeat;pointer-events:none}}
+html[data-theme=sidi] #air .grass{left:0;right:0;height:92px;bottom:62px;background:var(--village) 50% 100%/auto 100% repeat-x;opacity:.5;animation:none}@media(min-width:861px){html[data-theme=sidi] #air .grass{bottom:0;height:190px}}
 html[data-theme=sidi] #air .shade{display:block;background:var(--tex) 100% 0/contain no-repeat;width:min(47vw,270px);right:-12px;top:-14px;opacity:.6}html[data-theme=sidi]:not([data-page=still]) .motif{display:none}html[data-theme=sidi][data-eve] #air .shade{opacity:.4}
 html[data-theme=sidi]:not([data-eve]) #air .fly{width:14px;height:14px;border-radius:0;background:var(--m0) center/contain no-repeat}html[data-theme=sidi]:not([data-eve]) #air .fly:nth-of-type(3n){background:var(--m1) center/contain no-repeat}html[data-theme=sidi]:not([data-eve]) #air .fly:nth-of-type(3n+1){background:var(--m2) center/contain no-repeat}
-@media(max-width:860px){html[data-theme=sidi] .hero .bouquet{top:62px}}
-.mhalf[data-theme=sidi]{background:var(--village) 50% 100%/auto 74% no-repeat var(--hero)}
+@media(max-width:860px){html[data-theme=sidi] .hero .bouquet{top:45px;right:16px;width:112px}}@media(max-width:359px){html[data-theme=sidi] .hero .bouquet{right:28px;width:84px}}@media(min-width:861px){html[data-theme=sidi] .hero .bouquet{right:-4px}}
+html[data-theme=sidi] .snd-row .snd{background:var(--card);border-radius:99px;padding:4px 16px}
+.mhalf[data-theme=sidi]{background:var(--terrace) calc(50% - 532px) calc(100% + 10px)/1200px 100px no-repeat var(--hero)}
 
 /* Choosing a mode */
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:16px}
