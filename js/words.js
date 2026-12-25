@@ -12,8 +12,23 @@ const DAILY = [
   'One clear idea learned well is worth a hurried chapter.', 'You chose a demanding road because you have the heart for it.', 'Breathe out. Shoulders down. You can do this.', 'Today only asks for today.',
   'Someone who loves you is already proud of you.', 'Curiosity will take you further than pressure.', 'Whatever you finish today is a gift to the you of tomorrow.', 'It is fine to start again as often as you need.',
   'Keep a little joy in the day: a flower, a walk, a call.', 'You are not behind. You are on your way.', 'Steady hands begin with a steady heart.', 'May this day be light on you.',
+  'You are closer than you were yesterday.', 'Show up for one session. The rest of the day will follow.', 'Every hour you give today comes back to you on exam day.', 'You can do this, and you are already doing it.',
+  'Courage today can be as small as opening the book.', 'Dream of the day it is done, then turn the next page.', 'Hard chapters become easy ones by being visited again.', 'You were made for work that matters.',
+  'Progress is happening, even on the days you cannot see it.', 'One day you will explain this to someone younger, and smile.', 'Go at it with calm. You have everything you need for today.', 'Each course you learn makes your hands surer.',
+  'Believe in the person who came this far.', 'A focused hour is a beautiful thing. Give yourself one.', 'You have a strong mind and a kind heart. Both will carry you.', 'Today is a new page, and it is yours.',
+  'Difficult is not the same as impossible. You know that well.', 'Your effort is quietly adding up.', 'Think of the first patient who will thank you. This is for them.', 'Take the next step. The staircase can wait.',
+  'You are stronger than a long list of courses.', 'What you repeat with patience, you will know with confidence.', 'Let hope sit beside you while you study.', 'You have already proved that you can last.',
+  'Good things are growing from these quiet mornings.', 'Trust your memory. You have been feeding it well.', 'Do a little with your whole heart, and it becomes a lot.', 'The goal is big. Today\'s part of it is just your size.',
+  'You belong in that operating room.', 'Keep going. The view from the end will be worth it.', 'Even the longest road is made of days like this one.', 'Your future self is cheering for you.',
+  'Start where you are. That is always a good place.', 'Confidence comes from doing, and you are doing.', 'Some days shine, some days simply count. Both take you there.', 'You turn effort into skill every single day.',
+  'Let your heart be light and your mind be clear.', 'You are writing a story you will love to tell.', 'Nothing you learn with care is ever lost.', 'Take pride in this season. It is shaping you.',
+  'One more day of courage, and look how many you have already.', 'You are capable of more than this day will ask.', 'Your calm is a skill. It will serve you in the exam and beyond.', 'Every expert once sat where you are sitting.',
+  'Make today a day you will thank yourself for.', 'The light you look for is also in you.', 'Keep your eyes on why you began.', 'Your dream is not too big for you.',
+  'Step by step, you are becoming someone people will trust.', 'Give today your attention, and let tomorrow be a surprise.', 'You have a gift for this. Let it work.', 'There is a success that begins with this very morning.',
+  'Be brave with the hard ones and gentle with yourself.', 'Your hard work has your name on it. So will the result.', 'Smile a little. You are doing something remarkable.', 'Today is a good day to believe in yourself.',
 ];
-const REST = ['Today is for resting. Nothing is waiting for you here.', 'A day off is well earned. Let your mind wander.', 'No plan today, and that is the plan.', 'Rest without explaining it to anyone.'];
+const REST = ['Today is for resting. Nothing is waiting for you here.', 'A day off is well earned. Let your mind wander.', 'No plan today, and that is the plan.', 'Rest without explaining it to anyone.',
+  'You have earned this pause. Enjoy every slow minute of it.', 'What you learned this week is settling while you rest.', 'Rest well. Strong days are built on quiet ones.', 'Be proud of your week, then forget about it until tomorrow.', 'Today, joy is the only thing on your list.'];
 const NEAR = ['You have prepared for this with real care. Let it come.', 'Nothing new is needed now, only what you already hold.', 'You are ready enough. Sleep, eat, and trust your work.'];
 const EXAM = 'Today you simply show what you have built. Read slowly, breathe, begin with what you know.';
 const nth = d => Math.round(Date.parse(d + 'T00:00:00Z') / 864e5);

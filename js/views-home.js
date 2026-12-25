@@ -9,7 +9,7 @@ import { TYPES, restReason, inRamadan } from './plan.js';
 import { byId } from './courses.js';
 import { focusLink } from './views-focus.js';
 import { taskRow, previewRow, missed } from './views-study.js';
-import { homeWord, homeLink, stillGoing } from './views-cycle.js';
+import { homeLink, stillGoing } from './views-cycle.js';
 import { cardsLink } from './train-cards.js';
 import { openPaper } from './train-mock.js';
 import { backupNote, libraryFiles } from './train-backup.js';
@@ -84,7 +84,7 @@ export function home() {
   <div class="hb ${D.min ? 'min' : ''}"><button class="pct" ${A('score', d)} aria-label="Today ${sc.pct}%. See how it is calculated"><span class="num">${sc.pct}%</span><small>of today</small></button>${minToggle(d)}${stem(sc.pct)}<p>${line}</p></div></section>
   ${!s.welcomed ? `<div class="note"><p><b>Welcome.</b> Import your starter file to add your name and important dates, or begin with an empty planner.</p><span class="row wrap"><button class="btn s" ${A('import')}>Import a file</button><button class="btn o s" ${A('welcome')}>Set up by hand</button></span></div>` : ''}
   ${modesNote()}<div class="over">${over}</div>
-  ${s.kind || homeWord(d) ? `<div class="word"><p>${esc(homeWord(d) || wordOf(d, !!rest))}</p>${homeLink(d)}</div>` : ''}
+  ${s.kind ? `<div class="word"><p>${esc(wordOf(d, !!rest))}</p>${homeLink(d)}</div>` : ''}
   <div class="snd-row">${soundChip()}</div>
   ${rem.map(([e, o]) => `<div class="note"><p>${icon('bell')} <b>${esc(e.title)}</b> is ${inDays(U.diff(d, o)).toLowerCase()}, ${U.short(o)}.</p></div>`).join('')}
   ${miss.length ? `<div class="note"><p><b>${U.hm(U.sum(miss.map(t => t.mins)))} of earlier study is still open.</b> The planner can spread it over the coming days, keeping each day at its normal length.</p><span class="row wrap"><button class="btn s" ${A('redistribute')}>Spread it out</button><button class="btn o s" ${A('go', 'train-behind')}>See it first</button></span></div>` : ''}
