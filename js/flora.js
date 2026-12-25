@@ -1,4 +1,4 @@
-// The flowers of the course garden. Each course has its own: the petals follow its theme, the heart of the flower is the organ it is about.
+// The flowers of the course garden. Each course has its own plant: the organ it is about grows from the stem, and a flower in the colours of its theme opens at the top.
 // Organs are drawn as on a scan or in the theatre: the patient's right is on the left of the picture.
 import { COURSES, GROUPS } from './courses.js';
 const p = (d, fill, edge, w = 1.8) => `<path d="${d}" fill="${fill}" stroke="${edge}" stroke-width="${w}"/>`;
@@ -118,12 +118,22 @@ const KIND = [[8, 13.5], [12, 9.5], [7, 16], [9, 12.5]];
 const place = Object.fromEntries(GROUPS.flatMap((g, k) => COURSES.filter(c => c.group === g).map((c, i) => [c.id, { k, i }])));
 const ringOf = (n, l, w, shape, paint, off = 0) => Array.from({ length: n }, (_, i) => `<path transform="rotate(${f(off + i * 360 / n)})" d="${SHAPE[shape](l, w)}" ${paint}/>`).join('');
 const look = id => { const { k, i } = place[id] || { k: 0, i: 0 }, s = i % 4, [n, w] = KIND[s]; return { c: PET[k], flip: (i >> 2) % 2, s, n, w }; };
+/** The organ alone, centred on 0,0 and 100 across. */
+export const organ = id => `<g class="og" transform="translate(-50 -50)" stroke-linecap="round" stroke-linejoin="round">${ORGANS[id] || ''}</g>`;
+// Four hearts, one for each petal shape: a dotted button, a daisy's dome, a ring of stamens, a small star.
+const around = (n, r, d, a = '') => Array.from({ length: n }, (_, i) => `<circle cy="${-r}" r="${d}" transform="rotate(${f(i * 360 / n)})" ${a}/>`).join('');
+const HEART = [
+  '<circle r="13" fill="#EBC25F" stroke="#A97F2C" stroke-width="1.6"/><g fill="#A97F2C">' + around(7, 7.5, 1.5) + '<circle r="1.7"/></g>',
+  '<circle r="15" fill="#D99B3F" stroke="#96642A" stroke-width="1.6"/><circle cy="-1.5" r="9" fill="#F0C766"/><g fill="#96642A">' + around(6, 5, 1.2) + '</g>',
+  '<circle r="9" fill="#F6E3A4" stroke="#B48C3A" stroke-width="1.4"/><g fill="#E0AC46" stroke="#A97F2C" stroke-width=".8">' + around(9, 15, 2.8) + '</g>',
+  '<circle r="12" fill="#F3D88C" stroke="#B48C3A" stroke-width="1.6"/><path d="M0 -8L2.2 -2.600L8 -2.400L3.500 1.200L5 7L0 3.700L-5 7L-3.500 1.200L-8 -2.400L-2.200 -2.600Z" fill="#C98F35"/>',
+];
 /** The open flower, centred on 0,0 and about 100 across. */
 export function head(id) {
   const { c, flip, s, n, w } = look(id), [a, b, e] = flip ? [c[1], c[0], c[2]] : c;
-  return `<g class="pt">${ringOf(n, 49, w, s, `fill="${b}" stroke="${e}" stroke-width=".9"`, 180 / n)}${ringOf(n, 44, w * .95, s, `fill="${a}" stroke="${e}" stroke-width=".9"`)}</g><circle r="30.500" fill="${c[2]}" opacity=".28"/><circle r="28.500" fill="#FFFBF0" stroke="${c[2]}" stroke-width="1.1"/><g class="og" transform="translate(-26 -26) scale(.52)" stroke-linecap="round" stroke-linejoin="round">${ORGANS[id] || ''}</g>`;
+  return `<g class="pt">${ringOf(n, 49, w, s, `fill="${b}" stroke="${e}" stroke-width="1.5"`, 180 / n)}${ringOf(n, 41, w * .92, s, `fill="${a}" stroke="${e}" stroke-width="1.5"`)}</g>${HEART[s]}`;
 }
 /** The same flower as a pale pencil line, before it has grown. */
-export const ghost = id => { const { s, n, w } = look(id); return ringOf(n, 46, w, s, 'fill="none"') + '<circle r="28.500" fill="var(--card)"/>'; };
+export const ghost = id => { const { s, n, w } = look(id); return ringOf(n, 46, w, s, 'fill="none"') + '<circle r="13" fill="var(--card)"/>'; };
 /** A closed bud that lets a little of the petals show. */
-export const bud = id => { const { c } = look(id); return `<path d="M0 6C-11 0 -12 -16 0 -29C12 -16 11 0 0 6Z" fill="${c[1]}" stroke="${c[2]}"/><path d="M0 6C-5 -2 -5 -16 0 -29C5 -16 5 -2 0 6Z" fill="${c[0]}" stroke="${c[2]}" stroke-width=".8"/><path d="M0 9C-10 7 -14 -2 -11 -11C-6 -7 -2 -2 0 3C2 -2 6 -7 11 -11C14 -2 10 7 0 9Z" class="lf"/>`; };
+export const bud = id => { const { c } = look(id); return `<path d="M0 6C-11 0 -12 -16 0 -29C12 -16 11 0 0 6Z" fill="${c[1]}" stroke="${c[2]}"/><path d="M0 6C-5 -2 -5 -16 0 -29C5 -16 5 -2 0 6Z" fill="${c[0]}" stroke="${c[2]}" stroke-width=".8"/><path d="M0 9C-10 7 -14 -2 -11 -11C-6 -7 -2 -2 0 3C2 -2 6 -7 11 -11C14 -2 10 7 0 9Z" class="lf gl"/>`; };
