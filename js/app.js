@@ -25,13 +25,14 @@ import * as Qu from './views-quarter.js';
 import * as Vi from './vision.js';
 import * as Wi from './wish.js';
 import * as Gr from './groceries.js';
+import * as Ch from './views-check.js';
 import * as Mo from './views-modes.js';
 import * as Ga from './views-garden.js';
 const VIEWS = { home: ['Home', 'home', H.home], study: ['Study', 'study', St.study], garden: ['Study garden', 'leaf', Ga.gardenPage], calendar: ['Calendar', 'calendar', C.calendar], habits: ['Habits', 'habits', K.habits], spiritual: ['Spiritual', 'spiritual', K.spiritual], care: ['Health and beauty', 'health', K.care], cycle: ['My cycle', 'cycle', Cy.cycle], finances: ['Finances', 'finance', F.finance], review: ['Weekly review', 'review', R.review], library: ['Library', 'library', Lib.page], cinema: ['Cinematic Corner', 'cinema', Cine.page], vision: ['Vision Board', 'vision', () => Vi.visionPage('')], wishlist: ['Wishlist', 'wishlist', Wi.wishlist], groceries: ['Groceries', 'groceries', Gr.groceries], modes: ['Modes', 'modes', Mo.modes], settings: ['Settings', 'settings', Se.settings] };
 // Reading pages that belong to the Spiritual view.
 const READ = { mesbaha: ['Mesbaha', Q.mesbahaPage], quran: ['Quran', Q.quranPage], 'adhkar-sabah': ['Adhkar Sabah', () => Q.adhkarPage('sabah')], 'adhkar-masaa': ['Adhkar Masaa', () => Q.adhkarPage('masaa')] };
-const INPUTS = { ...H.inputs, ...St.inputs, ...K.inputs, ...F.inputs, ...R.inputs, ...Q.inputs, ...Cy.inputs, ...Se.inputs, ...Lib.inputs, ...Cine.inputs, ...Tr.inputs, ...Qu.inputs, ...Vi.inputs, ...Wi.inputs, ...Gr.inputs, ...Fo.inputs };
-const LIVE = ['cq', 'notes', 'cnotes', 'well', 'rev', 'reflect', 'aim', 'f-goal', ...Lib.live, ...Cine.live, ...Vi.live, ...Wi.live, ...Gr.live];   // saved while typing, without redrawing the page
+const INPUTS = { ...H.inputs, ...St.inputs, ...K.inputs, ...F.inputs, ...R.inputs, ...Q.inputs, ...Cy.inputs, ...Se.inputs, ...Lib.inputs, ...Cine.inputs, ...Tr.inputs, ...Qu.inputs, ...Vi.inputs, ...Wi.inputs, ...Gr.inputs, ...Fo.inputs, ...Ch.inputs };
+const LIVE = ['cq', 'notes', 'cnotes', 'well', 'rev', 'reflect', 'aim', 'f-goal', ...Lib.live, ...Cine.live, ...Vi.live, ...Wi.live, ...Gr.live, ...Ch.live];   // saved while typing, without redrawing the page
 const $ = id => document.getElementById(id);
 const route = () => { const h = location.hash.slice(1) || 'home'; return h.startsWith('library-') ? ['library', h.slice(8)] : h.startsWith('cinema-') ? ['cinema', h.slice(7)] : h.startsWith('vision-') ? ['vision', h.slice(7)] : h.startsWith('course-') ? ['study', h.slice(7)] : h === 'focus' || h.startsWith('read-') || h.startsWith('train-') ? ['study', h] : h === 'quarter' || h.startsWith('quarter-') ? ['review', h] : h.startsWith('wishlist-') ? ['wishlist'] : READ[h] ? ['spiritual', h] : [VIEWS[h] ? h : 'home']; };
 let last = '', levels = {}, updated = false, bars = [], pressed = '';

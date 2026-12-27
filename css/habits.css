@@ -9,3 +9,5 @@
 .hgoal{align-items:end}.hgoal>*{flex:1 1 0;min-width:0}
 .hab td:first-child{overflow-wrap:anywhere;padding-right:8px}
 .hab th:not(:first-child){width:32px}
+/* The checklist on Home. */
+.ck-add{gap:9px;margin-top:10px}.ck-add input{flex:1;min-width:0}.ck-add .btn{padding:10px 14px}.ck-more>.task:nth-child(2){border-top:1px solid var(--line)}

@@ -21,6 +21,7 @@ import { homeLibrary } from './lib-views.js';
 import { homeCinema } from './cine-views.js';
 import { homeVision } from './vision.js';
 import { homeHabits } from './views-habits.js';
+import { checklist } from './views-check.js';
 import { modesNote } from './views-modes.js';
 import { gardenLine } from './views-garden.js';
 const { esc } = U;
@@ -88,7 +89,7 @@ export function home() {
   <div class="snd-row">${soundChip()}</div>
   ${rem.map(([e, o]) => `<div class="note"><p>${icon('bell')} <b>${esc(e.title)}</b> is ${inDays(U.diff(d, o)).toLowerCase()}, ${U.short(o)}.</p></div>`).join('')}
   ${miss.length ? `<div class="note"><p><b>${U.hm(U.sum(miss.map(t => t.mins)))} of earlier study is still open.</b> The planner can spread it over the coming days, keeping each day at its normal length.</p><span class="row wrap"><button class="btn s" ${A('redistribute')}>Spread it out</button><button class="btn o s" ${A('go', 'train-behind')}>See it first</button></span></div>` : ''}
-  ${openPaper()}${quarterNote(d)}${backupNote(d, libraryFiles())}${stillGoing(d)}${wide ? `<div class="g g2"><div class="stack">${study + prayer + care}</div><div class="stack">${top3 + coming + reading + homeHabits(d) + water + walk + meals + notes + homeVision(d)}</div></div>` : `<div class="stack">${top3 + study + coming + reading + prayer + homeHabits(d) + water + walk + meals + care + notes + homeVision(d)}</div>`}`;
+  ${openPaper()}${quarterNote(d)}${backupNote(d, libraryFiles())}${stillGoing(d)}${wide ? `<div class="g g2"><div class="stack">${study + prayer + care}</div><div class="stack">${top3 + checklist(d) + coming + reading + homeHabits(d) + water + walk + meals + notes + homeVision(d)}</div></div>` : `<div class="stack">${top3 + checklist(d) + study + coming + reading + prayer + homeHabits(d) + water + walk + meals + care + notes + homeVision(d)}</div>`}`;
 }
 const PROMPTS = ['What went well today?', 'What did I learn?', 'What would I like to improve tomorrow?'];
 export const promptOf = d => PROMPTS[Math.round(Date.parse(d + 'T00:00:00Z') / 864e5) % 3];

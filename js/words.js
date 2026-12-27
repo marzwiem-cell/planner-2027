@@ -45,6 +45,8 @@ const DONE = {
   own: ['Done, just as you wanted.', 'A small promise to yourself, kept.', 'Lovely. That one is for you.', 'Little by little, it becomes part of you.'],
   top3: ['Done. One thing less to carry.', 'That mattered, and you did it.', 'Lovely, one priority behind you.', 'Well done. Enjoy the space it leaves.'],
   top3all: ['All your priorities are done. The rest of the day is a bonus.', 'Everything that mattered most today is done. Bravo.'],
+  check: ['Done. One small thing less.', 'Ticked. Lighter already.', 'Lovely, that is off your mind.', 'Little things count too.'],
+  checkall: ['Your checklist is clear. Enjoy the quiet.', 'Every small thing is done. Bravo.'],
   prayers: ['All five prayers. May Allah accept them.', 'Your five prayers are complete. May they bring you peace.'],
   quran: ['Your pages for today are read. May they be a light for you.', 'Today\'s Quran is complete. May Allah accept it.'],
   adhkar: ['May they keep you safe and at peace.', 'Peaceful words to carry with you.'],

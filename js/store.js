@@ -22,7 +22,7 @@ export const defaults = () => ({
     weights: { study: 3, prayers: 2, quran: 1, adhkar: 1, water: 1, walk: 1, beauty: 1, top3: 1, meals: 1, own: 1 },
     showWellbeing: false, evening: 'auto', theme: 'ivory', modesSeen: false, city: 'tunis', motion: 'full', sound: { kind: 'auto', vol: .5, mins: 0 }, garden: true, reflect: true, kind: true, homeList: false, focusLen: 0, library: { on: true, nav: 'more', home: true }, cinema: { on: true, home: true },
   },
-  days: {}, courses: {}, tasks: [], planV: 0, read: { page: 1, size: 28, text: 18 }, mesbaha: { cur: 'istighfar', n: {}, goal: {} }, cycle: { periods: [], log: {}, len: 28, days: 5, pauseQuran: false, showDay: false }, focus: null, unplaced: [], events: [], weeks: {}, mocks: [], train: { prep: null, every: 7, snooze: '', cards: {}, newPerDay: 15, day: { d: '', n: 0, r: 0 }, papers: {}, run: null, oral: [] }, quarters: { wins: [], letters: {}, aims: {}, came: {}, keep: {}, seen: '' }, vision: visionDefaults(), wish: wishDefaults(), groc: grocDefaults(), habits: habitDefaults(), grove: { treat: '', had: {}, seen: [] }, lastBackup: '', bday7: true,
+  days: {}, courses: {}, tasks: [], planV: 0, read: { page: 1, size: 28, text: 18 }, mesbaha: { cur: 'istighfar', n: {}, goal: {} }, cycle: { periods: [], log: {}, len: 28, days: 5, pauseQuran: false, showDay: false }, focus: null, unplaced: [], events: [], weeks: {}, mocks: [], train: { prep: null, every: 7, snooze: '', cards: {}, newPerDay: 15, day: { d: '', n: 0, r: 0 }, papers: {}, run: null, oral: [] }, quarters: { wins: [], letters: {}, aims: {}, came: {}, keep: {}, seen: '' }, vision: visionDefaults(), wish: wishDefaults(), groc: grocDefaults(), todo: { items: [] }, habits: habitDefaults(), grove: { treat: '', had: {}, seen: [] }, lastBackup: '', bday7: true,
   fin: { on: false, currency: 'TND', fx: {}, tx: [], cats: ['Housing', 'Food', 'Transport', 'Healthcare', 'Beauty and personal care', 'Shopping', 'Family support', 'Gifts', 'Travel', 'Education', 'Other'], income: ['Monthly salary', 'Additional income', 'Other sources'], goals: [['emergency', 'Emergency fund', 0], ['family', 'Family support', 0], ['car', 'Car savings', 0], ['travel', 'Travel fund', 0], ['long', 'Long-term savings', 0]].map(([id, name, target]) => ({ id, name, target })) },
 });
 const obj = x => x && typeof x === 'object' && !Array.isArray(x);
@@ -48,6 +48,7 @@ export function repair(raw, base = defaults()) {
   { const ids = new Set(); s.tasks.forEach((t, i) => { if (ids.has(t.id)) t.id = `${t.id}-r${i}`; ids.add(t.id); }); }
   for (const t of s.tasks) if ('at' in t && !/^([01]\d|2[0-3]):[0-5]\d$/.test(t.at)) delete t.at;
   fixVision(s.vision); fixWish(s.wish); fixGroc(s.groc); fixHabits(s.habits);
+  s.todo.items = s.todo.items.filter(x => obj(x) && typeof x.id === 'string' && typeof x.t === 'string' && x.t.trim()).map(x => ({ id: x.id, t: x.t, done: isDate(x.done) ? x.done : '' }));
   s.fin.tx = s.fin.tx.filter(t => obj(t) && isDate(t.date) && isFinite(t.amount));
   for (const k in s.days) if (!isDate(k) || !obj(s.days[k])) delete s.days[k];
   return s;

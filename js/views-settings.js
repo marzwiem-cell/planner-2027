@@ -49,8 +49,8 @@ on('backup', async () => { S.lastBackup = U.today(); save(); const [txt, but] = 
 // Opens the phone's own share sheet, so the copy goes only where it is sent. Phones share .txt files, not .json ones; the content is the same.
 on('backup-send', async () => { const old = S.lastBackup; S.lastBackup = U.today(); const [txt, but] = await backupText().finally(() => { S.lastBackup = old; }), file = new File([txt], `planner-backup-${U.today()}.txt`, { type: 'text/plain' });
   navigator.share({ files: [file], title: 'Planner backup' }).then(() => { S.lastBackup = U.today(); save(); toast('Backup sent' + but); dispatchEvent(new Event('planner:draw')); }).catch(e => { if (e.name !== 'AbortError') toast('Sharing did not work here. Save the backup on this phone instead.'); }); return false; });
-// A copy made before the Vision Board, the wishlist, the groceries or own habits existed says nothing about them, so they stay as they are.
-const keepVision = j => { for (const k of ['vision', 'wish', 'groc', 'habits']) if (!j[k]) j[k] = structuredClone(S[k]); return j; };
+// A copy made before the Vision Board, the wishlist, the groceries, own habits or the checklist existed says nothing about them, so they stay as they are.
+const keepVision = j => { for (const k of ['vision', 'wish', 'groc', 'habits', 'todo']) if (!j[k]) j[k] = structuredClone(S[k]); return j; };
 export function importText(txt) {
   let j; try { j = JSON.parse(txt); } catch { return 'This file could not be read. Choose a backup file saved by the planner.'; }
   if (j?.app === 'planner2027-starter') { // Name and dates only: added to what is already here.
