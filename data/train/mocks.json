@@ -153,7 +153,8 @@
         "Pseudokyste, pseudo-anévrisme (embolisation) ; pièce en anatomopathologie"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Pancréatite aiguë biliaire : place de la CPRE et de la cholécystectomie.",
@@ -198,7 +199,8 @@
         "Vésicule en anatomopathologie"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Conduite à tenir devant un adénocarcinome de la vésicule découvert sur la pièce de cholécystectomie.",
@@ -243,7 +245,8 @@
         "Fuite de bile : drainage et CPRE"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Décrire la technique de la splénectomie d'hémostase par laparotomie.",
@@ -297,7 +300,8 @@
         "Toute fièvre est une urgence"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     }
    ]
   },
@@ -510,7 +514,8 @@
         "Pièce en anatomopathologie ; cancer invasif : comme l'adénocarcinome"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Ampullome vatérien : diagnostic et choix du traitement.",
@@ -558,7 +563,8 @@
         "Suivi tous les 3 à 6 mois pendant 2 ans ; pièce orientée en anatomopathologie"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Décrire la cholédochotomie avec extraction de calculs par laparotomie.",
@@ -677,7 +683,8 @@
         "Prothèse biliaire ou double dérivation, traitement de l'obstruction duodénale et de la douleur ; décision en RCP"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Traumatisme hépatique fermé chez un patient instable : conduite opératoire.",
@@ -731,7 +738,8 @@
         "Tissu réséqué en anatomopathologie"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Cholécystectomie cœlioscopique difficile : prévention des plaies biliaires et solutions de repli.",
@@ -836,7 +844,8 @@
         "Retrait des LAMS dans les 4 semaines ; cholécystectomie si cause biliaire"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Contusion de l'abdomen avec épanchement intrapéritonéal sans lésion d'organe plein : conduite à tenir.",
@@ -946,7 +955,8 @@
         "Fuite de bile : drainage et CPRE ; adjuvant en RCP"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     }
    ]
   },
@@ -1263,7 +1273,8 @@
         "Oncogénétique si dMMR ou contexte familial"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Appendicite aiguë non compliquée de l'adulte : place du traitement antibiotique seul.",
@@ -1312,7 +1323,8 @@
         "Chez l'enfant : 34 % d'échecs à 1 an contre 7 % après chirurgie"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Fistule anastomotique après résection antérieure du rectum : diagnostic et conduite à tenir.",
@@ -1367,7 +1379,8 @@
         "!Anastomose sans tension, bien vascularisée, test à l'air, iléostomie de protection"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Décrire l'entérolithotomie par laparotomie pour iléus biliaire.",
@@ -1420,7 +1433,8 @@
         "Pièce éventuelle en anatomopathologie"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     }
    ]
   },
@@ -1533,7 +1547,8 @@
         "cT4 pMMR : chimiothérapie néoadjuvante à discuter"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Traitement néoadjuvant de l'adénocarcinome du rectum : indications et modalités.",
@@ -1583,7 +1598,8 @@
         "94 % des repousses surviennent dans les 2 premières années"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Occlusion colique gauche tumorale : place de la prothèse.",
@@ -1635,7 +1651,8 @@
         "!Prothèse impossible : colostomie de décompression ou résection"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Tumeur neuroendocrine découverte sur une pièce d'appendicectomie : conduite à tenir.",
@@ -1682,7 +1699,8 @@
         "Adénocarcinome : bilan, RCP, le plus souvent colectomie droite"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Décrire l'intervention de Hartmann pour occlusion sur cancer du sigmoïde.",
@@ -1739,7 +1757,8 @@
         "Prévenir : beaucoup de stomies ne sont jamais fermées"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     }
    ]
   },
@@ -1808,7 +1827,8 @@
         "!Clinique et ACE tous les 3 à 6 mois pendant 3 ans, puis 6 mois jusqu'à 5 ans ; scanner ; coloscopie à 1 an"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Les occlusions aiguës du grêle : diagnostic et conduite à tenir.",
@@ -2014,7 +2034,8 @@
         "RCP ; coloscopie complète dans les 3 à 6 mois si l'amont n'a pas été exploré"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     }
    ]
   },
@@ -3899,7 +3920,8 @@
         "!Information honnête du malade, histologie de la vésicule récupérée"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Décrire la splénopancréatectomie gauche carcinologique par laparotomie.",
@@ -3960,7 +3982,8 @@
         "Diabète, infection grave après splénectomie"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Cancer du bas rectum : comment choisir entre conservation sphinctérienne et amputation abdominopérinéale ?",
@@ -4019,7 +4042,8 @@
         "!Pièce entière et orientée en anatomopathologie, qualité du mésorectum et marges"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Décrire l'amputation abdominopérinéale : principaux temps opératoires.",
@@ -4074,7 +4098,8 @@
         "Abcès présacré, retard de cicatrisation, éventration parastomiale, troubles sexuels"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Anastomose iléoanale avec réservoir en J : indications et principaux temps sous cœlioscopie.",
@@ -4492,7 +4517,8 @@
         "Clinique et ACE tous les 3 à 6 mois pendant 2 ans, puis 6 mois jusqu'à 5 ans ; scanner annuel"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Fistule pancréatique après duodénopancréatectomie céphalique : définition, diagnostic, facteurs de risque et traitement.",
@@ -4540,7 +4566,8 @@
         "Réintervention en dernier recours"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Conduite à tenir devant une contusion isolée de la rate.",
@@ -4587,7 +4614,8 @@
         "Consignes : douleur, malaise, fièvre"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Conduite à tenir devant une diverticulite sigmoïdienne compliquée d'un abcès pelvien de 6 cm.",
@@ -4801,7 +4829,8 @@
         "Reprise des activités après 3 à 4 mois dans les formes modérées et sévères"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Infection de la nécrose pancréatique : diagnostic et principes du traitement.",
@@ -4855,7 +4884,8 @@
         "Bactériologie et anatomopathologie ; cholécystectomie si cause biliaire"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Cholécystite aiguë lithiasique : diagnostic et principes du traitement.",
@@ -5022,7 +5052,8 @@
         "Coloscopie complète dans les 3 à 6 mois si le côlon d'amont n'a pas été exploré"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Décrire la technique chirurgicale de la duodénopancréatectomie céphalique par voie classique pour adénocarcinome de la tête du pancréas.",
@@ -5077,7 +5108,8 @@
         "Amylase des drains à J1 et J3 ; fistule, hémorragie, gastroparésie"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     }
    ]
   },
@@ -5149,7 +5181,8 @@
         "Surveillance clinique et ACE, scanner annuel, coloscopie à 1 an, 3 ans, puis tous les 5 ans"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Conduite à tenir immédiate et à distance devant une section complète du cholédoque survenue lors d'une cholécystectomie cœlioscopique.",
@@ -5283,7 +5316,8 @@
         "Splénectomie : vaccins à partir du 14e jour, toute fièvre est une urgence"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Traitement d'un volvulus du côlon sigmoïde.",
@@ -5393,7 +5427,8 @@
        "Conduite devant l'hémorragie, la fistule cæcale, le lâchage du moignon et la pyléphlébite : enseignement classique, sans source ouverte à ce jour",
        ""
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Technique chirurgicale d'une hémicolectomie droite pour un adénocarcinome du cæcum.",
@@ -5452,7 +5487,8 @@
         "Convertir : envahissement complexe, saignement, anatomie incertaine"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Prise en charge d'un ulcère duodénal perforé.",
@@ -5660,7 +5696,8 @@
         "Déshydratation sur iléostomie ; fermeture après contrôle de l'anastomose"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Traitement chirurgical de la sigmoïdite diverticulaire : indications et méthodes.",
@@ -5790,7 +5827,8 @@
         "Pièce en anatomopathologie ; suivi avec CA 19-9 et scanner"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Prise en charge thérapeutique d'une angiocholite aiguë hydatique.",
@@ -6085,7 +6123,8 @@
         "Activités : 4 à 6 semaines si lésion mineure, 2 à 4 mois sinon"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     }
    ],
    "note": "Posée en 2017. Le sujet de 2019 : « contusions isolées »."
@@ -6156,7 +6195,8 @@
         "Mortalité : 11,7 % contre 16,9 % après un temps dans une revue ancienne"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     }
    ],
    "note": "Posée en 2019."
@@ -6412,7 +6452,8 @@
         "Après 35 à 40 ans et abcès : coloscopie et scanner de contrôle"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     }
    ],
    "note": "Posée en 2015."
