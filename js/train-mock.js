@@ -7,6 +7,7 @@ import { cheer } from './words.js';
 import { byId } from './courses.js';
 import { PAPERS, inline, loaded, sources } from './train-data.js';
 import { bell } from './views-focus.js';
+import { answerLink } from './train-work.js';
 const { esc } = U, T = () => S.train, R = () => T().run;
 export const paper = id => PAPERS.find(p => p.id === id);
 const spent = () => { const r = R(); return r ? r.acc + (r.since ? Math.max(0, (Date.now() - r.since) / 1000) : 0) : 0; };
@@ -37,7 +38,7 @@ export function paperPage(id) {
   ${was ? review(p, was) : ''}</div>`;
 }
 const missing = (p, ticks) => p.qs.map((q, n) => [q, (q.plan || []).flatMap(([, l], s) => l.filter((x, i) => essential(x) && !ticks[key(n, s, i)]).map(text))]).filter(x => x[1].length);
-const review = (p, was) => { const l = missing(p, was.ticks || {}); return `<section class="card"><div class="ch"><h2>Last time, ${was.score}/20</h2><span class="soft sm">${U.short(was.date)}</span></div>${l.length ? `<p class="soft" style="margin-bottom:8px">Essential points worth seeing again</p>${l.map(([q, m]) => `<details class="tmiss"><summary><span lang="fr">${inline(q.q)}</span><span class="tag n">${m.length}</span></summary><ul lang="fr">${m.map(x => `<li>${inline(x)}</li>`).join('')}</ul>${links(q)}</details>`).join('')}` : '<p class="soft">Every essential point was there.</p>'}</section>`; };
+const review = (p, was) => { const l = missing(p, was.ticks || {}); return `<section class="card"><div class="ch"><h2>Last time, ${was.score}/20</h2><span class="soft sm">${U.short(was.date)}</span></div>${l.length ? `<p class="soft" style="margin-bottom:8px">Essential points worth seeing again</p>${l.map(([q, m]) => `<details class="tmiss"><summary><span lang="fr">${inline(q.q)}</span><span class="tag n">${m.length}</span></summary><ul lang="fr">${m.map(x => `<li>${inline(x)}</li>`).join('')}</ul>${links(q)}</details>`).join('')}` : '<p class="soft">Every essential point was there.</p>'}${p.qs.some(q => q.rep) ? `<h3 class="ph" style="margin-top:16px">Full written answers</h3>${p.qs.map((q, n) => q.rep ? `<a class="crs" href="#train-answer-${p.id}.${n}"><span class="t" lang="fr">${inline(q.q)}</span>${icon('right')}</a>` : '').join('')}` : ''}</section>`; };
 const links = q => q.course.map(c => `<a class="lk" lang="fr" href="#course-${c}">${icon('study')}${esc(byId[c]?.title)}</a>`).join(' ');
 function write(p, r) {
   run();
@@ -50,7 +51,7 @@ function fix(p, r) {
   const m = mark(p, r.ticks);
   return `<div class="tclock"><div><span class="num">${m.of20}<span class="dec">/20</span></span><small>your own estimate</small></div><button class="btn s" ${A('mock-save')}>Save my result</button></div>
   <p class="soft" style="margin-bottom:14px;max-width:70ch">Tick what you really wrote. Points with a gold line are essential and count double. This scale is mine, not the jury's: use it to compare your papers with each other.${m.n < p.qs.length ? ` The mark covers the ${m.n} questions whose plan is ready.` : ''}</p>
-  <div class="stack">${p.qs.map((q, n) => `<section class="card" lang="fr"><div class="ch" style="align-items:start"><h2>${n + 1}. ${inline(q.q)}</h2>${q.plan ? `<span class="tag">${Math.round(m.per[n] * 100)}%</span>` : ''}</div>${q.plan ? q.plan.map(([t, l], s) => `<h3 class="ph">${esc(t)}</h3>${l.map((x, i) => `<button class="pt2 ${essential(x) ? 'es' : ''}" aria-pressed="${!!r.ticks[key(n, s, i)]}" ${A('mock-tick', key(n, s, i))}><i>${icon('check')}</i><span>${inline(text(x))}</span></button>`).join('')}`).join('') : '<p class="soft" lang="en">This answer plan arrives once the course page is finished. Until then, correct yourself with your own references.</p>'}${sources(q.src)}<div class="row wrap" style="margin-top:12px">${links(q)}</div></section>`).join('')}</div><button class="btn" style="margin-top:16px" ${A('mock-save')}>Save my result</button>`;
+  <div class="stack">${p.qs.map((q, n) => `<section class="card" lang="fr"><div class="ch" style="align-items:start"><h2>${n + 1}. ${inline(q.q)}</h2>${q.plan ? `<span class="tag">${Math.round(m.per[n] * 100)}%</span>` : ''}</div>${q.plan ? q.plan.map(([t, l], s) => `<h3 class="ph">${esc(t)}</h3>${l.map((x, i) => `<button class="pt2 ${essential(x) ? 'es' : ''}" aria-pressed="${!!r.ticks[key(n, s, i)]}" ${A('mock-tick', key(n, s, i))}><i>${icon('check')}</i><span>${inline(text(x))}</span></button>`).join('')}`).join('') : '<p class="soft" lang="en">This answer plan arrives once the course page is finished. Until then, correct yourself with your own references.</p>'}${sources(q.src)}${answerLink(p, q)}<div class="row wrap" style="margin-top:12px">${links(q)}</div></section>`).join('')}</div><button class="btn" style="margin-top:16px" ${A('mock-save')}>Save my result</button>`;
 }
 const start = (id, stage) => { T().run = { id, stage, acc: 0, since: stage === 'write' ? Date.now() : 0, ticks: {}, rung: 0 }; save(); scrollTo(0, 0); };
 on('mock-start', id => { bell(true); start(id, 'write'); });

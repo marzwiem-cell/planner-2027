@@ -49,7 +49,8 @@
         "Pièce en anatomopathologie, consultation avec le résultat"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Conduite à tenir devant une plaie de la voie biliaire principale découverte à J5 d'une cholécystectomie cœlioscopique.",
@@ -103,7 +104,8 @@
         "Pièces en anatomopathologie"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Traumatismes fermés du pancréas : classification et indications thérapeutiques.",
@@ -614,7 +616,8 @@
         "Calcul résiduel : CPRE ou extraction par le trajet ; fuite : drainage"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     }
    ]
   },
@@ -780,7 +783,8 @@
         "Extraction en sac, vésicule en anatomopathologie, traçabilité du compte rendu"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Collections pancréatiques au décours d'une pancréatite aiguë : classification et indications du drainage.",
@@ -1023,7 +1027,8 @@
         "Vésicule en anatomopathologie, bile en bactériologie si infection"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Contusions de l'abdomen chez l'adulte : stratégie diagnostique et thérapeutique.",
@@ -3834,7 +3839,8 @@
         "!Vésicule en anatomopathologie"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Fuite biliaire après cholécystectomie cœlioscopique : diagnostic et conduite à tenir.",
@@ -4682,7 +4688,8 @@
         "Clinique et bilan hépatique à 3 ou 4 semaines ; calcul résiduel : CPRE"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Conduite à tenir devant une angiocholite lithiasique grade II de Tokyo.",
@@ -4732,7 +4739,8 @@
         "Prothèse plastique : retrait dans les 3 à 6 mois ; vésicule en anatomopathologie"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     }
    ]
   },
@@ -4899,7 +4907,8 @@
         "Sortie à J1 ou J2 si simple ; fuite : drainage et CPRE ; plaie biliaire : centre expert"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Conduite à tenir devant une diverticulite aiguë sigmoïdienne compliquée.",
@@ -5210,7 +5219,8 @@
         "Vue critique, cholangiographie, cholécystectomie subtotale si la vue est impossible"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     }
    ]
   },

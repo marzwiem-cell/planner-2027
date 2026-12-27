@@ -27,3 +27,4 @@
 .pwf .i{transition:transform .2s}.pwf [aria-expanded=true] .i{transform:rotate(90deg)}
 .fbody.lw .pwq{order:2}
 .fbody.pwork .ringb.big .num{line-height:1.1}
+.rep{max-width:760px;line-height:1.65}.rep h1{font-size:clamp(24px,6.5vw,30px);line-height:1.2}

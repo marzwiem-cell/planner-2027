@@ -136,6 +136,13 @@ Vacuité obtenue par cette seule voie : jusqu'à 71 % des cas [6]. Échec habitu
 
 **Vésicule adressée en anatomopathologie.** Bile en bactériologie si infection.
 
+### Drain transcystique : calcul laissé en place sur une VBP fine
+- **Quand ?** Calcul asymptomatique découvert à la cholangiographie peropératoire, d'extraction difficile, notamment quand la VBP est fine [10].
+- Petit drain poussé par le cystique dans la VBP, fixé au cystique, extériorisé à la peau.
+- **Cholangiographie par le drain à 6 semaines** (SNFGE, grade B) [10]. Le passage spontané est fréquent : 35 % des calculs asymptomatiques à 6 semaines dans une étude, 50 % dans une autre, surtout sous 8 mm.
+- VBP libre : ablation du drain. **Calcul persistant : extraction endoscopique** (grade B) [10].
+- Recommandation ancienne, vers 2010 : si le service contrôle plus tôt, citer les deux délais.
+
 ### Drain de Kehr : après l'intervention
 - Drain ouvert, volume noté chaque jour.
 - Cholangiographie à J7 pour Daldoul, avec ablation avant la sortie si elle est normale [8] ; à 24 à 48 heures, puis ablation entre J10 et J14 pour la SAGES [6]. **Les délais varient : suivre le protocole du service.**
@@ -154,7 +161,7 @@ Vacuité obtenue par cette seule voie : jusqu'à 71 % des cas [6]. Échec habitu
 | **Calcul résiduel** | CPRE ; extraction par le trajet du Kehr si présent |
 | **Fuite biliaire** | Drainage ; CPRE avec sphinctérotomie ou prothèse ; reprise si cholépéritoine diffus |
 | Sténose de la VBP | Bili-IRM, dilatation et prothèses, ou hépaticojéjunostomie |
-| Pancréatite après CPRE | Prévention : AINS rectal sauf contre-indication, prothèse pancréatique selon le risque |
+| Pancréatite après CPRE, 3,5 à 9,7 % [11] | Prévention : AINS rectal juste avant le geste sauf contre-indication, prothèse pancréatique selon le risque |
 | Hémorragie de sphinctérotomie | Endoscopie, puis embolisation |
 | Perforation duodénale | Scanner, traitement selon type et tolérance |
 | Problèmes de Kehr | Déplacement, fuite à l'ablation : drainage, CPRE |
@@ -176,6 +183,10 @@ Vacuité obtenue par cette seule voie : jusqu'à 71 % des cas [6]. Échec habitu
 7. « How I do it » : traitement cœlioscopique des calculs de la VBP. [Ann Laparosc Endosc Surg, texte intégral](https://ales.amegroups.org/article/view/5249/html)
 8. S. Daldoul et al., empierrement cholédocien, deux techniques à ciel ouvert. La Tunisie Médicale, 2016. [PDF](https://latunisiemedicale.org/index.php/tunismed/en/article/download/3134/2128/29504)
 9. D. R. Velez, Common Bile Duct Exploration, The Operative Review of Surgery, 2023. [Texte](https://operativereview.com/common-bile-duct-exploration/)
+10. SNFGE, prise en charge de la lithiase biliaire, texte court, vers 2010. [PDF](https://moodle.univ-angers.fr/pluginfile.php/613925/mod_resource/content/0/SNFGE%20Recommandation%20Lithiase%20biliaire.pdf)
+11. ESGE 2020, complications de la CPRE. [Endoscopy](https://www.thieme-connect.com/products/ejournals/html/10.1055/a-1075-4080)
+
+**Sans source ouverte à ce jour** : la pose et la fixation du drain transcystique viennent de l'enseignement classique.
 
 
 ## Questions d'oral

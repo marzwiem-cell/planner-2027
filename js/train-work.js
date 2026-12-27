@@ -1,7 +1,7 @@
 // What to work on in a planned practice session: shown beside the timer, with its answer once the writing is over.
 import * as U from './util.js';
 import { S, save, day } from './store.js';
-import { A, on, head } from './ui.js';
+import { A, on, head, md } from './ui.js';
 import { icon } from './icons.js';
 import { byId } from './courses.js';
 import { DATA, PAPERS, allCases, inline, loaded, sources } from './train-data.js';
@@ -65,6 +65,19 @@ export function workPage(id) {
   if (!x) return top + (workCard(t, true) || '<p class="soft">Nothing to show for this session yet.</p>') + foot;
   if (x.c) return top + `<section class="card" lang="fr"><div class="vig" style="margin:0 0 14px">${vignette(x.c)}</div><h2>Réponse proposée</h2><div class="md">${x.c.a.map(a => `<p>${inline(a)}</p>`).join('')}</div>${sources(x.c.src)}<p class="soft sm" lang="en" style="margin-top:8px">${x.c.real ? 'A real exam case. The proposed answer is mine, not the jury’s.' : 'The patient and the findings are invented for training.'}</p></section>` + foot;
   const got = t.got?.k === x.k ? t.got.t : {}, pc = Math.round(100 * mark({ qs: [x.q] }, got).per[0]);
-  return top + `<p class="soft" style="margin-bottom:14px;max-width:70ch">Tick what you really wrote. Points with a gold line are essential and count double. The plan is mine, written from the course page, not the jury's.</p><section class="card" lang="fr"><p class="soft sm" lang="en">${from(x)}</p><div class="ch" style="align-items:start"><h2>${inline(x.q.q)}</h2><span class="tag">${pc}%</span></div>${x.q.plan.map(([h, l], s) => `<h3 class="ph">${esc(h)}</h3>${l.map((p, i) => `<button class="pt2 ${essential(p) ? 'es' : ''}" aria-pressed="${!!got[`0.${s}.${i}`]}" ${A('pw-tick', `${t.id},${x.k},0.${s}.${i}`)}><i>${icon('check')}</i><span>${inline(text(p))}</span></button>`).join('')}`).join('')}${sources(x.q.src)}</section>` + foot;
+  return top + `<p class="soft" style="margin-bottom:14px;max-width:70ch">Tick what you really wrote. Points with a gold line are essential and count double. The plan is mine, written from the course page, not the jury's.</p><section class="card" lang="fr"><p class="soft sm" lang="en">${from(x)}</p><div class="ch" style="align-items:start"><h2>${inline(x.q.q)}</h2><span class="tag">${pc}%</span></div>${x.q.plan.map(([h, l], s) => `<h3 class="ph">${esc(h)}</h3>${l.map((p, i) => `<button class="pt2 ${essential(p) ? 'es' : ''}" aria-pressed="${!!got[`0.${s}.${i}`]}" ${A('pw-tick', `${t.id},${x.k},0.${s}.${i}`)}><i>${icon('check')}</i><span>${inline(text(p))}</span></button>`).join('')}`).join('')}${sources(x.q.src)}</section>${answerLink(x.p, x.q)}` + foot;
 }
 on('pw-tick', a => { const [id, k, p] = a.split(','), t = find(id); if (!t) return; if (t.got?.k !== k) t.got = { k, t: {} }; if (t.got.t[p]) delete t.got.t[p]; else t.got.t[p] = 1; t.q = k; save(); });
+
+/* The full written answer to an exam question. Each one is its own small file, read when it is opened. */
+const texts = {};
+export const answerLink = (p, q) => q.rep ? `<a class="btn o" style="margin-top:12px" lang="en" href="#train-answer-${p.id}.${p.qs.indexOf(q)}">${icon('edit')}Read the full written answer</a>` : '';
+export function answerPage(k) {
+  const i = k.lastIndexOf('.'), p = PAPERS.find(x => x.id === k.slice(0, i)), q = p?.qs[+k.slice(i + 1)], back = `<button class="lk" ${A('pw-back')}>${icon('left')}Back</button>`;
+  if (!q?.rep) return back + head(loaded ? 'No written answer here yet' : 'Opening the answer');
+  if (texts[k] === undefined) { texts[k] = null; fetch(`data/train/rep/${k}.md`).then(r => r.ok ? r.text() : Promise.reject()).then(t => { texts[k] = md(t).html; }).catch(() => { texts[k] = false; setTimeout(() => { delete texts[k]; }, 1000); }).finally(() => { if (location.hash === '#train-answer-' + k) dispatchEvent(new Event('planner:draw')); }); }
+  return back + head('Full written answer', p.kind === 'annale' ? `Real exam question, <span lang="fr">${esc(p.title)}</span>` : `Practice question (${esc(p.title)})`) +
+  `<article class="card md rep" lang="fr"><h1>${inline(q.q)}</h1>${texts[k] || (texts[k] === false ? '<p lang="en">This answer could not be opened. Connect once, then try again.</p>' : '<p class="soft">…</p>')}${sources(q.src)}</article>
+  <p class="soft sm" style="margin-top:12px;max-width:70ch">I wrote this answer from your course pages. It covers the whole plan, but it is not the jury's own, so it cannot promise a mark.</p><div class="row wrap" style="margin-top:12px">${q.course.map(c => `<a class="btn o s" lang="fr" href="#course-${c}">${icon('study')}${esc(byId[c]?.title)}</a>`).join('')}</div>`;
+}
+on('pw-back', () => { if (history.length > 1) history.back(); else location.hash = 'train-mocks'; return false; });
