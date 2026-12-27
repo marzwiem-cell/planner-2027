@@ -361,7 +361,8 @@
         "Obstruction très récente ou cholestase intrahépatique"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Dilatations kystiques de la voie biliaire principale : classification et principes du traitement chirurgical.",
@@ -414,7 +415,8 @@
         "!Suivi à vie : cancer, sténose, lithiase intrahépatique ; pièce en anatomopathologie"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Damage control abdominal : indications et principes techniques.",
@@ -467,7 +469,8 @@
         "Pièces en anatomopathologie"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "TIPMP du pancréas : critères de chirurgie et surveillance.",
@@ -898,7 +901,8 @@
         "Abcès, fistule, lésion méconnue ; pièce en anatomopathologie"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Décrire la cholécystectomie élargie pour cancer de la vésicule.",
@@ -1110,7 +1114,8 @@
         "Vaccins après splénectomie ; pièces en anatomopathologie"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     }
    ]
   },
@@ -1171,7 +1176,8 @@
         "Cœlioscopie : patient stable, bride unique probable, premier trocart loin des cicatrices"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Volvulus du cæcum : diagnostic et traitement.",
@@ -1224,7 +1230,8 @@
         "Fuite : drainage ou reprise et stomie ; abcès, iléus"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Adénocarcinome du côlon opéré : indications du traitement adjuvant.",
@@ -1496,7 +1503,8 @@
         "Rétablissement après Hartmann à distance ; il n'est pas toujours réalisé"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Bilan préthérapeutique d'un adénocarcinome du côlon.",
@@ -1899,7 +1907,8 @@
         "Plaie du grêle méconnue, fuite, abcès, récidive"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     }
    ]
   },
@@ -1966,7 +1975,8 @@
         "Fuite, abcès, stomie, récidive ; pièce en anatomopathologie"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Occlusions coliques néoplasiques : stratégie thérapeutique selon le siège.",
@@ -2098,7 +2108,8 @@
         "Obstruction : dérivation ou prothèse ; hémorragie : endoscopie, embolisation, radiothérapie"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Péritonite postopératoire : diagnostic et prise en charge.",
@@ -2154,7 +2165,8 @@
         "Nutrition, abcès résiduel, fistule, stomie à haut débit"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Ulcère duodénal hémorragique : prise en charge de la récidive après traitement endoscopique.",
@@ -2208,7 +2220,8 @@
         "Complications : récidive, fuite duodénale, sténose, plaie biliaire"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Sténose ulcéreuse du pylore et du bulbe : conduite à tenir.",
@@ -2262,7 +2275,8 @@
         "Contrôle de l'éradication, histologie"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Adénocarcinome du cardia : classification et choix de l'intervention.",
@@ -2319,7 +2333,8 @@
         "Pneumopathie, arythmie, chylothorax, nécrose de la plastie"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Décrire le bypass gastrique en Y par cœlioscopie.",
@@ -2374,7 +2389,8 @@
         "!Fistule, hernie interne, ulcère anastomotique, sténose"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     }
    ]
   },
@@ -2450,7 +2466,8 @@
         "Perforation, migration, pneumothorax, dysphagie, récidive"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Les ruptures diaphragmatiques traumatiques : diagnostic et traitement.",
@@ -2518,7 +2535,8 @@
         "Mortalité surtout liée aux lésions associées"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     }
    ]
   },
@@ -2589,7 +2607,8 @@
         "À 5 ans : efficacité proche, plus de reflux acide après POEM"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Ingestion de caustiques chez l'adulte : conduite à tenir en urgence.",
@@ -2649,7 +2668,8 @@
         "Sténose, reconstruction après au moins 6 mois, risque de carcinome épidermoïde"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     }
    ]
   },
@@ -2712,7 +2732,8 @@
         "!Fuite, nécrose du greffon, chylothorax, pneumopathie"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Sténose caustique de l'œsophage : place des dilatations et de la chirurgie.",
@@ -2763,7 +2784,8 @@
         "Tissus retirés et biopsies en anatomopathologie"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Reflux gastro-œsophagien : bilan préopératoire et indications de la chirurgie.",
@@ -2817,7 +2839,8 @@
         "Un opéré sur cinq reprend des IPP à 5 ans"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Volvulus gastrique aigu sur hernie hiatale : diagnostic et traitement.",
@@ -2872,7 +2895,8 @@
         "Fuite, médiastinite, pneumothorax, pneumopathie, récidive"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Décrire la myotomie de Heller avec valve de Dor par cœlioscopie.",
@@ -2927,7 +2951,8 @@
         "Reflux ; dysphagie persistante si myotomie trop courte"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Nécrose caustique de l'œsophage et de l'estomac : traitement chirurgical en urgence.",
@@ -2983,7 +3008,8 @@
         "!Suivi psychiatrique ; reconstruction après au moins 6 mois"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     }
    ]
   },
@@ -3056,7 +3082,8 @@
         "Chirurgie au cas par cas en RCP"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Tumeurs neuroendocrines de l'intestin grêle : diagnostic et prise en charge chirurgicale.",
@@ -3128,7 +3155,8 @@
         "!Surveillance prolongée : récidive possible après 10 ans"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     }
    ]
   },
@@ -3204,7 +3232,8 @@
         "Prévention : hygiène, vermifuge des chiens, dépistage de la famille"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Kyste hydatique du foie ouvert dans les voies biliaires : traitement chirurgical des larges fistules.",
@@ -3276,7 +3305,8 @@
         "!Pièces en anatomopathologie, albendazole, suivi échographique prolongé"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     }
    ]
   },
@@ -3346,7 +3376,8 @@
         "Traiter la maladie du foie"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Décrire l'hépatectomie droite par laparotomie.",
@@ -3402,7 +3433,8 @@
         "!Pièce orientée en anatomopathologie"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Cholangiocarcinome périhilaire : bilan de résécabilité et principes du traitement chirurgical.",
@@ -3464,7 +3496,8 @@
         "Biopsie, gemcitabine-cisplatine et immunothérapie ; transplantation dans des cas très sélectionnés"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Métastases hépatiques bilobaires d'un cancer du côlon : stratégie thérapeutique.",
@@ -3528,7 +3561,8 @@
         "Récidive isolée : nouvelle résection ou ablation"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Colite aiguë grave compliquant une rectocolite hémorragique : prise en charge.",
@@ -3586,7 +3620,8 @@
         "Reconstruction à distance"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Rectocolite hémorragique : indications et principes du traitement chirurgical programmé.",
@@ -3645,7 +3680,8 @@
         "Fermeture de la stomie vers 3 mois ; surveillance endoscopique selon le risque"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     }
    ]
   },
@@ -3727,7 +3763,8 @@
         "!Arrêt du tabac, prévention si risque élevé, coloscopie à 6 à 12 mois"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Polypose adénomateuse familiale : prise en charge chirurgicale et surveillance.",
@@ -3795,7 +3832,8 @@
         "!Mésentère : éviter la chirurgie première"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     }
    ]
   },
@@ -4165,7 +4203,8 @@
         "Baisse de la fertilité, à dire avant l'opération"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     }
    ]
   },
@@ -4243,7 +4282,8 @@
         "!Bilan hépatique tous les 6 mois pendant 3 à 5 ans, bili-IRM si cholestase"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Cancer du rectum avec métastases hépatiques synchrones : stratégie thérapeutique.",
@@ -4308,7 +4348,8 @@
         "!Récidive hépatique isolée : nouveau geste possible"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     }
    ]
   },
@@ -4385,7 +4426,8 @@
         "!Albendazole, échographie à 6 et 12 mois puis chaque année"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Décrire l'hépaticojéjunostomie sur anse en Y pour sténose biliaire haute.",
@@ -4453,7 +4495,8 @@
         "!Bilan hépatique tous les 6 mois pendant 3 à 5 ans"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     }
    ]
   },
@@ -4663,7 +4706,8 @@
         "Pièce en anatomopathologie ; fibres, activité physique, arrêt du tabac"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Stratégie thérapeutique devant une lithiase vésiculaire avec signes prédictifs de lithiase de la voie biliaire principale et un cholédoque fin.",
@@ -4995,7 +5039,8 @@
         "Pièce en anatomopathologie"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Stratégie thérapeutique devant un adénocarcinome du côlon sigmoïde en occlusion (stent exclu).",
@@ -5367,7 +5412,8 @@
         "Pièce en anatomopathologie ; traiter la constipation"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Complications postopératoires d'une appendicectomie pour appendicite aiguë.",
@@ -5548,7 +5594,8 @@
        "Traitement de la fuite et de la cause : enseignement classique, sans source ouverte à ce jour",
        ""
       ]
-     ]
+     ],
+     "rep": 1
     },
     {
      "q": "Prise en charge d'une plaie pénétrante par arme blanche de l'hypochondre gauche.",
@@ -5622,7 +5669,8 @@
        "Recommandation européenne 2023, hémorragie traumatique",
        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977110"
       ]
-     ]
+     ],
+     "rep": 1
     }
    ],
    "note": "Session du 12 novembre 2019. Questions manuscrites, relues sur ta photo."
@@ -5757,7 +5805,8 @@
         "Pièce en anatomopathologie, à la recherche d'un cancer"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     }
    ],
    "note": "Date manuscrite coupée sur la photo : l'année 2019 est probable, pas certaine."
@@ -5892,7 +5941,8 @@
        "Traitement des complications : enseignement classique, sans source ouverte à ce jour",
        ""
       ]
-     ]
+     ],
+     "rep": 1
     }
    ],
    "note": "Session du 18 juillet 2017."
@@ -5961,7 +6011,8 @@
         "!Pièce en anatomopathologie"
        ]
       ]
-     ]
+     ],
+     "rep": 1
     }
    ],
    "note": "Posée en 2017."
@@ -6051,7 +6102,8 @@
        "Recommandation européenne 2023, hémorragie traumatique",
        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977110"
       ]
-     ]
+     ],
+     "rep": 1
     }
    ],
    "note": "Posée en 2017."
@@ -6295,7 +6347,8 @@
        "ASH, traitement, résumé AFP 2021",
        "https://www.aafp.org/pubs/afp/issues/2021/1000/p429.pdf"
       ]
-     ]
+     ],
+     "rep": 1
     }
    ],
    "note": "Posée en 2015. Sujet absent de tes 50 cours."
@@ -6382,7 +6435,8 @@
        "StatPearls, péritonite septique",
        "https://www.statpearls.com/point-of-care/27028"
       ]
-     ]
+     ],
+     "rep": 1
     }
    ],
    "note": "Posée en 2015."

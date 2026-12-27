@@ -51,7 +51,7 @@ Radiochimiothérapie, FOLFOX avec radiothérapie sélective, ou TNT, selon la ha
 - **Chimiothérapie adjuvante** : à discuter dans les formes à haut risque après radiochimiothérapie.
 
 ## V. Limites et toxicité
-Diarrhée, cytopénies, neuropathie, rectite ; troubles sexuels, stérilité, moins bonne fonction après irradiation. D'où l'intérêt d'éviter le surtraitement des formes peu avancées.
+L'irradiation augmente le risque de fistule anastomotique et la chimiothérapie prolonge le parcours. Il faut donc éviter le surtraitement des formes peu avancées : c'est l'intérêt d'une irradiation sélective, comme dans PROSPECT.
 
 ## Conclusion
 Le traitement néoadjuvant se décide sur l'IRM. Pas de néoadjuvant pour les cT1-T2 N0 et les cT3a-b N0 à marge libre ; TNT pour les tumeurs à haut risque ; choix individualisé pour le risque intermédiaire ; immunothérapie à discuter si dMMR. La réévaluation précède toujours la chirurgie ou la surveillance active.
