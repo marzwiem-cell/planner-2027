@@ -37,11 +37,10 @@ export function room(T, scene, world) {
   return {
     evening(v) { eve = v; for (const [m, a, b] of base) m.color.set(v ? b : a); floor.material.color.set(v ? 0xa88f78 : 0xffffff); scene.background.set(v ? 0x5b5045 : 0xece4d7); pool.material.opacity = v ? .16 : .34; beam.material.opacity = v ? .12 : .3; pool.material.color.set(v ? 0xffc98a : 0xffe7bd); beam.material.color.set(v ? 0xffc98a : 0xffe7bd); w2.material.color.set(v ? 0x3c465e : 0xffffff); f2.material.color.set(v ? 0x4e4439 : 0xd9cfbf); glass.material.color.set(v ? 0x5b5045 : 0xf3ede2); },
     props(b, m, yaw) { stand.visible = !!b; mat.visible = !!m; stand.rotation.y = yaw; stand.scale.x = b < 0 ? -1 : 1; mat.rotation.y = yaw + (m === 2 ? Math.PI / 2 : 0); },
-    render(r, cam, sun, mirror) {
+    render(r, cam, sun, mirror) { glass.material.opacity = mirror ? .2 : .55;
       r.autoClear = false; r.clear();
-      if (mirror) { // first what the mirror shows, then the room in front of it
-        turned.visible = true; R.visible = false; const back0 = world.parent; turned.add(world); const p = sun.position.clone(); sun.position.applyMatrix4(flip); sun.castShadow = false; const bg = scene.background; r.render(scene, cam); scene.background = null; sun.position.copy(p); back0.add(world); R.visible = true; turned.visible = false; sun.castShadow = true; r.render(scene, cam); scene.background = bg; glass.material.opacity = .2;
-      } else { glass.material.opacity = .85; r.render(scene, cam); }
+      { // first what the mirror shows, then the room in front of it
+        turned.visible = true; R.visible = false; const back0 = world.parent; if (mirror) turned.add(world); else world.visible = false; const p = sun.position.clone(); sun.position.applyMatrix4(flip); sun.castShadow = false; const bg = scene.background; r.render(scene, cam); scene.background = null; sun.position.copy(p); back0.add(world); world.visible = R.visible = true; turned.visible = false; sun.castShadow = mirror; r.render(scene, cam); scene.background = bg; }   // a slow phone sees a misted mirror, without her in it
     },
   };
 }

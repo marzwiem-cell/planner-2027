@@ -85,13 +85,13 @@ async function hire() {
   // Draws one moment. o: yaw 0 faces you; cam: how far the camera has walked round; board; beat 0 to 1, or -1 when nothing plays.
   function draw(b, { yaw = 0, cam: walk = 0, shot = null, board: withBoard = 0, barre = 0, mat = 0, down = 0, beat = -1, t = 0 } = {}) {
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; // A slower phone gets a lighter picture, so that she never falls behind the music.
-    const n = performance.now(), gap = n - was; was = n; crawl = gap > 90 ? crawl + 1 : 0; if (light < 2 && (gap < 250 || crawl > 5)) { slow = slow * .96 + Math.min(gap, 250) * .04; if (++seenFrames > 45 && slow > 26 || crawl > 5) { light++; seenFrames = crawl = 0; slow = 16; W = 0; if (light === 2) { r.shadowMap.enabled = false; sun.castShadow = false; } } }
+    const n = performance.now(), gap = n - was; was = n; crawl = gap > 90 ? crawl + 1 : 0; if (light < 2 && (gap < 250 || crawl > 14)) { slow = slow * .96 + Math.min(gap, 250) * .04; if (++seenFrames > 45 && slow > 26 || crawl > 14) { light++; seenFrames = crawl = 0; slow = 16; W = 0; if (light === 2) { r.shadowMap.enabled = false; sun.castShadow = false; } } }
     const d = Math.min([2, 1.4, 1][light], devicePixelRatio || 1); if (w !== W || h !== H) { W = w; H = h; r.setPixelRatio(d); r.setSize(w, h, false); cam.aspect = w / h; }
     dress(); boards.visible = !!withBoard; if (withBoard) { boards.position.set(Math.sin(yaw) * .46, 0, Math.cos(yaw) * .46); boards.rotation.y = yaw; }
     place.props(barre, mat, yaw); ring.visible = beat >= 0; if (beat >= 0) { ring.material.opacity = (1 - beat) * .8; ring.scale.setScalar(1 + beat * .05); }
     pose(b, yaw, walk, t);
     // Far enough back for the raised arms and the whole rug, whatever the shape of the screen.
-    const f = Math.tan(cam.fov * Math.PI / 360), need = Math.max(2.42 / 2 / f, 2.02 / 2 / f / cam.aspect + .3), y = mix(.93, .42, down), far = need * mix(1, .93, down); cam.position.set(Math.sin(walk) * far, y + far * mix(.15, .22, down), Math.cos(walk) * far); cam.lookAt(0, y, 0); if (shot) { cam.position.set(...shot.from); cam.lookAt(...shot.to); } cam.updateProjectionMatrix(); place.render(r, cam, sun, light < 1);
+    const f = Math.tan(cam.fov * Math.PI / 360), need = Math.max(2.42 / 2 / f, 2.02 / 2 / f / cam.aspect + .3), y = mix(.93, .42, down), far = need * mix(1, .93, down); cam.position.set(Math.sin(walk) * far, y + far * mix(.15, .22, down), Math.cos(walk) * far); cam.lookAt(0, y, 0); if (shot) { cam.position.set(...shot.from); cam.lookAt(...shot.to); } cam.updateProjectionMatrix(); place.render(r, cam, sun, light < 2);
   }
   return { canvas, draw };
 }
