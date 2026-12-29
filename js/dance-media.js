@@ -25,10 +25,10 @@ export function file(blob, tell) {
   a.onloadedmetadata = () => tell('ready'); a.onplaying = () => { clock.play(); clock.feed(a.currentTime); tell('playing'); }; a.onpause = () => { clock.stop(); if (!a.ended && !dead) tell('paused'); }; a.onwaiting = () => { clock.stop(); tell('wait'); }; a.onended = () => { clock.stop(); tell('ended'); }; a.onerror = () => { if (!dead) tell('error', 'file'); };
   return { play: () => a.play().catch(() => tell('paused')), pause: () => a.pause(), again: () => { a.currentTime = 0; clock.reset(); a.play().catch(() => tell('paused')); }, now: ms => { if (clock.on) clock.feed(a.currentTime); return clock.now(ms); }, dur: () => isFinite(a.duration) ? a.duration : 0, playing: () => !a.paused && !a.ended, close: () => { dead = true; a.pause(); a.removeAttribute('src'); a.load(); URL.revokeObjectURL(u); } };
 }
-export function tune(id, tell) {
-  const T = TUNES[id], one = T.bars * 240 / T.bpm, times = Math.ceil(170 / one), total = one * times, ctx = new (window.AudioContext || window.webkitAudioContext)(); let src, at = 0, going = false, dead = false, timer, buf;
+export function tune(id, tell, vol = 1) {
+  const T = TUNES[id], one = T.bars * 240 / T.bpm, times = Math.ceil(170 / one), total = one * times, ctx = new (window.AudioContext || window.webkitAudioContext)(), out = ctx.createGain(); out.gain.value = vol; out.connect(ctx.destination); let src, at = 0, going = false, dead = false, timer, buf;
   const pos = () => Math.max(0, ctx.currentTime - at - (ctx.outputLatency || ctx.baseLatency || 0));
-  const begin = () => { src?.stop(); src = ctx.createBufferSource(); src.buffer = buf; src.loop = true; src.connect(ctx.destination); at = ctx.currentTime + .15; src.start(at); };
+  const begin = () => { src?.stop(); src = ctx.createBufferSource(); src.buffer = buf; src.loop = true; src.connect(out); at = ctx.currentTime + .15; src.start(at); };
   const watch = () => { clearInterval(timer); timer = setInterval(() => { if (going && ctx.currentTime - at >= total) { going = false; clearInterval(timer); src.stop(); src = null; tell('ended'); } }, 200); };
   loop(id).then(b => { if (dead) return; buf = b; tell('ready'); }).catch(() => tell('error', 'tune'));
   const go = async fresh => { if (!buf) return; await ctx.resume(); if (dead) return; if (fresh || !src) begin(); going = true; watch(); tell('playing'); };

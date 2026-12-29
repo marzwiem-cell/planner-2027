@@ -12,11 +12,14 @@ export const FAMOUS = Object.entries({
   now: [['feeling', 'Can’t Stop the Feeling', 'Justin Timberlake', 'YxRothF-QE4', 113], ['levit', 'Levitating', 'Dua Lipa', 'OsfAnsMY21M', 103], ['uptown', 'Uptown Funk', 'Mark Ronson, Bruno Mars', '7Ya2U8XN_Zw', 115], ['shake', 'Shake It Off', 'Taylor Swift', 'fnVNr2Ep9Ns', 160], ['blind', 'Blinding Lights', 'The Weeknd', 'J7p4bzqLvCw', 171], ['gotta', 'I Gotta Feeling', 'Black Eyed Peas', 'hs_yk24ghzA', 128], ['monkey', 'Dance Monkey', 'Tones and I', '0Yy9YzdmTJA', 98, 1]],
 }).flatMap(([mood, l]) => l.map(([id, name, by, vid, bpm, about]) => ({ id, name, by, kind: 'yt', vid, bpm, about, mood })));
 export const OURS = [['cancan', 'Can-can', 'Offenbach’s melody, with a dance beat', 128], ['jasmine', 'Jasmine night', 'A slow Latin sway', 104], ['rooftop', 'Rooftop disco', 'Bright and steady', 118]].map(([id, name, by, bpm]) => ({ id, name, by, kind: 'tune', bpm, t0: 0 }));
-export const danceDefaults = () => ({ style: 'latin', ok: false, view: 'mix', beat: {}, own: [] });
+const classDefaults = () => ({ level: 1, len: 'auto', done: [], voice: false, music: false });   // the sessions with Camille
+export const danceDefaults = () => ({ style: 'latin', ok: false, view: 'mix', beat: {}, own: [], class: classDefaults() });
 const obj = x => x && typeof x === 'object' && !Array.isArray(x), VID = /^[\w-]{11}$/, beatOk = b => obj(b) && b.bpm > 40 && b.bpm < 250 && isFinite(b.t0);
 export function fixDance(D) {
   if (!['latin', 'aero', 'step'].includes(D.style)) D.style = 'latin'; if (!['mix', 'front', 'back'].includes(D.view)) D.view = 'mix';
   const seen = new Set(); D.own = D.own.filter(s => obj(s) && /^o[\w-]+$/.test(s.id) && !seen.has(s.id) && seen.add(s.id) && typeof s.name === 'string' && (s.kind === 'file' || s.kind === 'yt' && VID.test(s.vid))).map(s => ({ id: s.id, name: s.name.slice(0, 80) || 'My song', by: typeof s.by === 'string' ? s.by : '', kind: s.kind, ...(s.kind === 'yt' ? { vid: s.vid } : {}), bpm: s.bpm > 40 && s.bpm < 250 ? +s.bpm : 0 }));
+  const c = D.class = { ...classDefaults(), ...(obj(D.class) ? D.class : {}) }; if (![1, 2, 3].includes(c.level)) c.level = 1; if (!['auto', 'short', 'mid', 'long'].includes(c.len)) c.len = 'auto'; c.voice = c.voice === true; c.music = c.music === true;
+  c.done = (Array.isArray(c.done) ? c.done : []).filter(x => obj(x) && /^\d{4}-\d\d-\d\d$/.test(x.d) && /^[a-z]+$/.test(x.s) && x.m > 0).map(x => ({ d: x.d, s: x.s, m: Math.min(180, Math.round(x.m)) || 1, l: [1, 2, 3].includes(x.l) ? x.l : 1, f: ['e', 'r', 'h'].includes(x.f) ? x.f : '', h: ['posture', 'balance', 'strength', 'supple', 'rhythm'].includes(x.h) ? x.h : '' }));
   for (const k in D.beat) if (!beatOk(D.beat[k])) delete D.beat[k];
 }
 export const find = (D, id) => FAMOUS.find(s => s.id === id) || OURS.find(s => s.id === id) || D.own.find(s => s.id === id);
