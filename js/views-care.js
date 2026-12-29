@@ -6,6 +6,7 @@ import { A, head, on, field, bar, sheet, opts, toast } from './ui.js';
 import { readLink } from './views-read.js';
 import { prayerCards, adhkar, waterCard, walkCard, careTiles, mealsRow, minToggle } from './views-home.js';
 import { BUILT, isOff, ruleOn } from './habits.js';
+import { danceCard } from './dance.js';
 import { ownRows } from './views-habits.js';
 const { esc } = U;
 let D0 = null; const cur = () => D0 || U.today();
@@ -34,7 +35,7 @@ function rituals(d) {
 export function care() {
   const d = cur(), D = day(d), s = S.settings;
   const ed = (k, t) => `<div class="ch" style="margin:14px 0 4px"><h3>${t}</h3><button class="lk" ${A('step-new', k)}>${icon('plus')}Add</button></div>${s[k].map((i, n) => `<div class="task" style="grid-template-columns:1fr auto"><span>${esc(i[1])}${k === 'weekly' ? `<span class="m" style="display:block">${U.DOW[i[2]]}</span>` : ''}</span><button class="ib" ${A('step-edit', k + ',' + n)} aria-label="Edit ${esc(i[1])}">${icon('edit')}</button></div>`).join('')}`;
-  return head('Health and beauty', D.min ? 'Minimum Day: only the essentials are shown.' : 'Small, steady care.', picker(), 'care') + rituals(d) + `<div class="g g3"><section class="card">${waterCard(d)}</section><section class="card">${walkCard(d)}</section>
+  return head('Health and beauty', D.min ? 'Minimum Day: only the essentials are shown.' : 'Small, steady care.', picker(), 'care') + rituals(d) + `<div class="g g3"><section class="card">${waterCard(d)}</section><div class="stack"><section class="card">${walkCard(d)}</section><section class="card">${danceCard(d)}</section></div>
   <section class="card"><div class="ch"><h2>Wellbeing</h2><span class="soft sm">Optional</span></div><div class="stack">${field('Sleep, hours', `<input type="number" id="slp" step="0.25" min="0" max="24" data-i="sleep" data-p="${d}" value="${D.sleep}">`)}<div class="en"><p class="soft sm" style="margin-bottom:6px">Energy</p><div class="row gap8">${[1, 2, 3, 4, 5].map(n => `<button aria-pressed="${D.energy >= n}" ${A('energy', d + ',' + n)} aria-label="Energy ${n} of 5">${n}</button>`).join('')}</div></div><div><p class="soft sm" style="margin-bottom:6px">Meals</p>${mealsRow(d)}</div>${field('How I feel', `<textarea id="wel" data-i="well" data-p="${d}">${esc(D.well)}</textarea>`)}</div></section></div>
   <section class="card" style="margin-top:20px"><h2>My routine</h2><div class="g g3"><div>${ed('am', 'Morning')}</div><div>${ed('pm', 'Evening')}</div><div>${ed('weekly', 'Weekly care')}</div></div></section>`;
 }

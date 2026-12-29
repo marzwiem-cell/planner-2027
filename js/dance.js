@@ -1,0 +1,148 @@
+// The dance studio: choose a style and a song, follow the dancer on the beat, learn the moves.
+import * as U from './util.js';
+import { S, save, day, editDay, removed } from './store.js';
+import { icon } from './icons.js';
+import { A, on, head, field, sheet, toast } from './ui.js';
+import * as M from './dance-moves.js';
+import * as K from './dance-core.js';
+import * as B from './dance-beat.js';
+import * as Me from './dance-media.js';
+import * as Db from './dance-db.js';
+import * as So from './sound.js';
+import * as Au from './lib-audio.js';
+import { still } from './alive.js';
+const { esc } = U, $ = id => document.getElementById(id), D = () => S.dance, redraw = () => dispatchEvent(new Event('planner:draw'));
+const calm = () => still() || matchMedia('(prefers-reduced-motion:reduce)').matches;
+const styles = () => `<div class="seg dstyle" role="group" aria-label="Style">${Object.entries(M.STYLES).map(([k, s]) => `<button class="chip" aria-pressed="${D().style === k}" ${A('dc-style', k)}>${s.n}</button>`).join('')}</div>`;
+on('dc-style', k => { D().style = k; learn.id = ''; save(); });
+// ---- The studio's front page
+const row = (s, own) => { const b = K.beatOf(D(), s)?.bpm || s.bpm; return `<div class="dsong"><a class="dplayb" href="#dance-play-${s.id}" aria-label="Dance to ${esc(s.name)}">${icon('play')}</a><a class="t" href="#dance-play-${s.id}" tabindex="-1" aria-hidden="true"><b>${esc(s.name)}</b><span>${esc(s.by || (s.kind === 'file' ? 'From this phone' : s.kind === 'yt' ? 'YouTube' : ''))}</span></a><small>${K.pace(b)}</small>${own ? `<button class="ib" ${A('dc-edit', s.id)} aria-label="Edit ${esc(s.name)}">${icon('edit')}</button>` : ''}</div>`; };
+function studio() {
+  const st = M.STYLES[D().style], w = K.week(day, U.today());
+  return head('Dance studio', 'One song you love, a few easy steps. That is already a workout.', '', 'dance') + `<div class="g g2"><div class="stack">
+  <section class="card"><h2>What do you feel like?</h2><div style="margin:14px 0 10px">${styles()}</div><p class="soft">${st.p}${st.board ? ' No board? Do the same steps on the flat floor.' : ''}</p><canvas class="dfig" data-dance="hub" role="img" aria-label="The dancer shows a few steps of ${st.n}"></canvas><a class="lk" href="#dance-learn">${icon('care')}Learn the moves slowly first</a></section></div>
+  <div class="stack"><section class="card"><div class="ch"><h2>Famous songs</h2><span class="soft sm">Through YouTube</span></div>${K.FAMOUS.map(s => row(s)).join('')}</section>
+  <section class="card"><div class="ch"><h2>My songs</h2><button class="lk" ${A('dc-add')}>${icon('plus')}Add a song</button></div>${D().own.length ? D().own.map(s => row(s, 1)).join('') : '<p class="soft">Any song you like: a YouTube link, or a music file from your phone.</p>'}</section>
+  <section class="card"><div class="ch"><h2>Without internet</h2></div>${K.OURS.map(s => row(s)).join('')}</section>
+  ${w ? `<p class="soft" style="text-align:center">${U.hm(w)} of dancing in the last seven days</p>` : ''}
+  <p class="soft sm">Wear shoes that hold, keep water close, and leave out any step that hurts. Stop if you feel dizzy or have pain in the chest. ${st.board ? 'The board should be low, 10 to 15 cm, and must not slide.' : ''}</p></div></div>`;
+}
+export const danceCard = d => { const m = K.danced(day(d)); return `<div class="ch"><h2>Dance studio</h2>${icon('dance')}</div><p class="soft">${m ? `${U.hm(m)} of dancing ${d === U.today() ? 'today' : 'that day'}.` : 'Move to a song you love: Latin dance, aerobics or step.'}</p><a class="btn s" style="margin-top:14px" href="#dance">${icon('play')}Open the studio</a>`; };
+// ---- Adding songs
+const songForm = s => field('Name', `<input name="n" maxlength="80" value="${esc(s?.name || '')}" placeholder="Filled in by itself if left empty">`);
+on('dc-add', () => { sheet('Add a song', '<p class="soft">From YouTube, or from the music files on your phone.</p>', null, { extra: `<button type="button" class="btn" ${A('dc-link')}>Paste a YouTube link</button><button type="button" class="btn o" ${A('dc-file')}>Choose a music file</button>` }); return false; });
+on('dc-link', () => { sheet('A song from YouTube', field('Link', '<input name="u" required inputmode="url" autocomplete="off" placeholder="https://youtu.be/…">') + songForm() + field('Tempo in beats per minute, if you know it', '<input name="b" type="number" inputmode="numeric" min="50" max="220">'), f => {
+  const vid = K.videoId(f.u); if (!vid) return 'This does not look like a link to a YouTube video. In YouTube, use Share, then Copy link.'; if (D().own.some(s => s.vid === vid)) return 'This song is already in your list.';
+  D().own.unshift({ id: 'o' + U.uid(), name: f.n.trim() || 'My song', by: '', kind: 'yt', vid, bpm: +f.b >= 50 && +f.b <= 220 ? +f.b : 0 }); save(); toast('Song added'); }); return false; });
+on('dc-file', () => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'audio/*,.mp3,.m4a,.ogg,.opus,.wav,.flac'; i.onchange = () => i.files[0] && take(i.files[0]); i.click(); return false; });
+async function take(f) {
+  const d = sheet('Listening for the beat', '<p class="soft" role="status">The planner is finding the tempo of your song. This stays on your phone and takes a few seconds.</p>', null), id = 'o' + U.uid(); let r = null, pcm;
+  try { pcm = await new OfflineAudioContext(1, 1, 22050).decodeAudioData(await f.arrayBuffer()); } catch { sheet('This file cannot be played', '<p>The browser could not open it as music. An MP3 or M4A file usually works. Songs saved inside Spotify, Anghami or YouTube are locked to those apps.</p>', null); return; }
+  if (pcm.duration < 30) { sheet('This is very short', '<p>Choose a song of at least 30 seconds.</p>', null); return; }
+  try { const a = pcm.getChannelData(0); let mono = a; if (pcm.numberOfChannels > 1) { const b = pcm.getChannelData(1); mono = a.map((x, i) => (x + b[i]) / 2); } r = await B.detect(mono.length > 22050 * 420 ? mono.subarray(0, 22050 * 420) : mono, 22050); } catch { r = null; }
+  try { await Db.put(id, new Blob([f], { type: f.type || 'audio/mpeg' })); } catch { sheet('There is no room for this song', '<p>The phone’s storage for the planner is full, so the song was not kept.</p>', null); return; }
+  const sure = r && r.sure > 4.5; D().own.unshift({ id, name: f.name.replace(/\.[^.]+$/, '').replace(/_/g, ' ').slice(0, 80) || 'My song', by: '', kind: 'file', bpm: sure ? r.bpm : 0 }); if (sure) D().beat[id] = { bpm: r.bpm, t0: r.t0 }; save(); if (d.open) d.close(); redraw(); toast(sure ? `Added, ${Math.round(r.bpm)} beats a minute` : 'Added. You will tap its beat the first time.');
+}
+on('dc-edit', id => { const s = K.find(D(), id); if (!s) return; sheet('Edit song', songForm(s), f => { if (f.n.trim()) s.name = f.n.trim(); save(); }, { extra: `<button type="button" class="btn q" ${A('dc-del', id)}>Remove</button>` }); return false; });
+on('dc-del', id => { const i = D().own.findIndex(s => s.id === id); if (i < 0) return; const [s] = D().own.splice(i, 1), b = D().beat[id]; delete D().beat[id]; save(); $('dlg').close(); const t = setTimeout(() => s.kind === 'file' && Db.drop(id), 7000); toast('Song removed', () => { clearTimeout(t); D().own.splice(i, 0, s); if (b) D().beat[id] = b; save(); redraw(); }); });
+// ---- Learning the moves, slowly and without music
+const learn = { id: '', slow: true, run: null };
+const list = () => { const s = M.STYLES[D().style]; return [...new Set([...s.warm, ...s.main, s.cool])]; };
+function learnPage() {
+  const l = list(), id = l.includes(learn.id) ? learn.id : learn.id = l[0], m = M.MOVES[id], run = learn.run ?? !calm();
+  return `<a class="lk" href="#dance">${icon('left')}Dance studio</a>` + head('Learn the moves', 'You see her from behind, so her right is your right. Gold shoe right, red shoe left.') + `<div class="stack dlearn">${styles()}<div class="jump" role="group" aria-label="Moves">${l.map(k => `<button class="chip" aria-pressed="${k === id}" ${A('dc-move', k)}>${M.MOVES[k].n}</button>`).join('')}</div>
+  <section class="card"><h2>${m.n}</h2><p style="margin:8px 0 4px">${m.how}</p><canvas class="dfig tall" data-dance="learn" role="img" aria-label="${esc(m.n)}. ${esc(m.how)}"></canvas>${dots(M.keys(id).length > 4 ? 8 : 4)}<div class="row wrap" style="margin-top:14px"><button class="btn s o" ${A('dc-run')}>${icon(run ? 'pause' : 'play')}${run ? 'Pause' : 'Show me'}</button><button class="btn s o" aria-pressed="${learn.slow}" ${A('dc-slow')}>Slowly</button></div></section></div>`;
+}
+const dots = n => `<div class="ddots" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i>${i + 1}</i>`).join('')}</div>`;
+on('dc-move', k => { learn.id = k; learn.run = true; }); on('dc-slow', () => { learn.slow = !learn.slow; }); on('dc-run', () => { learn.run = !(learn.run ?? !calm()); });
+const lit = (box, c) => { const l = box?.children; if (l && box.dataset.c !== `${c}`) { box.dataset.c = c; for (let i = 0; i < l.length; i++) l[i].classList.toggle('on', i === c); } };
+// One drawing loop for whichever dancer is on the page. It ends by itself when the page changes.
+let loopId = 0;
+function figure(cv) {
+  const me = ++loopId, kind = cv.dataset.dance; let u = 0, prev = 0, touched = performance.now(); const s = M.STYLES[D().style], show = [...s.warm, ...s.main.slice(0, 4)], wake = () => { touched = performance.now(); };
+  if (kind === 'hub') addEventListener('pointerdown', wake, { passive: true });
+  const one = () => { if (kind === 'learn') { const m = M.MOVES[learn.id]; M.paint(cv, M.pose(learn.id, u), { board: m.board, count: u % 1 }); lit(cv.parentElement.querySelector('.ddots'), Math.floor(u) % (M.keys(learn.id).length > 4 ? 8 : 4)); } else { const i = Math.floor(u / 8) % show.length, l = u % 8, a = show[i], b = show[(i + 1) % show.length], p = M.pose(a, l); M.paint(cv, l > 7 ? M.blend(p, M.pose(b, l - 8), smooth(l - 7)) : p, { board: s.board, count: u % 1 }); } };
+  const tick = t => { if (me !== loopId || !cv.isConnected) { removeEventListener('pointerdown', wake); return; } const dt = prev ? Math.min(.1, (t - prev) / 1000) : 0; prev = t;
+    const go = kind === 'learn' ? learn.run ?? !calm() : !calm() && t - touched < 6e4; if (go) u += dt * (kind === 'learn' ? learn.slow ? 1.05 : 1.9 : 1.75); if (go || !dt) one(); requestAnimationFrame(tick); };
+  requestAnimationFrame(tick); addEventListener('resize', function r() { if (me !== loopId) removeEventListener('resize', r); else one(); });
+}
+const smooth = t => t * t * (3 - 2 * t);
+// ---- Dancing
+let P = null;   // the song being danced: { id, s, media, beat, taps, ... }
+export const isPlay = id => !!id?.startsWith('play-') && !!K.find(D(), id.slice(5));
+export const holds = id => !!P && `play-${P.id}` === id && !!$('dplay');
+export const busy = () => !!P;
+const WHY = c => c === 'offline' ? ['No connection', 'Famous songs need the internet. The studio’s own tunes and your music files play without it.'] : c === 'late' ? ['YouTube is not answering', 'The connection may be slow. Try again in a moment, or dance to a tune that needs no internet.'] : c === 101 || c === 150 || c === 153 ? ['This song cannot play here', 'YouTube or the artist does not allow this video inside other apps, or not in your country. Another video of the same song often works.'] : c === 100 || c === 2 ? ['This video is gone', 'It was removed from YouTube, or the link is not right.'] : c === 'gone' ? ['The music file is not on this phone', 'Music files stay on the phone where they were added. Remove this song and add the file again.'] : ['This song did not start', 'Something went wrong while playing it. You can try again or choose another.'];
+function playPage(id) {
+  const s = K.find(D(), id), st = M.STYLES[D().style];
+  if (s.kind === 'yt' && !D().ok) return `<div class="dask"><a class="ib" href="#dance" aria-label="Back to the studio">${icon('close')}</a><section class="card stack"><h2>Songs come from YouTube</h2><p>The famous songs are not inside the planner. They play in YouTube’s own small player, on the dancing page.</p><p>When you open one, YouTube sees that this device is playing that song, and may show an advert or keep its own cookies. It also sees your planner’s web address, but nothing you write in the planner.</p><p class="soft">It is free, needs no account, and uses your internet connection as any video does.</p><div class="row wrap"><button class="btn" ${A('dc-ok')}>Play with YouTube</button><a class="btn o" href="#dance">Not now</a></div></section></div>`;
+  return `<div class="dplay ${s.kind === 'yt' ? 'yt' : ''}" id="dplay"><header class="row"><a class="ib" href="#dance" aria-label="Leave the song">${icon('close')}</a><div class="grow"><b>${esc(s.name)}</b><span class="soft sm">${st.n}</span></div><button class="chip" id="dhalf" aria-pressed="false" ${A('dc-half')}>Half speed</button></header>
+  ${s.kind === 'yt' ? '<div class="dyt" id="dyt"></div>' : ''}<div class="dstage"><canvas id="dcv" role="img" aria-label="The dancer shows each move on the beat"></canvas><div class="dcue"><h1 id="dmove" aria-live="polite"></h1><p id="dnext"></p>${dots(8)}</div></div>
+  <footer id="dfoot"></footer></div>`;
+}
+on('dc-ok', () => { D().ok = true; save(); });
+const foot = h => { const f = $('dfoot'); if (f && P.foot !== h) { P.foot = h; f.innerHTML = h; const pad = $('dpad'); if (pad) { pad.onpointerdown = e => { e.preventDefault(); tap(e.timeStamp); }; pad.onclick = e => { if (!e.detail) tap(e.timeStamp); }; } } };
+const need = () => P.s.bpm && P.mode !== 'free' ? 8 : 24;
+function controls() {
+  if (!P) return; if (P.done) return foot(done());
+  if (P.err !== undefined) { const [a, b] = WHY(P.err); return foot(`<div class="dmsg" role="alert"><b>${a}</b><p>${b}</p><div class="row wrap"><button class="btn s" ${A('dc-retry')}>Try again</button><a class="btn s o" href="#dance">Another song</a></div></div>`); }
+  const play = `<button class="btn ${P.on ? 'o' : ''}" ${A('dc-toggle')} ${P.ready ? '' : 'disabled'}>${icon(P.on ? 'pause' : 'play')}${P.ready ? P.on ? 'Pause' : 'Play' : 'Getting ready'}</button>`;
+  if (P.mode) return foot(`<div class="dtap"><p>${P.uneven ? '<b>Almost.</b> Those taps were a little uneven. Try once more, on the drum.' : P.on ? P.mode === 'free' || !P.s.bpm ? 'Tap on every beat, as if you were clapping, for about fifteen seconds.' : 'Tap on every beat, as if you were clapping. Once is enough, the planner remembers.' : '<b>Teach her the beat.</b> Start the song, listen, then tap along.'}</p>${P.on ? `<button class="dpad" id="dpad"><b>Tap</b><span id="dn">${P.taps.length} of ${need()}</span></button>` : play}<button class="lk" ${A(P.beat ? 'dc-keep' : 'dc-skip')}>${P.beat ? 'Keep the beat as it was' : P.s.bpm ? 'Skip, just dance' : 'Skip, I will follow roughly'}</button></div>`);
+  foot(`<div class="row dctl">${play}${P.s.kind === 'tune' ? '' : `<button class="btn o" ${A('dc-tap')}>Off the beat?</button>`}</div>`);
+}
+const PRAISE = ['Beautiful. You moved, and that counts.', 'That was lovely. Drink some water.', 'Your heart thanks you, and so do your shoulders.', 'One song, and the day already feels lighter.', 'You danced. Nothing to add.'];
+const done = () => { const m = mins(), d = U.today(), w = !removed('walk', d) && !day(d).walkRest; return `<div class="dmsg"><b class="num">${m ? U.hm(m) + ' of dancing' : 'The song is over'}</b><p>${PRAISE[Math.floor(Date.now() / 6e4) % PRAISE.length]}</p><div class="row wrap"><button class="btn s" ${A('dc-again')}>Dance again</button><a class="btn s o" href="#dance">Another song</a>${m && w ? P.walked ? `<span class="soft sm">Added to your walking minutes</span>` : `<button class="btn s o" ${A('dc-walk', m)}>Count it as walking</button>` : ''}</div></div>`; };
+const mins = () => P.ms >= 45e3 ? Math.max(1, Math.round(P.ms / 6e4)) : 0;
+// Dancing time is written once, when the song ends or the page is left.
+function note() { const m = P && !P.noted ? mins() : 0; if (m) { editDay(U.today(), x => { (x.dance ??= []).push({ m, s: P.s.name, y: D().style, t: U.nowTime() }); }); P.noted = true; } return m; }
+on('dc-walk', m => { if (P.walked) return false; P.walked = true; editDay(U.today(), x => x.walks.push({ m: +m, t: U.nowTime() })); controls(); return false; });
+on('dc-toggle', () => { P.on ? P.media.pause() : P.media.play(); return false; });
+on('dc-again', () => { P.done = false; P.noted = false; P.walked = false; P.ms = 0; P.media.again(); controls(); return false; });
+on('dc-retry', () => { const id = P.id; leave(); start(id); return false; });
+on('dc-tap', () => { P.mode = 'fix'; P.taps = []; P.uneven = false; controls(); return false; });
+on('dc-keep', () => { P.mode = ''; controls(); return false; });
+on('dc-skip', () => { P.beat = { bpm: P.s.bpm || 110, t0: P.media.now() }; P.mode = ''; P.plan = null; controls(); return false; });   // not saved, so she asks again next time
+on('dc-half', () => { P.half = !P.half; P.plan = null; $('dhalf').setAttribute('aria-pressed', P.half); return false; });
+function tap(ms) {
+  if (!P?.on || !P.mode) return; const t = P.media.now(ms), l = P.taps; if (l.length && (t - l.at(-1) > 2.5 || t < l.at(-1))) l.length = 0; if (l.length && t - l.at(-1) < .15) return; l.push(t); P.uneven = false;
+  const n = need(), e = $('dn'), pad = $('dpad'); if (e) e.textContent = `${l.length} of ${n}`; pad?.classList.remove('hit'); void pad?.offsetWidth; pad?.classList.add('hit'); navigator.vibrate?.(12);
+  if (l.length < n) return; const r = B.fitTaps(l, P.beat?.bpm || P.s.bpm || 0); l.length = 0;
+  if (!r) { P.uneven = true; if (P.mode === 'fix') P.mode = 'free'; else if (P.s.bpm && P.tries++) P.mode = 'free'; controls(); return; }
+  P.beat = P.beat && P.saved ? B.refine(P.beat, r) : r; P.saved = true; D().beat[P.id] = { ...P.beat }; if (P.s.id[0] === 'o' && !P.s.bpm && D().own.includes(P.s)) P.s.bpm = P.beat.bpm; save(); P.mode = ''; P.plan = null; controls(); toast('On the beat. She will remember this song.');
+}
+async function start(id) {
+  const s = K.find(D(), id), me = P = { id, s, on: false, ready: false, beat: K.beatOf(D(), s), taps: [], tries: 0, ms: 0, half: false, mode: '', foot: '' }; P.saved = !!P.beat; if (!P.beat) P.mode = 'learn'; if ((P.beat?.bpm || s.bpm) >= 150) { P.half = true; $('dhalf').setAttribute('aria-pressed', 'true'); }
+  So.stop(.6); Au.pause(); controls(); stage($('dcv'), me);
+  const tell = (k, x) => { if (P !== me) return;
+    if (k === 'title') { if (s.name === 'My song' && s.kind === 'yt') { s.name = x.slice(0, 80); save(); const b = document.querySelector('#dplay header b'); if (b) b.textContent = s.name; } return; }
+    if (k === 'ready') P.ready = true; else if (k === 'playing') { P.on = P.ready = true; P.done = false; delete P.err; lock(true); } else if (k === 'paused' || k === 'wait') { P.on = false; P.taps.length = 0; if (k === 'paused') lock(false); } else if (k === 'ended') { P.on = false; P.done = true; note(); lock(false); } else if (k === 'error') { P.on = false; P.err = x; }
+    controls(); };
+  if (s.kind === 'yt') { if (!navigator.onLine) return tell('error', 'offline'); P.media = Me.youtube($('dyt'), s.vid, tell); }
+  else if (s.kind === 'tune') P.media = Me.tune(id, tell);
+  else { const b = await Db.get(id); if (P !== me) return; if (!b) return tell('error', 'gone'); P.media = Me.file(b, tell); }
+}
+export function leave() { if (!P) return; const m = note(), p = P; P = null; p.media?.close(); lock(false); if (m) toast(`${U.hm(m)} of dancing, noted`); }
+let wl = null; const lock = async v => { try { if (v) { if (!wl || wl.released) wl = await navigator.wakeLock?.request('screen'); if (!P) lock(false); } else { const w = wl; wl = null; await w?.release(); } } catch { /* the screen may dim, nothing else changes */ } };
+document.addEventListener('visibilitychange', () => { if (!P) return; if (document.visibilityState === 'visible') { if (P.on) lock(true); } else if (P.s.kind !== 'yt') P.media?.pause(); });
+// Where in the dance a moment of the song is.
+function plan() {
+  const { bpm, t0 } = P.beat, step = 60 / bpm * (P.half ? 2 : 1), dur = P.media.dur(), o = t0 - Math.floor(t0 / (step * 8)) * step * 8, n = Math.max(1, Math.floor((dur - o) / (step * M.BLOCK))) || 12; return { step, o, dur, list: M.order(D().style, n) };
+}
+function stage(cv, me) {
+  let prev = 0, name = '', next = ''; const board = M.STYLES[D().style].board, title = $('dmove'), sub = $('dnext'), dd = document.querySelector('#dplay .ddots'), first = M.STYLES[D().style].warm[0];
+  const say = (a, b) => { if (a !== name) { name = a; title.textContent = a; } if (b !== next) { next = b; sub.textContent = b; } };
+  const tick = t => {
+    if (P !== me || !cv.isConnected) return; requestAnimationFrame(tick); const dt = prev ? t - prev : 0; prev = t;
+    if (!P.beat || !P.media || P.mode === 'learn') { M.paint(cv, M.pose(first, 0), { board }); say(P.done ? '' : 'Listen first', P.on ? 'Find the beat with your hand' : ''); lit(dd, -1); return; }
+    if (!P.plan || Math.abs(P.plan.dur - P.media.dur()) > 1) P.plan = plan(); if (P.on && dt < 500) P.ms += dt;
+    const { step, o, list } = P.plan, u = Math.max(0, (P.media.now() - o) / step), k = Math.min(list.length - 1, Math.floor(u / M.BLOCK)), l = u - k * M.BLOCK, a = list[k], b = list[k + 1], p = M.pose(a, l);
+    M.paint(cv, b && l > M.BLOCK - 1 && b !== a ? M.blend(p, M.pose(b, l - M.BLOCK), smooth(l - M.BLOCK + 1)) : p, { board, count: P.on ? u % 1 : -1 });
+    const soon = b && b !== a && l >= M.BLOCK - 8; if (!P.done) say(M.MOVES[a].n, soon ? `Next: ${M.MOVES[b].n}` : ''); else say('', ''); sub.classList.toggle('soon', !!soon); lit(dd, P.on ? Math.floor(u) % 8 : -1);
+  };
+  requestAnimationFrame(tick);
+}
+// ---- What the app asks for
+export const page = id => isPlay(id) ? playPage(id.slice(5)) : id === 'learn' ? learnPage() : studio();
+export const title = id => isPlay(id) ? K.find(D(), id.slice(5)).name : id === 'learn' ? 'Learn the moves' : 'Dance studio';
+export function afterDraw(id) { if (isPlay(id)) { if (!P && $('dplay')) start(id.slice(5)); return; } const cv = document.querySelector('canvas[data-dance]'); if (cv) figure(cv); const on = document.querySelector('.dlearn .jump [aria-pressed=true]'); if (on) on.parentElement.scrollLeft = on.offsetLeft - on.parentElement.offsetLeft - 40; }
+export const wipe = () => { try { indexedDB.deleteDatabase('planner2027-dance'); } catch { /* nothing kept */ } };

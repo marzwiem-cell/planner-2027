@@ -4,6 +4,7 @@ import { S, save, replaceAll, snapshots, defaults, storageOk, repair } from './s
 import { A, head, on, field, opts, sheet, toast, download, ask } from './ui.js';
 import { icon } from './icons.js';
 import { modeName } from './views-modes.js';
+import { wipe as wipeDance } from './dance.js';
 import { forBackup, fromBackup, wipe as wipeLibrary, count as libraryCount } from './lib.js';
 import * as Cine from './cine.js';
 import { backupChoice, canSend } from './train-backup.js';
@@ -50,7 +51,7 @@ on('backup', async () => { S.lastBackup = U.today(); save(); const [txt, but] = 
 on('backup-send', async () => { const old = S.lastBackup; S.lastBackup = U.today(); const [txt, but] = await backupText().finally(() => { S.lastBackup = old; }), file = new File([txt], `planner-backup-${U.today()}.txt`, { type: 'text/plain' });
   navigator.share({ files: [file], title: 'Planner backup' }).then(() => { S.lastBackup = U.today(); save(); toast('Backup sent' + but); dispatchEvent(new Event('planner:draw')); }).catch(e => { if (e.name !== 'AbortError') toast('Sharing did not work here. Save the backup on this phone instead.'); }); return false; });
 // A copy made before the Vision Board, the wishlist, the groceries, own habits or the checklist existed says nothing about them, so they stay as they are.
-const keepVision = j => { for (const k of ['vision', 'wish', 'groc', 'habits', 'todo']) if (!j[k]) j[k] = structuredClone(S[k]); return j; };
+const keepVision = j => { for (const k of ['vision', 'wish', 'groc', 'habits', 'todo', 'dance']) if (!j[k]) j[k] = structuredClone(S[k]); return j; };
 export function importText(txt) {
   let j; try { j = JSON.parse(txt); } catch { return 'This file could not be read. Choose a backup file saved by the planner.'; }
   if (j?.app === 'planner2027-starter') { // Name and dates only: added to what is already here.
@@ -68,5 +69,5 @@ on('import', () => sheet('Import a file', `<p>A starter file adds your name and 
 }, { save: 'Import' }));
 on('snaps', async () => { const l = await snapshots(); sheet('Earlier days', `<p>The planner keeps a safety copy for each of the last seven days you used it.</p>${l.map(([d]) => `<button type="button" class="btn o" ${A('snap', d)}>${U.short(d)}</button>`).join('') || '<p class="soft">No copies yet.</p>'}`); });
 on('snap', async d => { const l = await snapshots(), x = l.find(y => y[0] === d); if (!x) return; const keep = structuredClone(S); replaceAll(keepVision(JSON.parse(x[1]))); document.getElementById('dlg').close(); toast('Restored ' + U.short(d), () => { replaceAll(keep); dispatchEvent(new Event('planner:draw')); }); dispatchEvent(new Event('planner:draw')); });
-on('wipe', () => ask('Erase everything?', `All your records on this device will be removed${libraryCount() ? `, and your library with its ${libraryCount()} book${libraryCount() === 1 ? '' : 's'} and files` : ''}${Cine.count() ? `, your ${Cine.count()} film${Cine.count() === 1 ? '' : 's'} with their journal` : ''}${S.vision.cards.length ? ', and your Vision Board with its pictures' : ''}${S.wish.items.length ? ', and your wishlist' : ''}. Save a backup first if you might want them again.`, 'Erase', () => { replaceAll(defaults()); clearVoices(); Vision.wipe().catch(() => toast('The pictures could not be removed')); wipeLibrary().catch(() => toast('The library could not be emptied')); Cine.wipe().catch(() => toast('Your films could not be removed')); replan(planFrom(), []); toast('The planner is empty again'); }));
+on('wipe', () => ask('Erase everything?', `All your records on this device will be removed${libraryCount() ? `, and your library with its ${libraryCount()} book${libraryCount() === 1 ? '' : 's'} and files` : ''}${Cine.count() ? `, your ${Cine.count()} film${Cine.count() === 1 ? '' : 's'} with their journal` : ''}${S.vision.cards.length ? ', and your Vision Board with its pictures' : ''}${S.wish.items.length ? ', and your wishlist' : ''}. Save a backup first if you might want them again.`, 'Erase', () => { replaceAll(defaults()); clearVoices(); wipeDance(); Vision.wipe().catch(() => toast('The pictures could not be removed')); wipeLibrary().catch(() => toast('The library could not be emptied')); Cine.wipe().catch(() => toast('Your films could not be removed')); replan(planFrom(), []); toast('The planner is empty again'); }));
 on('install', async () => { if (installEvt) { installEvt.prompt(); await installEvt.userChoice; installEvt = null; dispatchEvent(new Event('planner:draw')); } });
