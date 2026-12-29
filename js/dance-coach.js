@@ -2,7 +2,7 @@
 import { room } from './camille-room.js';
 import * as M from './dance-moves.js';
 let T, model;
-export const load = () => model ??= (async () => { T = await import('../vendor/coach/atelier3d.js'); return new T.GLTFLoader().loadAsync(new URL('../vendor/coach/camille.glb', import.meta.url).href); })().catch(e => { model = null; throw e; });
+export const load = () => model ??= (async () => { T = await import('../vendor/coach/atelier3d.js'); return new T.GLTFLoader().loadAsync(new URL('../vendor/coach/camille2.glb', import.meta.url).href); })().catch(e => { model = null; throw e; });
 const mix = (a, b, t) => a + (b - a) * t, clamp = (x, a, b) => Math.min(b, Math.max(a, x)), smooth = t => t * t * (3 - 2 * t);
 // A smooth path through the counts, so arms and weight flow instead of stopping on each beat.
 const curve = (p0, p1, p2, p3, t) => { const t2 = t * t, t3 = t2 * t, k = .42; return (2 * t3 - 3 * t2 + 1) * p1 + (t3 - 2 * t2 + t) * k * (p2 - p0) + (-2 * t3 + 3 * t2) * p2 + (t3 - t2) * k * (p3 - p1); };
@@ -59,6 +59,18 @@ async function hire() {
   const lids = ['REyeBlinkTop', 'LEyeBlinkTop'].map(k => [B[k], B[k].position.clone(), B[k].parent.worldToLocal(at(B[k]).add(new V(0, -.0105, .002))).clone()]);
   const pelvis0 = rest.Pelvis.p.clone(), hip0 = ['R', 'L'].map(s => rest[s + 'Thigh'].p.clone().sub(rest.Pelvis.p)), ankleH = rest.RFoot.p.y, chest0 = rest.Neck.p.clone();
   const elbow = [{}, {}];   // where each elbow pointed a moment ago, so that it swings instead of snapping
+  // Her ponytail hangs from the head by five bones. It has weight, swings when she turns, and rests on her back.
+  const TAIL = [1, 2, 3, 4, 5].map(i => 'Tail' + i), root = TAIL.map(k => rest[k].p.clone()); root.push(root[4].clone().add(root[4].clone().sub(root[3]))); const segs = root.slice(1).map((p, i) => p.distanceTo(root[i])), hair = { p: null, o: null, t: 0 };
+  function sway(t) {
+    const hq = B.Head.getWorldQuaternion(new Q()).multiply(rest.Head.q.clone().invert()), hp = at(B.Head), home = root.map(p => p.clone().sub(rest.Head.p).applyQuaternion(hq).add(hp)), dt = t - hair.t; hair.t = t; const fresh = !hair.p || dt < 0 || dt > .3 || home[1].distanceTo(hair.p[1]) > .16 + dt * 3; if (fresh) { hair.p = home.map(p => p.clone()); hair.o = home.map(p => p.clone()); }
+    const n = fresh ? 90 : Math.max(1, Math.min(6, Math.round(dt * 90))), h = 1 / 90, balls = [[at(B.Neck), .078], [at(B.Spine2), .135], [at(B.Spine1), .125], [hp.clone().add(new V(0, .075, .012).applyQuaternion(hq)), .098]], from = hair.p[0].clone(), P = hair.p, O = hair.o;
+    for (let k = 1; k <= n; k++) {
+      P[0].lerpVectors(from, home[0], fresh ? 1 : k / n); P[1].copy(P[0]).add(home[1].clone().sub(home[0]));   // the first part keeps the shape the ribbon gives it
+      for (let i = 2; i < 6; i++) { const v = P[i].clone().sub(O[i]).multiplyScalar(.955).clampLength(0, .035); O[i].copy(P[i]); P[i].add(v); P[i].y -= 6.5 * h * h; P[i].lerp(home[i], [0, 0, .05, .018, .006, .003][i]); }
+      for (let j = 0; j < 3; j++) for (let i = 2; i < 6; i++) { const d = P[i].clone().sub(P[i - 1]); P[i].copy(P[i - 1]).addScaledVector(d, segs[i - 1] / (d.length() || 1)); for (const [c, r] of balls) { const e = P[i].clone().sub(c), l = e.length(); if (l < r + .022) P[i].copy(c).addScaledVector(e, (r + .022) / (l || 1)); } if (P[i].y < .03) P[i].y = .03; }
+    }
+    for (let i = 0; i < 5; i++) { const a = root[i + 1].clone().sub(root[i]).applyQuaternion(hq).normalize(), b = P[i + 1].clone().sub(P[i]).normalize(); put(TAIL[i], new Q().setFromUnitVectors(a, b).multiply(hq).multiply(rest[TAIL[i]].q)); }
+  }
   function pose(b, yaw, look, t) {
     const Yq = new Q().setFromAxisAngle(Y, yaw), W = (x, y, z) => new V(-x, y, z).applyQuaternion(Yq);   // her right is minus x while she faces us
     const o = b.x3, twist = o ? 0 : clamp((b.R.p[2] - b.L.p[2]) * .55, -.3, .3), roll = clamp(b.hip * 2.1, -.2, .2), reachZ = o ? 0 : clamp((b.hR[2] - b.hL[2]) * .75, -.35, .35), dip = .02 * b.beat;
@@ -89,7 +101,7 @@ async function hire() {
     const d = Math.min([2, 1.4, 1][light], devicePixelRatio || 1); if (w !== W || h !== H) { W = w; H = h; r.setPixelRatio(d); r.setSize(w, h, false); cam.aspect = w / h; }
     dress(); boards.visible = !!withBoard; if (withBoard) { boards.position.set(Math.sin(yaw) * .46, 0, Math.cos(yaw) * .46); boards.rotation.y = yaw; }
     place.props(barre, mat, yaw); ring.visible = beat >= 0; if (beat >= 0) { ring.material.opacity = (1 - beat) * .8; ring.scale.setScalar(1 + beat * .05); }
-    pose(b, yaw, walk, t);
+    pose(b, yaw, walk, t); sway(t);
     // Far enough back for the raised arms and the whole rug, whatever the shape of the screen.
     const f = Math.tan(cam.fov * Math.PI / 360), need = Math.max(2.42 / 2 / f, 2.02 / 2 / f / cam.aspect + .3), y = mix(.93, .42, down), far = need * mix(1, .93, down); cam.position.set(Math.sin(walk) * far, y + far * mix(.15, .22, down), Math.cos(walk) * far); cam.lookAt(0, y, 0); if (shot) { cam.position.set(...shot.from); cam.lookAt(...shot.to); } cam.updateProjectionMatrix(); place.render(r, cam, sun, light < 2);
   }

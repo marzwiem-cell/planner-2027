@@ -27,7 +27,7 @@ export function room(T, scene, world) {
   const far = box(WALL * 2, 4.4, .05, wallM, 0, 2, 5.4), win = new T.Mesh(new T.PlaneGeometry(1.5, 2.6), new T.MeshBasicMaterial({ map: view, color: 0xffffff })); win.position.set(-1.7, 1.75, 5.36); win.rotation.y = Math.PI; far.visible = win.visible = false; R.add(win);
   // Things she uses: a free-standing barre and a mat.
   const stand = new T.Group(); world.add(stand); const sb = rod(.021, 1.5, woodM, stand); sb.rotation.x = Math.PI / 2; sb.position.set(.43, 1.0, .1); for (const z of [-.6, .8]) { const p = rod(.014, 1, brassM, stand); p.position.set(.43, .5, z); box(.4, .02, .05, brassM, .43, .01, z, stand); }
-  const mat = new T.Group(); world.add(mat); const mm = box(.72, .012, 1.9, std(0x7a4a48), 0, .006, 0, mat);
+  const mat = new T.Group(); world.add(mat); const mm = box(.72, .012, 1.9, std(0x9aa88f), 0, .006, 0, mat);
   // The world as the mirror shows it.
   const n = new T.Vector3(0, 0, 1).applyQuaternion(R.quaternion), d = Z + .03, flip = new T.Matrix4().set(1 - 2 * n.x * n.x, 0, -2 * n.x * n.z, 2 * d * n.x, 0, 1, 0, 0, -2 * n.x * n.z, 0, 1 - 2 * n.z * n.z, 2 * d * n.z, 0, 0, 0, 1);
   scene.background = new T.Color(0xece4d7); const turned = new T.Group(); turned.matrixAutoUpdate = false; turned.matrix.copy(flip); scene.add(turned); const copyFloor = floor.clone(); copyFloor.receiveShadow = false;
