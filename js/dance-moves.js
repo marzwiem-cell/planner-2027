@@ -1,4 +1,4 @@
-// The dancer: her moves, written as steps on counts, and a small 3D figure seen from behind, so that her left is your left.
+// The dancer: her moves, written as steps on counts, and a small drawn figure seen from behind, used where the coach (dance-coach.js) cannot be shown.
 // A step is [foot, x, z, more]. x runs to her right, z runs forward, in metres. more: y height of the foot, t only touches (weight stays on the other foot), h how high the foot travels, a arms, k heel down and toes up.
 const R = (x, z = 0, o = {}) => ['R', x, z, o], L = (x, z = 0, o = {}) => ['L', x, z, o], flip = c => c && [c[0] === 'R' ? 'L' : 'R', -c[1], c[2], c[3]], both = l => [...l, ...l.map(flip)];
 const B = .15, BZ = .46;   // the step board: how high, and how far in front its middle is
